@@ -13,7 +13,7 @@ import { SITE } from '../lib/site';
 <nav class="top" aria-label="Primary">
   <a class="brand" href="/">tyler francisco</a>
   <div class="links">
-    <a href="/about/">about</a><a href="/writing/">writing</a><a href="#contact">contact</a>
+    <a href="/about/" data-explode>about</a><a href="/writing/" data-explode>writing</a><a href="#contact">contact</a>
   </div>
 </nav>
 
@@ -612,6 +612,9 @@ import { SITE } from '../lib/site';
   });
 
   var sCur = 0;
+  // header-click detonation: scatter the whole cloud, then navigate
+  var boomT0 = -1, boomHref = null;
+  function __det(h) { if (boomT0 < 0) { boomT0 = 0; boomHref = h || null; } }
   // forward-only camera orbit — [s, radians] anchor pairs, piecewise-linear, monotone:
   // 120° across the brain beat, +90° through each blast, +30° gliding through each rest
   // beat. Monitor/keyboard carry baked yaw offsets so they read face-front mid-beat.
@@ -655,6 +658,13 @@ import { SITE } from '../lib/site';
     var max = document.documentElement.scrollHeight - H;
     window.scrollTo({ top: max * 0.5, behavior: PRM ? 'auto' : 'smooth' });
   });
+  Array.prototype.slice.call(document.querySelectorAll('nav.top .links a[data-explode]')).forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (PRM || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      __det(a.getAttribute('href'));
+    });
+  });
 
   var frameMs = 16, lastT = 0;
   var EDGE_RGB = '214,183,158';
@@ -663,6 +673,10 @@ import { SITE } from '../lib/site';
     var dt = now - lastT; lastT = now;
     if (dt > 0 && dt < 200) frameMs = frameMs * 0.95 + dt * 0.05;
     var time = PRM ? 0 : now * 0.001;
+    if (boomT0 === 0) boomT0 = now;
+    var boomP = boomT0 > 0 ? (now - boomT0) / 620 : 0;
+    if (boomHref && boomP >= 1) { var bh = boomHref; boomHref = null; window.location.href = bh; }
+    var boomFade = boomP > 0 ? Math.max(0, 1 - boomP * 2.2) : 1; // edges/labels vanish as the blast starts
 
     var max = document.documentElement.scrollHeight - H;
     var sT = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
@@ -762,6 +776,11 @@ import { SITE } from '../lib/site';
         x += Math.sin(jt) * 0.011; y += Math.sin(jt * 1.31 + 1.7) * 0.011; z += Math.cos(jt * 0.83) * 0.011;
       }
       x *= breathe; y *= breathe; z *= breathe;
+      if (boomP > 0) { // detonation rides on top of whatever the scroll shows
+        var kb = Math.min(1, Math.max(0, (boomP - delay[i] * 0.25) / 0.75));
+        kb = kb * kb * kb * 1.7;
+        x += expl[t3] * amp[i] * kb; y += expl[t3 + 1] * amp[i] * kb; z += expl[t3 + 2] * amp[i] * kb;
+      }
       var x1 = x * cy + z * sy, z1 = -x * sy + z * cy;
       var y1 = y * cp - z1 * sp, z2 = y * sp + z1 * cp;
       if (z2 < -2.9) z2 = -2.9; // keep perspective finite when explosions fly past camera
@@ -807,8 +826,8 @@ import { SITE } from '../lib/site';
         ctx.stroke();
       }
     }
-    strokeEdges(GRAPHS[k].e, eOldA);
-    if (k < 2) strokeEdges(GRAPHS[k + 1].e, eNewA);
+    strokeEdges(GRAPHS[k].e, eOldA * boomFade);
+    if (k < 2) strokeEdges(GRAPHS[k + 1].e, eNewA * boomFade);
 
     // ---- nodes, painter-sorted triangles with rim-lit sizing ----
     order.sort(function (a, b) { return pz[b] - pz[a]; });
@@ -838,6 +857,7 @@ import { SITE } from '../lib/site';
     // ---- hub labels (hidden mid-morph, the Obsidian tell) ----
     var la = 1 - smootherstep(Math.min(1, Math.min(w, 1 - w) / 0.18));
     if (w === 0) la = 1;
+    la *= boomFade;
     if (la > 0.03) {
       ctx.font = '10.5px ' + '-apple-system, system-ui, sans-serif';
       ctx.textAlign = 'center';
@@ -872,6 +892,7 @@ import { SITE } from '../lib/site';
     for (var di = 0; di < 3; di++) dotEls[di].classList.toggle('on', di === active);
 
     window.__COMP__ = { n: N, st: CFG.NST, bg: NBG, u: +u.toFixed(3), s: +sCur.toFixed(3), orbit: +orbit.toFixed(3), fps: Math.round(1000 / frameMs),
+      boom: boomP > 0, detonate: __det,
       coarse: COARSE, prm: PRM, mouse: mHas, mx: +mouseX.toFixed(3), my: +mouseY.toFixed(3),
       edges: [GRAPHS[0].e.length / 2, GRAPHS[1].e.length / 2, GRAPHS[2].e.length / 2] };
     requestAnimationFrame(draw);
