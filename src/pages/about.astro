@@ -20,31 +20,26 @@ import { SITE } from '../lib/site';
 <main>
   <section class="hero col" data-fade>
     <p class="eyebrow">about</p>
-    <h1>i make architecture move faster with ai — and write down what actually works.</h1>
+    <h1>i work in architecture. this is where i keep the notes.</h1>
   </section>
 
   <section class="sec col" data-fade>
     <p class="eyebrow">who i am</p>
     <h2>the seat i work from</h2>
-    <p>I'm a technical designer at an architecture firm in Honolulu. My job on the AI side is practical. I write the rules for how we use it safely, check the security side, train the team, and build the workflows people actually use day to day. When a tool fails, it fails on a real project with a real deadline. That's the experience I bring when I consult.</p>
-    <p class="soft">I'll be upfront about the limits too. Everything I know comes from seeing one mid-size firm from the inside. Part of any job is finding out what holds true at yours.</p>
+    <p>I'm a technical designer at an architecture firm in Honolulu. I also ended up as the person who works out our AI side: writing the rules for using it safely, checking the security questions, training people, building the workflows we actually use. When a tool fails here, it fails on a real project with a real deadline. That's most of what I have to write about.</p>
+    <p class="soft">One limit worth saying out loud. Everything I know comes from seeing one mid-size firm from the inside. When I'm generalizing from a sample of one, I'll say so.</p>
   </section>
 
   <section class="sec col" data-fade>
-    <p class="eyebrow">principles</p>
-    <h2>working beliefs</h2>
-    <ul class="rules">
-      <li><span class="lab">01</span> <span><b>Lowest autonomy that works.</b> Give AI the least freedom it needs to do the job. Start read-only. Keep an off switch.</span></li>
-      <li><span class="lab">02</span> <span><b>Eliminate, automate, delegate. In that order.</b> Before you automate a task, ask if you can just delete it.</span></li>
-      <li><span class="lab">03</span> <span><b>Pilot on a measured number.</b> Test small, measure the result, and decide with your own numbers, not the vendor's slides.</span></li>
-      <li><span class="lab">04</span> <span><b>Boring is beautiful.</b> Steady workflows beat clever agents. If it needs babysitting, it isn't done.</span></li>
-    </ul>
+    <p class="eyebrow">habits</p>
+    <h2>things i keep relearning</h2>
+    <p>None of it is original and I still relearn all of it. Give a tool the least freedom it needs to do the job, and start it read-only. Before automating a task, check whether it can just be deleted instead. Test small, then decide on your own numbers rather than the vendor's slides. And boring beats clever: if a workflow needs babysitting, it isn't finished.</p>
   </section>
 
   <section class="sec col" data-fade>
     <p class="eyebrow">the writing</p>
-    <h2>where i show my work</h2>
-    <p>Everything I write comes back to one idea. AI is making drawings and documents cheap to produce. It is not making judgment cheap, because judgment is what someone signs their name to.</p>
+    <h2>why i write it down</h2>
+    <p>Mostly I write to think, and this is where the thinking goes. The thread running through it: AI is making drawings and documents cheap to produce, and it is not making judgment cheap, because judgment is what someone signs their name to.</p>
     <p class="soft">One disclaimer. Everything here is what I believed on the day I wrote it. In this industry, opinions go stale about as fast as Anthropic and OpenAI ship new models. When my mind changes, I say so instead of quietly editing the past.</p>
   </section>
 
@@ -557,10 +552,10 @@ import { SITE } from '../lib/site';
 
     mouseX += (mTX - mouseX) * 0.1; mouseY += (mTY - mouseY) * 0.1;
     if (mHas) { mPX += (mPXt - mPX) * 0.2; mPY += (mPYt - mPY) * 0.2; }
-    // figure steps aside for the copy (position only). The camera never rotates;
+    // figure sits right of the copy column, fixed — it does NOT slide as you scroll.
+    // The camera never rotates;
     // the HEAD tracks the mouse about the neck pivot — smooth pursuit, with the
     // iris dots leading (head-weight > 1). No pointer yet → gaze rests neutral.
-    var aside = smootherstep(Math.min(1, sCur / 0.30));
     if (!PRM) {
       var gTY = mHas ? -mTX * 0.30 : 0;   // turn toward the cursor, ±17°
       var gTP = mHas ? -mTY * (mTY > 0 ? 0.11 : 0.18) : 0; // nod: up 10°, down only 6°
@@ -572,7 +567,7 @@ import { SITE } from '../lib/site';
     var cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
     var breathe = PRM ? 1 : 1 + 0.012 * Math.sin(time * 0.5);
 
-    var xShift = (0.10 + 0.16 * aside) * W;
+    var xShift = 0.26 * W;   // constant: parked right from first paint
     var scale = Math.min(W, H) * 0.335;
     var cxs = W / 2 + xShift + mouseX * 16, cys = H / 2 + mouseY * 10;
     var hovR = Math.min(W, H) * 0.17, hovR2 = hovR * hovR;
