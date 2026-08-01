@@ -5,17 +5,23 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Thumb from '../components/Thumb.astro';
 import { SITE, formatDate, readMinutes, slugifyTopic, type Post } from '../lib/site';
+import dictionaryData from '../data/ai-dictionary.json';
+
+const dictionaryTerms = dictionaryData.reduce((n, s) => n + s.entries.length, 0);
 
 interface Props {
   post: Post;
   headings: MarkdownHeading[];
 }
 const { post, headings } = Astro.props;
-const { title, description, type, date, updated, topics, thumbColor, thumbPattern, heroImage, draft } = post.data;
+const { title, description, type, date, updated, topics, thumbColor, thumbPattern, heroImage, draft, component } = post.data;
 
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const minutes = readMinutes(post.body);
 const typeLabel = type === 'guide' ? 'Guide' : 'Musing';
+// Reference pages aren't read start to finish — a read time would be misleading,
+// so they advertise their size instead.
+const scale = component === 'dictionary' ? `${dictionaryTerms} terms` : `${minutes} min read`;
 
 const jsonLd = JSON.stringify({
   '@context': 'https://schema.org',
@@ -56,7 +62,7 @@ const jsonLd = JSON.stringify({
               <span>Updated <time datetime={updated.toISOString().slice(0, 10)}>{formatDate(updated)}</time></span>
             </>
           )}
-          <span class="sep">·</span> {minutes} min read
+          <span class="sep">·</span> {scale}
         </div>
       </div>
     </div>

@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import PostLayout from '../../layouts/PostLayout.astro';
+import Dictionary from '../../components/Dictionary.astro';
 import { getPublishedWriting } from '../../lib/site';
 
 export async function getStaticPaths() {
@@ -14,4 +15,5 @@ const { Content, headings } = await render(post);
 
 <PostLayout post={post} headings={headings}>
   <Content />
+  {post.data.component === 'dictionary' && <Dictionary />}
 </PostLayout>

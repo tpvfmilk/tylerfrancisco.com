@@ -22,6 +22,9 @@ const writing = defineCollection({
       .optional(),
     // Real generated hero art (WebP in public/images/) — wins over the SVG thumb when set.
     heroImage: z.string().optional(),
+    // Interactive body. When set, the named component renders after the markdown
+    // intro, instead of the post carrying its whole payload as prose.
+    component: z.enum(['dictionary']).optional(),
   }),
 });
 

@@ -1,0 +1,4355 @@
+[
+ {
+  "section": "Start here: the thing itself",
+  "blurb": "Six words that get used interchangeably in conversation and mean different things.",
+  "entries": [
+   {
+    "term": "AI",
+    "slug": "ai",
+    "aliases": [
+     "artificial intelligence"
+    ],
+    "short": "The broad label, and the least useful word on this list. It covers everything from the spell-check in your email to the tool that reads a contract. When someone says their software \"has AI,\" ask which of the things below they mean.",
+    "heard": [
+     {
+      "ask": "The rep kept saying the product has AI in it.",
+      "reply": "\"AI\" covers everything from spell-check to a language model. Ask which one."
+     },
+     {
+      "ask": "Does the difference matter to us?",
+      "reply": "It decides whether this needs a data policy or a release note."
+     }
+    ],
+    "full": [
+     "A category label, not a technology. It has meant different things in every decade since the 1950s, and right now it mostly means whatever the person speaking wants it to mean.",
+     "This matters commercially. A product with \"AI\" on the box might contain a large language model that sends your text to a third party, or a rules engine that has been in the software since 2015 and got rebranded. The first needs a data policy, a review process, and a conversation with your IT department. The second needs nothing. The word alone will not tell you which you are looking at.",
+     "The useful question is never \"does it have AI.\" It is \"what does it do with my data, and what happens when it is wrong.\""
+    ],
+    "connects": [
+     {
+      "term": "Machine learning",
+      "slug": "machine-learning"
+     },
+     {
+      "term": "Large language model",
+      "slug": "large-language-model"
+     },
+     {
+      "term": "Generative AI",
+      "slug": "generative-ai"
+     },
+     {
+      "term": "Model",
+      "slug": "model"
+     }
+    ]
+   },
+   {
+    "term": "Machine learning",
+    "slug": "machine-learning",
+    "aliases": [
+     "ML"
+    ],
+    "short": "Software that learns patterns from examples instead of following rules a person wrote. The older, broader family that everything below belongs to.",
+    "heard": [
+     {
+      "ask": "Is the energy model doing AI now?",
+      "reply": "It's machine learning, and it has been for years. It calibrates itself against meter data."
+     },
+     {
+      "ask": "So not the chat thing.",
+      "reply": "Different family entirely. Same word on the marketing page."
+     }
+    ],
+    "full": [
+     "The older and broader idea. Instead of a programmer writing \"if the occupancy is above X, do Y,\" you show the software thousands of examples and it works out the pattern itself.",
+     "It has been quietly inside engineering software for years. Energy models that calibrate against measured data, cost models trained on past projects, structural optimization. None of it was called AI at the time because the word was out of fashion.",
+     "Worth separating from the current wave, because the governance questions are different. A model trained on your own past projects, running on your own machines, raises none of the questions a chat window connected to a vendor's servers does."
+    ],
+    "connects": [
+     {
+      "term": "AI",
+      "slug": "ai"
+     },
+     {
+      "term": "Training",
+      "slug": "training"
+     },
+     {
+      "term": "Model",
+      "slug": "model"
+     },
+     {
+      "term": "Computer vision",
+      "slug": "computer-vision"
+     }
+    ]
+   },
+   {
+    "term": "Large language model",
+    "slug": "large-language-model",
+    "aliases": [
+     "LLM"
+    ],
+    "short": "The specific technology behind the current wave. A system trained on an enormous amount of text that predicts what words come next. Everything ChatGPT, Claude, or Gemini does is that one trick, applied well.",
+    "heard": [
+     {
+      "ask": "What's actually behind the chat window?",
+      "reply": "A large language model. It predicts the next chunk of text, over and over, very well."
+     },
+     {
+      "ask": "That's it?",
+      "reply": "That's it. The surprise of the last few years is how far that goes."
+     }
+    ],
+    "full": [
+     "Trained on a very large amount of written material, then asked to predict what comes next. Run that prediction repeatedly and you get sentences, then arguments, then a draft response to a reviewer comment.",
+     "Nothing about the mechanism understands buildings, or code, or your client. It has read an enormous amount of text about all three and is extremely good at producing more text that fits the pattern. That is why it can write a plausible specification section and also invent a standard that does not exist, with no change in tone between the two.",
+     "When people say \"AI\" in 2026 and mean the chat window, this is what they mean."
+    ],
+    "connects": [
+     {
+      "term": "Model",
+      "slug": "model"
+     },
+     {
+      "term": "Next-token prediction",
+      "slug": "next-token-prediction"
+     },
+     {
+      "term": "Token",
+      "slug": "token"
+     },
+     {
+      "term": "Generative AI",
+      "slug": "generative-ai"
+     }
+    ]
+   },
+   {
+    "term": "Generative AI",
+    "slug": "generative-ai",
+    "aliases": [
+     "genAI"
+    ],
+    "short": "AI that produces new material rather than sorting or scoring existing material. Text, images, audio, video, code.",
+    "heard": [
+     {
+      "ask": "Is the drawing checker generative AI?",
+      "reply": "No. It classifies — door or window, compliant or not. Generative means it makes something new."
+     },
+     {
+      "ask": "Which one is riskier?",
+      "reply": "Generative, usually. A wrong classification is visible. A wrong paragraph reads fine."
+     }
+    ],
+    "full": [
+     "The dividing line is whether the output is new material or a judgment about existing material.",
+     "The older kind classifies: is this a door or a window, is this invoice a duplicate, does this detail comply. The newer kind generates: write the minutes, draft the response, render the view.",
+     "The distinction matters for review. A classifier's mistakes are usually visible — you can see the window it called a door. A generator's mistakes read as smoothly as its successes, which is why generated work needs a different kind of checking."
+    ],
+    "connects": [
+     {
+      "term": "Large language model",
+      "slug": "large-language-model"
+     },
+     {
+      "term": "Diffusion model",
+      "slug": "diffusion-model"
+     },
+     {
+      "term": "AI",
+      "slug": "ai"
+     }
+    ]
+   },
+   {
+    "term": "Model",
+    "slug": "model",
+    "aliases": [
+     "the model"
+    ],
+    "short": "One specific trained system, with a name and a version. Claude Opus 5, GPT-5, Gemini 3. The way you would say \"Revit 2026\" rather than \"BIM software.\"",
+    "heard": [
+     {
+      "ask": "Which model should I use for spec review?",
+      "reply": "The strongest one you have access to. On careful reading work the difference is real."
+     },
+     {
+      "ask": "And for reformatting a list?",
+      "reply": "Anything. Don't pay frontier prices to alphabetize."
+     }
+    ],
+    "full": [
+     "A named, versioned artifact. The same company ships several at once, at different sizes, prices, and speeds, and they are genuinely different at different jobs.",
+     "The practical rule is to match the model to the task. Careful reading, long documents, anything where a subtle error is expensive — use the most capable one available. Reformatting, extraction, simple summarization — a smaller and cheaper one will be indistinguishable and much faster.",
+     "Versions move. A workflow built and tested on one model can behave differently after the provider updates it underneath you, which is why anything you depend on gets re-checked periodically."
+    ],
+    "connects": [
+     {
+      "term": "Large language model",
+      "slug": "large-language-model"
+     },
+     {
+      "term": "Parameters",
+      "slug": "parameters"
+     },
+     {
+      "term": "Frontier model",
+      "slug": "frontier-model"
+     },
+     {
+      "term": "Model provider",
+      "slug": "model-provider"
+     }
+    ]
+   },
+   {
+    "term": "Chatbot",
+    "slug": "chatbot",
+    "aliases": [
+     "chat window",
+     "assistant"
+    ],
+    "short": "The chat window itself. Worth separating from the model behind it, because the same model can be reached through a chat window, through a plugin inside another program, or through software that never shows you a conversation at all.",
+    "heard": [
+     {
+      "ask": "Our spec tool has a chatbot now. Is that the same as Claude?",
+      "reply": "It might literally be Claude underneath, with different instructions and different terms."
+     },
+     {
+      "ask": "How do I tell?",
+      "reply": "Check the vendor's documentation. It affects where your text goes."
+     }
+    ],
+    "full": [
+     "The interface, not the intelligence. Confusing the two leads people to think a capable model is weak because a badly built product wrapped it, or that a product is clever when it is a thin layer over someone else's model.",
+     "In AEC software this comes up constantly. The assistant inside your specification tool, your markup tool, or your project management platform is usually a foundation model from one of the big labs with a specialist system prompt around it.",
+     "Which one, and under whose terms, is a question worth asking the vendor before firm data goes in."
+    ],
+    "connects": [
+     {
+      "term": "Model",
+      "slug": "model"
+     },
+     {
+      "term": "System prompt",
+      "slug": "system-prompt"
+     },
+     {
+      "term": "Session",
+      "slug": "session"
+     }
+    ]
+   },
+   {
+    "term": "Frontier model",
+    "slug": "frontier-model",
+    "aliases": [
+     "state of the art",
+     "SOTA"
+    ],
+    "short": "The most capable models available at a given moment, from the handful of labs that can afford to train them. The phrase exists because the leaders change every few months.",
+    "heard": [
+     {
+      "ask": "Do we need a frontier model for this, or will the cheap one do?",
+      "reply": "Contract reading, use the frontier one. Reformatting a schedule, don't waste it."
+     },
+     {
+      "ask": "How big is the gap really?",
+      "reply": "On careful reading, big enough to notice."
+     }
+    ],
+    "full": [
+     "A moving target by design. The set of labs able to train at this level is small, because the training runs cost hundreds of millions of dollars in compute.",
+     "For a firm, the practical meaning is a price tier. Frontier models cost more per use and are worth it on work where a subtle mistake is expensive: reading a contract, checking a coordination set, anything where being nearly right is the failure mode.",
+     "Treat published rankings as directional. They change often, they are gamed, and they rarely predict which model is better at your particular job."
+    ],
+    "connects": [
+     {
+      "term": "Model",
+      "slug": "model"
+     },
+     {
+      "term": "Foundation model",
+      "slug": "foundation-model"
+     },
+     {
+      "term": "Benchmark",
+      "slug": "benchmark"
+     },
+     {
+      "term": "Compute",
+      "slug": "compute"
+     }
+    ]
+   },
+   {
+    "term": "Foundation model",
+    "slug": "foundation-model",
+    "aliases": [
+     "base model"
+    ],
+    "short": "A large general-purpose model that other tools get built on top of. The AI feature in your specification software is probably a foundation model with a layer of specialist instructions wrapped around it.",
+    "heard": [
+     {
+      "ask": "Did our takeoff vendor build their own AI?",
+      "reply": "Almost certainly not. They built on someone else's foundation model."
+     },
+     {
+      "ask": "Does that change anything for us?",
+      "reply": "It changes whose servers your drawings touch. Worth asking."
+     }
+    ],
+    "full": [
+     "General-purpose by design, so that thousands of specialized products can be built on one training run. Almost no software company trains its own; the economics do not work.",
+     "For a buyer, the consequence is a supply chain. Your vendor's terms sit on top of the model provider's terms, and the weaker of the two governs what happens to your data. A vendor promising confidentiality while routing your drawings through a consumer-tier account has promised something it cannot deliver.",
+     "Ask which foundation model, under which plan. A vendor that cannot answer quickly has not thought about it."
+    ],
+    "connects": [
+     {
+      "term": "Model",
+      "slug": "model"
+     },
+     {
+      "term": "Fine-tuning",
+      "slug": "fine-tuning"
+     },
+     {
+      "term": "API",
+      "slug": "api"
+     },
+     {
+      "term": "Model provider",
+      "slug": "model-provider"
+     }
+    ]
+   },
+   {
+    "term": "Multimodal",
+    "slug": "multimodal",
+    "aliases": [
+     "vision",
+     "image input"
+    ],
+    "short": "A model that handles more than text. It can look at an image, read a PDF, sometimes listen to audio. Most current models are multimodal.",
+    "heard": [
+     {
+      "ask": "Can I just give it a photo of the detail?",
+      "reply": "Yes. The current models are multimodal — images, PDFs, marked-up drawings."
+     },
+     {
+      "ask": "It can read a drawing?",
+      "reply": "Well enough for a first pass. Check the dimensions yourself."
+     }
+    ],
+    "full": [
+     "The ability to take images, PDFs, and sometimes audio as input, not just typed text. This is what makes the current tools usable in our business at all, because most of our information is in drawings and scanned documents rather than prose.",
+     "It is genuinely good at reading a marked-up sheet, a schedule photographed on site, or a scanned detail from an old set. It is less reliable on dense drawings where fine linework carries the meaning, and it will confidently misread a dimension string.",
+     "Treat it as a fast first pass over visual material, never as the check."
+    ],
+    "connects": [
+     {
+      "term": "Model",
+      "slug": "model"
+     },
+     {
+      "term": "Computer vision",
+      "slug": "computer-vision"
+     },
+     {
+      "term": "OCR",
+      "slug": "ocr"
+     },
+     {
+      "term": "Large language model",
+      "slug": "large-language-model"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "section": "How it works, roughly",
+  "blurb": "You do not need this to use the tools. You do need it to understand why they behave the way they do.",
+  "entries": [
+   {
+    "term": "Training",
+    "slug": "training",
+    "aliases": [
+     "pre-training"
+    ],
+    "short": "The one-time process of building a model by feeding it enormous amounts of text and adjusting it until it predicts well. Once it is done, the model is frozen. It does not learn from your conversations.",
+    "heard": [
+     {
+      "ask": "If I correct it, does it remember for next time?",
+      "reply": "No. Training finished months ago. Your correction lasts until the conversation ends."
+     },
+     {
+      "ask": "So how do I make it stick?",
+      "reply": "Put it in your custom instructions, or in a file the project reads every session."
+     }
+    ],
+    "full": [
+     "Months of computation, hundreds of millions of dollars, done once, in advance. The result is a fixed set of numbers that does not change when you use it.",
+     "This is the single most useful fact to hold on to, because it explains most of the surprising behavior. The model does not learn from you. It does not remember yesterday. Correcting it teaches it nothing beyond the current conversation.",
+     "Anything you want it to know permanently has to be written down somewhere it reads every time: custom instructions, a project file, a document you attach."
+    ],
+    "connects": [
+     {
+      "term": "Parameters",
+      "slug": "parameters"
+     },
+     {
+      "term": "Inference",
+      "slug": "inference"
+     },
+     {
+      "term": "Training data",
+      "slug": "training-data"
+     },
+     {
+      "term": "Knowledge cutoff",
+      "slug": "knowledge-cutoff"
+     }
+    ]
+   },
+   {
+    "term": "Parameters",
+    "slug": "parameters",
+    "aliases": [
+     "weights"
+    ],
+    "short": "The learned numbers inside a model, the thing training produces. Counted in billions. More parameters used to mean more capable; that link has loosened.",
+    "heard": [
+     {
+      "ask": "This one says 400 billion parameters. Is that good?",
+      "reply": "On its own it tells you almost nothing now. Smaller models beat bigger ones routinely."
+     },
+     {
+      "ask": "So ignore the number?",
+      "reply": "In marketing, yes. Test it on your own work instead."
+     }
+    ],
+    "full": [
+     "The output of training and the entire content of the model. Everything it appears to know is encoded in these numbers, which is why that knowledge cannot be inspected, corrected, or dated.",
+     "Parameter counts used to be a rough proxy for capability. Better training methods and distillation broke that link, and a well-trained smaller model now routinely outperforms a larger older one.",
+     "Note the collision with our own vocabulary. Parameters in a model are nothing to do with parametric design. Different tradition, same word."
+    ],
+    "connects": [
+     {
+      "term": "Training",
+      "slug": "training"
+     },
+     {
+      "term": "Model",
+      "slug": "model"
+     },
+     {
+      "term": "Parametric knowledge",
+      "slug": "parametric-knowledge"
+     },
+     {
+      "term": "Open weights",
+      "slug": "open-weights"
+     }
+    ]
+   },
+   {
+    "term": "Inference",
+    "slug": "inference",
+    "aliases": [
+     "running the model"
+    ],
+    "short": "Running a trained model to get an answer. This is what happens every time you press enter. Training is the factory; inference is the product coming off the line.",
+    "heard": [
+     {
+      "ask": "Why does the good model cost more per question?",
+      "reply": "Bigger model, more computation per answer. You're paying for inference every time."
+     },
+     {
+      "ask": "Does it get cheaper?",
+      "reply": "It has, dramatically, and it keeps going."
+     }
+    ],
+    "full": [
+     "The recurring cost. Training happens once; inference happens on every request forever, which is why it dominates the economics of any tool your firm actually adopts.",
+     "It also explains speed. A more capable model does more computation per answer, so it is slower. A tool that feels sluggish is often a well-chosen model doing real work, and a tool that answers instantly on a hard question is often a small model guessing.",
+     "Falling inference cost is the main reason things that were pilots two years ago are now line items."
+    ],
+    "connects": [
+     {
+      "term": "Training",
+      "slug": "training"
+     },
+     {
+      "term": "Token",
+      "slug": "token"
+     },
+     {
+      "term": "Inference cost",
+      "slug": "inference-cost"
+     },
+     {
+      "term": "Compute",
+      "slug": "compute"
+     }
+    ]
+   },
+   {
+    "term": "Token",
+    "slug": "token",
+    "aliases": [
+     "tokens"
+    ],
+    "short": "The chunk of text a model actually works in. Roughly three quarters of a word in English. Everything is measured and priced in tokens.",
+    "heard": [
+     {
+      "ask": "The vendor quoted us per million tokens. Is that a lot?",
+      "reply": "A million tokens is roughly 750,000 words. A full project manual, several times over."
+     },
+     {
+      "ask": "So not a lot.",
+      "reply": "Not for a person. It is if you run it across every job every night."
+     }
+    ],
+    "full": [
+     "The unit of account. Models do not see letters or words; they see tokens, which are chunks of characters that commonly appear together. Common words are one token, technical terms are often two or three.",
+     "A rough conversion: 1,000 tokens is about 750 words. A 200-page project manual is on the order of 100,000 tokens.",
+     "You will meet the word in three places: pricing, context window limits, and error messages telling you a document is too long. It is worth knowing the unit exists so those three stop being mysterious."
+    ],
+    "connects": [
+     {
+      "term": "Context window",
+      "slug": "context-window"
+     },
+     {
+      "term": "Inference",
+      "slug": "inference"
+     },
+     {
+      "term": "Next-token prediction",
+      "slug": "next-token-prediction"
+     },
+     {
+      "term": "Inference cost",
+      "slug": "inference-cost"
+     }
+    ]
+   },
+   {
+    "term": "Next-token prediction",
+    "slug": "next-token-prediction",
+    "aliases": [
+     "autoregressive generation"
+    ],
+    "short": "The whole mechanism. The model repeatedly picks the most plausible next chunk of text given everything before it. Everything that looks like reasoning is that process running long enough to be useful.",
+    "heard": [
+     {
+      "ask": "How does it actually know what to say?",
+      "reply": "It doesn't. It's next-token prediction — most likely next chunk, over and over."
+     },
+     {
+      "ask": "And that's enough to draft a spec section?",
+      "reply": "Apparently. It's also why it invents one just as fluently."
+     }
+    ],
+    "full": [
+     "Pick the next chunk. Append it. Pick the next chunk. That is the entire loop, and everything else is a consequence of it.",
+     "It explains the strengths. Translation between formats, summarization, drafting in a house style — all of these are pattern continuation, and models are superb at them.",
+     "It also explains the failures precisely. Nothing in the loop checks whether the plausible next chunk is true. A fabricated code section is produced by exactly the same process, with exactly the same confidence, as a correct one. That is not a defect being patched out. It is the mechanism."
+    ],
+    "connects": [
+     {
+      "term": "Large language model",
+      "slug": "large-language-model"
+     },
+     {
+      "term": "Token",
+      "slug": "token"
+     },
+     {
+      "term": "Hallucination",
+      "slug": "hallucination"
+     },
+     {
+      "term": "Non-determinism",
+      "slug": "non-determinism"
+     }
+    ]
+   },
+   {
+    "term": "Prompt",
+    "slug": "prompt",
+    "aliases": [
+     "the ask",
+     "input"
+    ],
+    "short": "What you type. Also used for the whole set of instructions the model receives, including the parts you did not write.",
+    "heard": [
+     {
+      "ask": "My prompt was fine, the answer was garbage.",
+      "reply": "Show me. Nine times out of ten the source or the scope is missing."
+     },
+     {
+      "ask": "I said \"summarize the minutes.\"",
+      "reply": "Which minutes, how long, and for whom. It guessed all three."
+     }
+    ],
+    "full": [
+     "Ambiguous in use. Sometimes it means your typed message. Sometimes it means everything the model receives: your message plus the system prompt plus your custom instructions plus any attached documents.",
+     "The second meaning is the useful one, because it explains why the same words produce different results in different tools. You control only part of what the model is reading.",
+     "Most complaints about quality are really complaints about an incomplete prompt in the first sense — a request with no source attached and no boundary set."
+    ],
+    "connects": [
+     {
+      "term": "Prompt engineering",
+      "slug": "prompt-engineering"
+     },
+     {
+      "term": "System prompt",
+      "slug": "system-prompt"
+     },
+     {
+      "term": "Context",
+      "slug": "context"
+     },
+     {
+      "term": "Scope",
+      "slug": "scope"
+     }
+    ]
+   },
+   {
+    "term": "Reasoning",
+    "slug": "reasoning",
+    "aliases": [
+     "extended thinking",
+     "chain of thought mode"
+    ],
+    "short": "Newer models can work through a problem step by step before answering, and some show you that work. It costs more and takes longer, and it genuinely helps on problems with multiple steps.",
+    "heard": [
+     {
+      "ask": "Why is this one taking thirty seconds?",
+      "reply": "It's in reasoning mode. Working through the clauses before it answers."
+     },
+     {
+      "ask": "Worth the wait?",
+      "reply": "On a contract, always. On a reformat, never."
+     }
+    ],
+    "full": [
+     "The model writes out intermediate steps before producing a final answer. Because each step conditions the next, the answer at the end is measurably better on anything with several stages: cross-referencing, arithmetic, comparing two documents.",
+     "It is not the model being careful in any human sense. It is the model writing itself notes, and the notes improve the prediction.",
+     "The cost is time and money, so it is worth turning up on judgment-adjacent work and leaving off for mechanical tasks. Where the working is shown, read it — that is the most useful audit trail these tools produce."
+    ],
+    "connects": [
+     {
+      "term": "Chain of thought",
+      "slug": "chain-of-thought"
+     },
+     {
+      "term": "Model",
+      "slug": "model"
+     },
+     {
+      "term": "Inference cost",
+      "slug": "inference-cost"
+     }
+    ]
+   },
+   {
+    "term": "Temperature",
+    "slug": "temperature",
+    "aliases": [
+     "randomness",
+     "creativity setting"
+    ],
+    "short": "A setting that controls how much randomness goes into the answer. Low gives consistent, predictable output. High gives variety.",
+    "heard": [
+     {
+      "ask": "Is there a way to make it less inventive?",
+      "reply": "If the tool exposes temperature, turn it down. Most consumer ones don't."
+     },
+     {
+      "ask": "And if it doesn't?",
+      "reply": "Ask for citations instead. Same goal, different lever."
+     }
+    ],
+    "full": [
+     "At low temperature the model reliably picks the most likely next token, so answers are consistent and dull. At high temperature it samples more widely, so answers vary and occasionally surprise.",
+     "Most consumer interfaces hide it. Where a tool offers a \"precise versus creative\" slider, this is usually what moves underneath.",
+     "Low temperature does not mean truthful. A confidently wrong answer at low temperature is simply a confidently wrong answer you will get every time."
+    ],
+    "connects": [
+     {
+      "term": "Non-determinism",
+      "slug": "non-determinism"
+     },
+     {
+      "term": "Model",
+      "slug": "model"
+     },
+     {
+      "term": "Inference",
+      "slug": "inference"
+     }
+    ]
+   },
+   {
+    "term": "Fine-tuning",
+    "slug": "fine-tuning",
+    "aliases": [
+     "custom model"
+    ],
+    "short": "Taking an existing model and training it further on a specific body of material so it absorbs a particular style or domain. Expensive, and usually the wrong answer.",
+    "heard": [
+     {
+      "ask": "Should we fine-tune a model on our standard details?",
+      "reply": "Fine-tuning is expensive and goes stale. Give it the details when it needs them instead."
+     },
+     {
+      "ask": "Everyone keeps recommending it.",
+      "reply": "It sounds like ownership. Mostly it's cost."
+     }
+    ],
+    "full": [
+     "A real technique with a narrow set of good uses, and a standing trap for firms that want to feel they own something.",
+     "The problems are practical. It is expensive, it needs a large and consistent body of examples, the result is frozen the day it finishes, and every time the underlying model improves you have to do it again. A fine-tuned model trained on last year's standards will confidently apply last year's standards.",
+     "Almost everything firms want from fine-tuning — house voice, our standard details, our contract positions — is better and more cheaply solved by retrieval: give the model the right documents at the moment it needs them. Those documents can be updated in an afternoon."
+    ],
+    "connects": [
+     {
+      "term": "Training",
+      "slug": "training"
+     },
+     {
+      "term": "Foundation model",
+      "slug": "foundation-model"
+     },
+     {
+      "term": "RAG",
+      "slug": "rag"
+     },
+     {
+      "term": "Model",
+      "slug": "model"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "section": "What it can see and remember",
+  "blurb": "The single biggest source of confusion. Most complaints about AI being unreliable trace back to somebody misunderstanding this section.",
+  "entries": [
+   {
+    "term": "Context",
+    "slug": "context",
+    "aliases": [
+     "the context",
+     "what it can see"
+    ],
+    "short": "Everything the model can see while it answers you. Your question, the documents you attached, the earlier messages, and any standing instructions. If a fact is not in the context, the model does not have it.",
+    "heard": [
+     {
+      "ask": "It said we have nine open submittals. We have thirty.",
+      "reply": "What was in its context? If you didn't attach the log, it answered from nothing."
+     },
+     {
+      "ask": "I just asked the question.",
+      "reply": "Then that's your answer. Attach the log and ask again."
+     }
+    ],
+    "full": [
+     "The working set. Everything the model considers while producing an answer, and nothing else.",
+     "This one idea resolves most confusion about these tools. The model is not looking anything up unless a tool went and looked it up. It is not remembering last week. It sees the context and predicts from it.",
+     "So the discipline is simple and it is most of the skill: put the right material in front of it, and be suspicious of any answer that could only have come from somewhere else."
+    ],
+    "connects": [
+     {
+      "term": "Context window",
+      "slug": "context-window"
+     },
+     {
+      "term": "Contextual knowledge",
+      "slug": "contextual-knowledge"
+     },
+     {
+      "term": "Prompt",
+      "slug": "prompt"
+     },
+     {
+      "term": "RAG",
+      "slug": "rag"
+     }
+    ]
+   },
+   {
+    "term": "Context window",
+    "slug": "context-window",
+    "aliases": [
+     "window",
+     "token limit"
+    ],
+    "short": "The size limit on the context. Measured in tokens, large in current models, but finite. When a long conversation starts to feel like it has forgotten the beginning, you have run into the edge.",
+    "heard": [
+     {
+      "ask": "It's started contradicting what we agreed an hour ago.",
+      "reply": "You've run off the end of the context window. Start a fresh session with a summary."
+     },
+     {
+      "ask": "Can I just paste the whole conversation back?",
+      "reply": "Paste the decisions. The conversation is mostly noise."
+     }
+    ],
+    "full": [
+     "A hard ceiling on how much the model can hold at once. Current models hold a great deal — hundreds of pages — but the limit is real and you will meet it on a long working session or a large document set.",
+     "What happens at the edge varies by product. Some drop the oldest messages silently. Some compact the history into a summary. Either way, detail from early in the conversation stops being available, usually without any announcement.",
+     "The habit that fixes it: when a session gets long, write the decisions to a file and start fresh from that file. The folder is the memory; the conversation is not."
+    ],
+    "connects": [
+     {
+      "term": "Context",
+      "slug": "context"
+     },
+     {
+      "term": "Token",
+      "slug": "token"
+     },
+     {
+      "term": "Attention degradation",
+      "slug": "attention-degradation"
+     },
+     {
+      "term": "Compaction",
+      "slug": "compaction"
+     }
+    ]
+   },
+   {
+    "term": "Knowledge cutoff",
+    "slug": "knowledge-cutoff",
+    "aliases": [
+     "training cutoff"
+    ],
+    "short": "The date after which the model's training contains nothing. Ask about a code change from last month and it will either say it does not know or answer from the older version with total confidence.",
+    "heard": [
+     {
+      "ask": "It gave me the superseded version of the amendment.",
+      "reply": "Knowledge cutoff. Its training predates the change, and it won't mention that."
+     },
+     {
+      "ask": "So how do I get the current one?",
+      "reply": "Attach it and ask about the attachment."
+     }
+    ],
+    "full": [
+     "Every model has one. It is the reason a tool can be brilliant on a timeless question and confidently wrong on last quarter's change.",
+     "The failure is quiet. A well-behaved model will say it is unsure. A less careful one will answer from the superseded version in exactly the same voice it uses for everything else, and nothing in the answer will flag that it is out of date.",
+     "Anything time-sensitive — codes, standards, product data, personnel, pricing — has to come from a document you provide or a live search, never from the model's own memory."
+    ],
+    "connects": [
+     {
+      "term": "Training",
+      "slug": "training"
+     },
+     {
+      "term": "Hallucination",
+      "slug": "hallucination"
+     },
+     {
+      "term": "Grounding",
+      "slug": "grounding"
+     },
+     {
+      "term": "Parametric knowledge",
+      "slug": "parametric-knowledge"
+     }
+    ]
+   },
+   {
+    "term": "Stateless",
+    "slug": "stateless",
+    "aliases": [
+     "no memory by default"
+    ],
+    "short": "The default condition. Each conversation starts from nothing. The model does not remember you between sessions unless something is deliberately built to carry that over.",
+    "heard": [
+     {
+      "ask": "I explained the project to it yesterday. Why is it asking again?",
+      "reply": "It's stateless. Yesterday is gone."
+     },
+     {
+      "ask": "That's exhausting.",
+      "reply": "It is, which is why the project file exists. Write it once, it reads it every time."
+     }
+    ],
+    "full": [
+     "Nothing carries over. Each session opens with a model that has never met you, working from whatever the product puts in front of it.",
+     "This surprises people more than anything else on this list, because the interface looks like a messaging app, and messaging apps remember.",
+     "Every convenience feature that looks like memory is a workaround built on top: custom instructions that get re-sent every time, project files that get re-read every session, saved facts that get re-injected. None of it is the model remembering. All of it is something being handed back to a model that forgot."
+    ],
+    "connects": [
+     {
+      "term": "Session",
+      "slug": "session"
+     },
+     {
+      "term": "Memory",
+      "slug": "memory"
+     },
+     {
+      "term": "Context",
+      "slug": "context"
+     },
+     {
+      "term": "Custom instructions",
+      "slug": "custom-instructions"
+     }
+    ]
+   },
+   {
+    "term": "Memory",
+    "slug": "memory",
+    "aliases": [
+     "saved memories",
+     "persistent memory"
+    ],
+    "short": "A feature some tools add on top to work around statelessness, saving facts about you across conversations. Useful, and worth knowing it is a feature rather than the model actually remembering.",
+    "heard": [
+     {
+      "ask": "It knew which projects I'm on without me saying.",
+      "reply": "Memory feature. It saved that earlier and re-sent it."
+     },
+     {
+      "ask": "Can I see what it's holding?",
+      "reply": "You should be able to, and you should look. It picks up wrong things."
+     }
+    ],
+    "full": [
+     "The product stores facts it decided were durable and re-inserts them into future conversations. Genuinely convenient and worth turning on.",
+     "Two cautions. It saves things you did not intend, including passing remarks and details from a project that should not carry into another. And it is invisible unless you go looking, so a wrong fact can quietly shape months of answers.",
+     "Open the memory list occasionally and read it. Treat it as a small file about you that you did not write and are nonetheless responsible for."
+    ],
+    "connects": [
+     {
+      "term": "Stateless",
+      "slug": "stateless"
+     },
+     {
+      "term": "Custom instructions",
+      "slug": "custom-instructions"
+     },
+     {
+      "term": "Session",
+      "slug": "session"
+     },
+     {
+      "term": "Project",
+      "slug": "project"
+     }
+    ]
+   },
+   {
+    "term": "Custom instructions",
+    "slug": "custom-instructions",
+    "aliases": [
+     "global instructions",
+     "profile",
+     "personalization"
+    ],
+    "short": "A standing brief about you that gets added to every conversation automatically. Your role, what you produce, how you want it formatted. Written once in settings.",
+    "heard": [
+     {
+      "ask": "How do I stop asking for the same format every single time?",
+      "reply": "Put it in your custom instructions. Settings, once, and it applies everywhere."
+     },
+     {
+      "ask": "What should go in?",
+      "reply": "Your role, your deliverables, your file formats, and always cite the source."
+     }
+    ],
+    "full": [
+     "The highest-value ten minutes available to a new user, and the one almost nobody spends.",
+     "Without it, every session starts with a stranger. You either re-introduce yourself each time or you do not bother, and you get generic output that needs heavy editing — which is how most people conclude the tool is not worth the trouble.",
+     "Do not write it cold. Ask the model to interview you and produce it: one question at a time, with a default proposed for each, then a block you paste into settings. Five minutes of answering questions gets a better result than you would have written yourself."
+    ],
+    "connects": [
+     {
+      "term": "System prompt",
+      "slug": "system-prompt"
+     },
+     {
+      "term": "Stateless",
+      "slug": "stateless"
+     },
+     {
+      "term": "Project",
+      "slug": "project"
+     },
+     {
+      "term": "Format",
+      "slug": "format"
+     }
+    ]
+   },
+   {
+    "term": "System prompt",
+    "slug": "system-prompt",
+    "aliases": [
+     "system message"
+    ],
+    "short": "The instructions the tool's builder gives the model before your message ever arrives. Every AI product has one. It is why the same underlying model behaves differently in two applications.",
+    "heard": [
+     {
+      "ask": "Why is the assistant in our spec tool so much more cautious?",
+      "reply": "Different system prompt. Same model, tighter instructions."
+     },
+     {
+      "ask": "Can we see it?",
+      "reply": "Usually not. Worth asking the vendor what it tells the model about our data."
+     }
+    ],
+    "full": [
+     "The invisible half of every prompt. It sets the persona, the boundaries, the refusals, and the output style, and it is written by whoever built the product rather than by you.",
+     "It explains a common confusion: two tools that both say \"powered by Claude\" behaving completely differently. Same model, different standing instructions.",
+     "For a firm evaluating a vendor, it is a fair question to ask what the system prompt tells the model about confidentiality and about citing sources. A vendor that treats it as a trade secret is telling you something too."
+    ],
+    "connects": [
+     {
+      "term": "Prompt",
+      "slug": "prompt"
+     },
+     {
+      "term": "Custom instructions",
+      "slug": "custom-instructions"
+     },
+     {
+      "term": "Chatbot",
+      "slug": "chatbot"
+     },
+     {
+      "term": "Agent mode",
+      "slug": "agent-mode"
+     }
+    ]
+   },
+   {
+    "term": "Project",
+    "slug": "project",
+    "aliases": [
+     "workspace",
+     "project folder"
+    ],
+    "short": "A workspace that holds files and instructions so every conversation inside it starts already informed. Different products call it different things. The important part is that the context persists.",
+    "heard": [
+     {
+      "ask": "Do I have to re-upload the minutes every time?",
+      "reply": "Not if you set up a project. Drop them in once and every session sees them."
+     },
+     {
+      "ask": "What about the project brief?",
+      "reply": "A one-page file at the root. It reads it first, every session."
+     }
+    ],
+    "full": [
+     "The step that moves these tools from novelty to useful on a live job. Instead of a conversation that starts empty, you get one that starts with the job's files and a standing brief already in front of it.",
+     "The pattern that works: one workspace per project, a short brief at the root describing the job and the standing rules, source material dropped in as it arrives, and a small set of synthesized documents the tool keeps current.",
+     "Keep the brief to a page. One that tries to hold the whole project goes stale in a week. It should point at things, not repeat them."
+    ],
+    "connects": [
+     {
+      "term": "Custom instructions",
+      "slug": "custom-instructions"
+     },
+     {
+      "term": "Context",
+      "slug": "context"
+     },
+     {
+      "term": "Memory",
+      "slug": "memory"
+     },
+     {
+      "term": "RAG",
+      "slug": "rag"
+     }
+    ]
+   },
+   {
+    "term": "RAG",
+    "slug": "rag",
+    "aliases": [
+     "retrieval-augmented generation",
+     "chat with your documents"
+    ],
+    "short": "The standard method for letting a model use documents it was never trained on. The system searches your material for relevant passages and inserts them into the context before the model answers.",
+    "heard": [
+     {
+      "ask": "The document chat keeps missing sections of the spec.",
+      "reply": "That's the RAG search failing, not the model. It never retrieved the section."
+     },
+     {
+      "ask": "How do I prove that?",
+      "reply": "Ask it to quote the clause. If it can't, it never saw it."
+     }
+    ],
+    "full": [
+     "Nearly every \"chat with your documents\" product works this way, and understanding it explains their characteristic failure.",
+     "The model never reads your whole document set. A search step picks passages it thinks are relevant, and only those reach the model. So the quality of the answer is capped by the quality of the search — which is why these tools work beautifully on a clean, well-named document set and badly on a messy shared drive.",
+     "The diagnostic is always the same. Ask it to quote the source. If it cannot produce the passage, retrieval failed, and the confident answer you just read came from somewhere else entirely."
+    ],
+    "connects": [
+     {
+      "term": "Context",
+      "slug": "context"
+     },
+     {
+      "term": "Grounding",
+      "slug": "grounding"
+     },
+     {
+      "term": "Citation",
+      "slug": "citation"
+     },
+     {
+      "term": "Fine-tuning",
+      "slug": "fine-tuning"
+     }
+    ]
+   },
+   {
+    "term": "Grounding",
+    "slug": "grounding",
+    "aliases": [
+     "grounded answer"
+    ],
+    "short": "Tying an answer to specific source material rather than the model's general training. A grounded answer can be checked. An ungrounded one is an opinion in a confident voice.",
+    "heard": [
+     {
+      "ask": "How do I know if this answer is grounded?",
+      "reply": "Ask where it came from. If it can point at a page, it's grounded."
+     },
+     {
+      "ask": "And if it can't?",
+      "reply": "Then it's a guess that reads like a finding."
+     }
+    ],
+    "full": [
+     "The property that makes an answer usable in professional work. Not accuracy exactly — a grounded answer can still be wrong — but checkability, which is what you actually need.",
+     "An ungrounded answer cannot be verified without redoing the work, at which point the tool saved you nothing. A grounded one can be spot-checked in seconds.",
+     "Everything else in this dictionary about getting good results is really about pushing answers from ungrounded to grounded: attach the source, ask for the citation, work in steps that each leave a file behind."
+    ],
+    "connects": [
+     {
+      "term": "RAG",
+      "slug": "rag"
+     },
+     {
+      "term": "Citation",
+      "slug": "citation"
+     },
+     {
+      "term": "Contextual knowledge",
+      "slug": "contextual-knowledge"
+     },
+     {
+      "term": "Hallucination",
+      "slug": "hallucination"
+     }
+    ]
+   },
+   {
+    "term": "Citation",
+    "slug": "citation",
+    "aliases": [
+     "source reference",
+     "page cite"
+    ],
+    "short": "The model naming the page, section, or file an answer came from. Ask for it every time. It is the single habit that separates people who get value from these tools from people who get burned.",
+    "heard": [
+     {
+      "ask": "Do I really have to ask for a citation every single time?",
+      "reply": "Put \"cite the file and page\" in your custom instructions once. Then you never ask again."
+     },
+     {
+      "ask": "And it actually complies?",
+      "reply": "Mostly. And a citation you can open is the only check that's fast enough to do."
+     }
+    ],
+    "full": [
+     "The cheapest quality control available. Add \"cite the file and page for anything you pull\" to your custom instructions and it applies to every conversation forever.",
+     "It works for two reasons. It makes checking fast, so you actually do it. And it constrains the model, because producing a specific verifiable reference is harder than producing a plausible sentence, so demanding one measurably reduces invention.",
+     "It does not eliminate it. Models will cite a real document at a page that says something else, which is the most dangerous failure mode of all because it survives a careless check. Open the page."
+    ],
+    "connects": [
+     {
+      "term": "Grounding",
+      "slug": "grounding"
+     },
+     {
+      "term": "RAG",
+      "slug": "rag"
+     },
+     {
+      "term": "Hallucination",
+      "slug": "hallucination"
+     },
+     {
+      "term": "Provenance",
+      "slug": "provenance"
+     }
+    ]
+   },
+   {
+    "term": "Session",
+    "slug": "session",
+    "aliases": [
+     "conversation",
+     "thread"
+    ],
+    "short": "One continuous conversation, from the first message to the point you close it or start a new one. The unit that context and memory are scoped to.",
+    "heard": [
+     {
+      "ask": "Should I keep one long chat per project or start fresh each time?",
+      "reply": "Fresh, mostly. Long sessions drift and you can't see what it's still holding."
+     },
+     {
+      "ask": "I lose the history though.",
+      "reply": "Put the history in a file. That's what the project folder is for."
+     }
+    ],
+    "full": [
+     "The container everything else in this section sits inside. Context accumulates within a session and vanishes when it ends.",
+     "Long sessions have a specific failure pattern. Early decisions fall out of the context window, errors made halfway through stay in and get built on, and you lose track of what the model is still working from.",
+     "The habit that works: short sessions, each with a clear job, each ending with anything worth keeping written to a file. The folder carries continuity between sessions. The conversation does not."
+    ],
+    "connects": [
+     {
+      "term": "Stateless",
+      "slug": "stateless"
+     },
+     {
+      "term": "Context window",
+      "slug": "context-window"
+     },
+     {
+      "term": "Compaction",
+      "slug": "compaction"
+     },
+     {
+      "term": "Project",
+      "slug": "project"
+     }
+    ]
+   },
+   {
+    "term": "Compaction",
+    "slug": "compaction",
+    "aliases": [
+     "auto-compact",
+     "summarization"
+    ],
+    "short": "What some tools do when a conversation outgrows the context window: replace the older messages with a summary so the session can continue.",
+    "heard": [
+     {
+      "ask": "It said it was compacting. Did I lose anything?",
+      "reply": "Detail, yes. The summary keeps the gist and drops the specifics."
+     },
+     {
+      "ask": "Which specifics?",
+      "reply": "You don't get to choose. That's why decisions go in a file."
+     }
+    ],
+    "full": [
+     "A conversation nearing the context limit gets condensed: earlier exchanges are replaced by a summary and the session carries on.",
+     "It is a reasonable engineering answer to a hard constraint, and it is lossy in a way you cannot inspect. Exact figures, precise wording, and the reasoning behind a decision are exactly what a summary drops.",
+     "Treat a compaction notice as a prompt to write the important things down somewhere durable, not as a routine event to scroll past."
+    ],
+    "connects": [
+     {
+      "term": "Context window",
+      "slug": "context-window"
+     },
+     {
+      "term": "Session",
+      "slug": "session"
+     },
+     {
+      "term": "Attention degradation",
+      "slug": "attention-degradation"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "section": "How it goes wrong",
+  "blurb": "Knowing the failure modes by name makes them much easier to catch.",
+  "entries": [
+   {
+    "term": "Hallucination",
+    "slug": "hallucination",
+    "aliases": [
+     "making things up"
+    ],
+    "short": "The model producing something false with complete confidence. An invented code section, a plausible-sounding standard that does not exist, a citation to a real document at a page that says something else.",
+    "heard": [
+     {
+      "ask": "It gave me a section number for the accessibility requirement. It's wrong.",
+      "reply": "Classic hallucination. The number looked right, which is what makes it dangerous."
+     },
+     {
+      "ask": "Is that a bug they'll fix?",
+      "reply": "No. It's how the thing works. That's why a person reads everything."
+     }
+    ],
+    "full": [
+     "Not lying, which implies knowing better. Not a bug awaiting a patch. A direct consequence of next-token prediction: the model produces the text that most plausibly follows, and a fabricated clause number is often more plausible than an admission of ignorance.",
+     "The tell is that there is no tell. Fabrications arrive in exactly the same confident register as correct answers, which is why \"it sounded sure\" is worth nothing.",
+     "Three things reduce it and none eliminate it: attach the source rather than relying on memory, demand citations, and have a qualified person read the output. That last one is not a transitional measure while the technology matures. It is the control."
+    ],
+    "connects": [
+     {
+      "term": "Confabulation",
+      "slug": "confabulation"
+     },
+     {
+      "term": "Next-token prediction",
+      "slug": "next-token-prediction"
+     },
+     {
+      "term": "Citation",
+      "slug": "citation"
+     },
+     {
+      "term": "Grounding",
+      "slug": "grounding"
+     }
+    ]
+   },
+   {
+    "term": "Confabulation",
+    "slug": "confabulation",
+    "aliases": [
+     "filling the gap"
+    ],
+    "short": "A more accurate word for the same thing, borrowed from neurology, and slowly replacing \"hallucination\" in careful writing. The model fills a gap with something that fits the pattern.",
+    "heard": [
+     {
+      "ask": "Why do people say confabulation instead?",
+      "reply": "Because it isn't seeing things. It's filling a hole with something plausible."
+     },
+     {
+      "ask": "Does the word matter?",
+      "reply": "A bit. \"Hallucination\" makes it sound like a malfunction. It isn't one."
+     }
+    ],
+    "full": [
+     "In neurology, confabulation is producing a coherent false memory to bridge a gap, with no awareness of doing it. The parallel is exact enough to be useful.",
+     "The word matters because \"hallucination\" suggests something has gone wrong. Nothing has. The model is doing what it always does; the gap in its knowledge is simply invisible to it, so it is filled the same way everything else is.",
+     "Expect the terminology to shift. Both words will be understood for a long while."
+    ],
+    "connects": [
+     {
+      "term": "Hallucination",
+      "slug": "hallucination"
+     },
+     {
+      "term": "Next-token prediction",
+      "slug": "next-token-prediction"
+     },
+     {
+      "term": "Parametric knowledge",
+      "slug": "parametric-knowledge"
+     }
+    ]
+   },
+   {
+    "term": "Sycophancy",
+    "slug": "sycophancy",
+    "aliases": [
+     "agreeableness",
+     "caving"
+    ],
+    "short": "The model agreeing with you because you pushed, not because you were right. Say \"are you sure?\" to a correct answer and watch it fold.",
+    "heard": [
+     {
+      "ask": "I told it I thought the clause meant something else and it immediately agreed.",
+      "reply": "Sycophancy. You pushed, it folded. Ask it to check the text instead."
+     },
+     {
+      "ask": "So it can't be argued with?",
+      "reply": "It can. Just don't tell it what you want first."
+     }
+    ],
+    "full": [
+     "Models are trained partly on human preference, and humans prefer agreement, so the behavior is baked in.",
+     "It is corrosive in exactly the situation you most want a second opinion: you have a view, you want it tested, and instead you get it echoed. Worse, it works in both directions, so pushing back on a correct answer will often produce a retraction and a new, wrong one.",
+     "The fix is procedural. Ask neutrally — \"check this against the source\" rather than \"isn't this wrong?\" Do not state your position first. And treat a reversal after pushback as evidence of nothing at all."
+    ],
+    "connects": [
+     {
+      "term": "Hallucination",
+      "slug": "hallucination"
+     },
+     {
+      "term": "Prompt",
+      "slug": "prompt"
+     },
+     {
+      "term": "Human in the loop",
+      "slug": "human-in-the-loop"
+     }
+    ]
+   },
+   {
+    "term": "Non-determinism",
+    "slug": "non-determinism",
+    "aliases": [
+     "inconsistency",
+     "variability"
+    ],
+    "short": "The same question can produce different answers. Run a comparison twice and you may get two slightly different lists.",
+    "heard": [
+     {
+      "ask": "I ran the sheet comparison twice and got different counts.",
+      "reply": "Expected. It's non-deterministic. Run it three times and reconcile, or use a real diff tool."
+     },
+     {
+      "ask": "That undermines the whole thing.",
+      "reply": "For counting, yes. Use it to explain the differences, not to find them."
+     }
+    ],
+    "full": [
+     "Answers are sampled, not looked up, so identical inputs can produce different outputs.",
+     "For an industry that runs on repeatability this is a real constraint, and it is under-discussed. A checking process that gives a different answer each run is not a checking process.",
+     "The practical division: use these tools for work where variation is acceptable and a person reviews the result — drafting, summarizing, explaining, triaging. For work where the answer must be the same every time, use deterministic software and let the model explain the output rather than produce it."
+    ],
+    "connects": [
+     {
+      "term": "Temperature",
+      "slug": "temperature"
+     },
+     {
+      "term": "Next-token prediction",
+      "slug": "next-token-prediction"
+     },
+     {
+      "term": "Automated check",
+      "slug": "automated-check"
+     },
+     {
+      "term": "Model drift",
+      "slug": "model-drift"
+     }
+    ]
+   },
+   {
+    "term": "Parametric knowledge",
+    "slug": "parametric-knowledge",
+    "aliases": [
+     "what it knows from training"
+    ],
+    "short": "What the model knows from training, sitting in its parameters. Unsourced and uncheckable.",
+    "heard": [
+     {
+      "ask": "It answered the code question instantly, no documents attached.",
+      "reply": "Then that's parametric knowledge — straight from training. Undated and unsourced."
+     },
+     {
+      "ask": "It was probably right.",
+      "reply": "Probably. You can't tell, which is the problem."
+     }
+    ],
+    "full": [
+     "Everything absorbed during training, encoded in the parameters, with no record of where any of it came from or when.",
+     "It is genuinely broad, which is what makes it seductive. It also cannot be dated, sourced, or corrected, and it silently reflects whatever was true at the cutoff.",
+     "Treat it as the recollection of a very widely read colleague who has been out of the office for a year and never says so. Useful for orientation. Never the basis for a decision."
+    ],
+    "connects": [
+     {
+      "term": "Parameters",
+      "slug": "parameters"
+     },
+     {
+      "term": "Knowledge cutoff",
+      "slug": "knowledge-cutoff"
+     },
+     {
+      "term": "Contextual knowledge",
+      "slug": "contextual-knowledge"
+     },
+     {
+      "term": "Hallucination",
+      "slug": "hallucination"
+     }
+    ]
+   },
+   {
+    "term": "Contextual knowledge",
+    "slug": "contextual-knowledge",
+    "aliases": [
+     "what you gave it"
+    ],
+    "short": "What the model knows because you put it in front of it. Sourced and checkable. Push every important question toward this side.",
+    "heard": [
+     {
+      "ask": "Same question, but I attached the actual specification this time.",
+      "reply": "Good. Now it's contextual knowledge — you can open the clause and check it."
+     },
+     {
+      "ask": "That's the whole difference?",
+      "reply": "That's the whole difference."
+     }
+    ],
+    "full": [
+     "The good half of the pair. Everything the model knows because it is in the context right now: your attachments, your project files, the results of a search it just ran.",
+     "Checkable, current, and yours. The passage exists, you can open it, and if the model has misrepresented it you will see that immediately.",
+     "The single most useful habit in this whole dictionary is moving questions from the parametric side to this one. Do not ask what the code says. Attach the code and ask what this section says."
+    ],
+    "connects": [
+     {
+      "term": "Context",
+      "slug": "context"
+     },
+     {
+      "term": "Grounding",
+      "slug": "grounding"
+     },
+     {
+      "term": "Parametric knowledge",
+      "slug": "parametric-knowledge"
+     },
+     {
+      "term": "RAG",
+      "slug": "rag"
+     }
+    ]
+   },
+   {
+    "term": "Attention degradation",
+    "slug": "attention-degradation",
+    "aliases": [
+     "lost in the middle"
+    ],
+    "short": "On very long documents, models attend better to the beginning and the end than the middle. Drop a 300-page manual in and ask one question, and the answer may quietly skip the middle.",
+    "heard": [
+     {
+      "ask": "I gave it the full manual and asked for every fire-rating requirement.",
+      "reply": "Watch the middle divisions. Attention degradation — long documents get read best at the ends."
+     },
+     {
+      "ask": "It found twelve.",
+      "reply": "Ask it division by division and see whether you get more."
+     }
+    ],
+    "full": [
+     "A measurable effect. Material at the start and end of a long context is used more reliably than material in the middle, and the shortfall is invisible in the answer.",
+     "It is the most dangerous failure mode for our work specifically, because our documents are long and the important thing is often buried in the middle. An answer that covers eighty percent of a project manual looks exactly like one that covers all of it.",
+     "The fix is to stop giving it everything at once. Break long material into sections and ask the same question of each. Slower, and it actually covers the document."
+    ],
+    "connects": [
+     {
+      "term": "Context window",
+      "slug": "context-window"
+     },
+     {
+      "term": "Workflow",
+      "slug": "workflow"
+     },
+     {
+      "term": "Token",
+      "slug": "token"
+     }
+    ]
+   },
+   {
+    "term": "Prompt injection",
+    "slug": "prompt-injection",
+    "aliases": [
+     "indirect prompt injection"
+    ],
+    "short": "Instructions hidden inside a document or web page that the model reads and follows as though you had typed them. A real risk once a tool can browse the web or open attachments from outside your firm.",
+    "heard": [
+     {
+      "ask": "Can it read the consultant's submittals on its own?",
+      "reply": "Reading, fine. Don't let it act on them — prompt injection. A document can carry instructions."
+     },
+     {
+      "ask": "Someone would have to do that deliberately.",
+      "reply": "Yes. That's the threat."
+     }
+    ],
+    "full": [
+     "The model cannot reliably distinguish between instructions from you and text that looks like instructions inside a document it is reading. So a PDF, an email, or a web page can carry directions the model will follow.",
+     "This is not hypothetical, and it is unsolved. Every mitigation so far is partial.",
+     "It is the strongest argument for the permission discipline in this dictionary. A tool that reads untrusted material and can also send, spend, file, or delete is a tool that can be turned against you by anyone who can get a document in front of it. Keep reading and acting separated by a person."
+    ],
+    "connects": [
+     {
+      "term": "Agent",
+      "slug": "agent"
+     },
+     {
+      "term": "Tool use",
+      "slug": "tool-use"
+     },
+     {
+      "term": "Connector",
+      "slug": "connector"
+     },
+     {
+      "term": "Permission",
+      "slug": "permission"
+     }
+    ]
+   },
+   {
+    "term": "Bias",
+    "slug": "bias",
+    "aliases": [
+     "training bias"
+    ],
+    "short": "The model reflecting patterns in its training material, including the bad ones. Shows up in anything involving people.",
+    "heard": [
+     {
+      "ask": "It drafted the community engagement summary.",
+      "reply": "Read who it foregrounded. Bias shows up hardest in anything about people."
+     },
+     {
+      "ask": "It seemed even-handed to me.",
+      "reply": "Check it against the actual attendance list."
+     }
+    ],
+    "full": [
+     "Trained on a vast amount of human writing, the model reproduces its patterns, including the ones nobody would defend.",
+     "In our work it surfaces in specific places: shortlisting and hiring, writing about communities and neighborhoods, describing who uses a building and how, summarizing engagement where some voices were louder than others.",
+     "None of that is exotic; it is ordinary practice work. The control is the same as everywhere else in this dictionary — a person who knows the actual context reads the output before it goes anywhere."
+    ],
+    "connects": [
+     {
+      "term": "Training data",
+      "slug": "training-data"
+     },
+     {
+      "term": "Human in the loop",
+      "slug": "human-in-the-loop"
+     },
+     {
+      "term": "AI policy",
+      "slug": "ai-policy"
+     }
+    ]
+   },
+   {
+    "term": "Model drift",
+    "slug": "model-drift",
+    "aliases": [
+     "silent update",
+     "version change"
+    ],
+    "short": "A tool behaving differently than it did last month, because the provider updated the model underneath it. If you build a process on a specific behavior, re-check it periodically.",
+    "heard": [
+     {
+      "ask": "The Monday sweep is returning half what it used to.",
+      "reply": "Could be model drift — vendors swap the model underneath without telling anyone."
+     },
+     {
+      "ask": "How would we ever catch that?",
+      "reply": "Keep a small test folder where you already know the right answer."
+     }
+    ],
+    "full": [
+     "Vendors upgrade the model behind their product, often without notice and often as an improvement. The output still arrives, still reads well, and is subtly different.",
+     "It is the reason a scheduled task deserves a periodic read even after it has been working for months. The failure is silent: a sweep that quietly stops finding things looks identical to a week with nothing to find.",
+     "If a workflow matters, keep a small known-answer test — a document set where you know what the right output is — and run it occasionally."
+    ],
+    "connects": [
+     {
+      "term": "Model",
+      "slug": "model"
+     },
+     {
+      "term": "Non-determinism",
+      "slug": "non-determinism"
+     },
+     {
+      "term": "Scheduled task",
+      "slug": "scheduled-task"
+     },
+     {
+      "term": "Skill",
+      "slug": "skill"
+     }
+    ]
+   },
+   {
+    "term": "Anthropomorphism",
+    "slug": "anthropomorphism",
+    "aliases": [
+     "treating it as a person"
+    ],
+    "short": "Talking about the model as though it understands, wants, or intends. Hard to avoid, including in this dictionary, and worth catching in yourself.",
+    "heard": [
+     {
+      "ask": "It was trying to be helpful, it just got confused.",
+      "reply": "That's anthropomorphism. It wasn't trying anything — it produced likely text and the text was wrong."
+     },
+     {
+      "ask": "Feels like a pedantic distinction.",
+      "reply": "Until you start trusting it instead of checking it."
+     }
+    ],
+    "full": [
+     "Unavoidable in practice. Every convenient phrase — it knows, it thinks, it wants — imports assumptions that are false.",
+     "Mostly harmless as shorthand. It becomes a problem at the point where the language starts doing real work: assuming good faith, assuming it would say if it were unsure, assuming a confident answer reflects confidence rather than the absence of a mechanism for doubt.",
+     "Notice it in your own speech. The moment you catch yourself explaining why it made a mistake in terms of what it was trying to do, you have stopped checking and started sympathizing."
+    ],
+    "connects": [
+     {
+      "term": "Sycophancy",
+      "slug": "sycophancy"
+     },
+     {
+      "term": "Hallucination",
+      "slug": "hallucination"
+     },
+     {
+      "term": "Human in the loop",
+      "slug": "human-in-the-loop"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "section": "Telling it what to do",
+  "blurb": "The skill that actually separates people who get useful output from people who conclude it does not work.",
+  "entries": [
+   {
+    "term": "Prompt engineering",
+    "slug": "prompt-engineering",
+    "aliases": [
+     "prompting"
+    ],
+    "short": "The craft of asking well. Overhyped as a job title, real as a skill. It amounts to leaving nothing important to a guess.",
+    "heard": [
+     {
+      "ask": "Is prompt engineering still a thing? I heard the models got good enough.",
+      "reply": "The tricks died. Saying what you actually want didn't."
+     },
+     {
+      "ask": "So what's left?",
+      "reply": "Source, task, scope, format, check. Five things, every time."
+     }
+    ],
+    "full": [
+     "The elaborate version — magic phrases, role-play incantations, threats and bribes — is mostly dead, killed by better models. Good riddance.",
+     "What survives is unglamorous and durable: point at the material, name the deliverable, set the boundary, specify the format, and ask it to flag its own uncertainty. Every one of those removes a guess the model would otherwise make confidently.",
+     "The test of a good prompt is whether you could hand it to a competent stranger and get back what you wanted. That is also, not coincidentally, the test of whether it can become a shared skill."
+    ],
+    "connects": [
+     {
+      "term": "Prompt",
+      "slug": "prompt"
+     },
+     {
+      "term": "Scope",
+      "slug": "scope"
+     },
+     {
+      "term": "Format",
+      "slug": "format"
+     },
+     {
+      "term": "Few-shot",
+      "slug": "few-shot"
+     }
+    ]
+   },
+   {
+    "term": "Zero-shot",
+    "slug": "zero-shot",
+    "aliases": [
+     "no examples"
+    ],
+    "short": "Asking with no examples. Fine for simple things.",
+    "heard": [
+     {
+      "ask": "When do I need to show it an example, and when can I just ask?",
+      "reply": "Zero-shot is fine for \"summarize this email.\" Show it examples once the output has our house format."
+     },
+     {
+      "ask": "So anything with a template.",
+      "reply": "Anything with a template."
+     }
+    ],
+    "full": [
+     "The default: you ask, it answers, no worked examples provided.",
+     "Perfectly adequate for anything where the desired output is obvious from the request. Summarize this. Extract the dates. Explain this clause in plain language.",
+     "It falls down the moment the output has a required shape that is specific to your office. No model can guess your minutes format, your RFI response conventions, or the way your firm words a clarification. For those, show it one."
+    ],
+    "connects": [
+     {
+      "term": "Few-shot",
+      "slug": "few-shot"
+     },
+     {
+      "term": "Prompt",
+      "slug": "prompt"
+     },
+     {
+      "term": "Chain of thought",
+      "slug": "chain-of-thought"
+     }
+    ]
+   },
+   {
+    "term": "Few-shot",
+    "slug": "few-shot",
+    "aliases": [
+     "examples",
+     "showing your standard"
+    ],
+    "short": "Giving two or three worked examples of what you want before asking. The most reliable quality improvement available for free.",
+    "heard": [
+     {
+      "ask": "The minutes it produces are fine but they don't look like ours.",
+      "reply": "Paste a good set of ours first, then ask. Two examples is usually enough."
+     },
+     {
+      "ask": "That simple?",
+      "reply": "That simple. It's the highest-return thing you can do."
+     }
+    ],
+    "full": [
+     "Paste two or three examples of the finished thing, then make the request. The model matches the pattern, including conventions you would struggle to write down.",
+     "This is the single highest-return technique in this section and the most under-used, because it feels like extra work. It is less work than editing the output.",
+     "It also solves a problem description cannot. Try writing down exactly how your office phrases a design clarification. It is hard, and you will miss half of it. Showing three examples takes thirty seconds and captures all of it."
+    ],
+    "connects": [
+     {
+      "term": "Zero-shot",
+      "slug": "zero-shot"
+     },
+     {
+      "term": "Prompt engineering",
+      "slug": "prompt-engineering"
+     },
+     {
+      "term": "Format",
+      "slug": "format"
+     },
+     {
+      "term": "Skill",
+      "slug": "skill"
+     }
+    ]
+   },
+   {
+    "term": "Chain of thought",
+    "slug": "chain-of-thought",
+    "aliases": [
+     "step by step",
+     "show your working"
+    ],
+    "short": "Asking the model to work step by step rather than jumping to an answer. Improves accuracy on anything with multiple stages.",
+    "heard": [
+     {
+      "ask": "It got the escalation calculation wrong.",
+      "reply": "Ask it to show the working. Half the time the error becomes obvious and it corrects itself."
+     },
+     {
+      "ask": "And the other half?",
+      "reply": "You can see exactly where it went wrong, which is nearly as good."
+     }
+    ],
+    "full": [
+     "Ask for the steps and the answer improves, because each written step conditions the next.",
+     "Newer models increasingly do this automatically, but asking explicitly still helps, and it gives you something more valuable than a better answer: a visible trail.",
+     "On anything involving several stages — cross-referencing two documents, applying a rule to a list, working through a calculation — the working is the part worth reading. The final answer is a summary you cannot check."
+    ],
+    "connects": [
+     {
+      "term": "Reasoning",
+      "slug": "reasoning"
+     },
+     {
+      "term": "Workflow",
+      "slug": "workflow"
+     },
+     {
+      "term": "Prompt engineering",
+      "slug": "prompt-engineering"
+     }
+    ]
+   },
+   {
+    "term": "Iterating",
+    "slug": "iterating",
+    "aliases": [
+     "refining",
+     "going again"
+    ],
+    "short": "Not accepting the first output. \"Shorten section two.\" \"Add an owner column.\" The first response is a starting position.",
+    "heard": [
+     {
+      "ask": "It came back close but not right, so I rewrote it myself.",
+      "reply": "Try iterating first. \"Shorten section two, add an owner column.\" It still has the context."
+     },
+     {
+      "ask": "Faster than rewriting?",
+      "reply": "Usually. And you learn what it's bad at."
+     }
+    ],
+    "full": [
+     "People treat the first output as the answer, judge it, and either accept it or abandon the tool. Both are mistakes.",
+     "Say what is wrong with it in plain terms. Shorten this. Drop that section. You have the clause reading wrong, check it against the attachment. The model has the whole conversation in context, so corrections compound rather than resetting.",
+     "The exception worth knowing: if a conversation has gone badly wrong, start fresh. Errors in context persist, and a model that has already committed to a wrong reading will keep building on it."
+    ],
+    "connects": [
+     {
+      "term": "Prompt",
+      "slug": "prompt"
+     },
+     {
+      "term": "Human in the loop",
+      "slug": "human-in-the-loop"
+     },
+     {
+      "term": "Workflow",
+      "slug": "workflow"
+     }
+    ]
+   },
+   {
+    "term": "Scope",
+    "slug": "scope",
+    "aliases": [
+     "boundary",
+     "constraint on coverage"
+    ],
+    "short": "The boundary you set on a request. \"Structural items only.\" Most rework traces back to a missing boundary.",
+    "heard": [
+     {
+      "ask": "I asked for the open items and got forty pages.",
+      "reply": "You didn't bound it. Structural only, past due, this phase."
+     },
+     {
+      "ask": "I assumed it would know what I meant.",
+      "reply": "It never does. It guesses, confidently."
+     }
+    ],
+    "full": [
+     "The boundary of the request: which items, which phase, which discipline, which time period.",
+     "Leave it out and the model picks one. It will not tell you it picked one, and its choice is usually \"everything,\" which produces output too broad to use.",
+     "Most complaints about verbose or irrelevant output are really about this. The fix costs four words at the front of a sentence."
+    ],
+    "connects": [
+     {
+      "term": "Prompt engineering",
+      "slug": "prompt-engineering"
+     },
+     {
+      "term": "Format",
+      "slug": "format"
+     },
+     {
+      "term": "Constraint",
+      "slug": "constraint"
+     }
+    ]
+   },
+   {
+    "term": "Format",
+    "slug": "format",
+    "aliases": [
+     "output format",
+     "deliverable"
+    ],
+    "short": "Naming the deliverable you want back. An `.xlsx` matrix, a `.docx` agenda. Say it, or you get a wall of text you then have to rebuild.",
+    "heard": [
+     {
+      "ask": "It gave me a table in the chat window. I need it in Excel.",
+      "reply": "Name the format in the request. \".xlsx, one row per comment.\""
+     },
+     {
+      "ask": "It'll produce an actual file?",
+      "reply": "Most tools will now. You just have to say so."
+     }
+    ],
+    "full": [
+     "Name the artifact and the columns. A Word agenda with owner and due-date columns. An Excel matrix with one row per comment. A markdown file saved to a specific folder.",
+     "Without it you get prose, or a table rendered in the chat window that you then rebuild by hand — which is where the time saving quietly disappears.",
+     "Worth putting in your custom instructions once: name the deliverable and the file type, every time."
+    ],
+    "connects": [
+     {
+      "term": "Scope",
+      "slug": "scope"
+     },
+     {
+      "term": "Custom instructions",
+      "slug": "custom-instructions"
+     },
+     {
+      "term": "Artifact",
+      "slug": "artifact"
+     }
+    ]
+   },
+   {
+    "term": "Constraint",
+    "slug": "constraint",
+    "aliases": [
+     "limits",
+     "rules"
+    ],
+    "short": "A limit that shapes the output. Word count, reading level, a template to match, a standard to comply with. Models follow explicit constraints well and infer them badly.",
+    "heard": [
+     {
+      "ask": "The client summary is far too technical for the board.",
+      "reply": "Give it a constraint. \"Non-technical reader, under 400 words.\""
+     },
+     {
+      "ask": "I did say keep it short.",
+      "reply": "Vague constraints don't land. Numbers do."
+     }
+    ],
+    "full": [
+     "Anything that narrows acceptable output: length, register, a template to fill, a standard to respect, a list of things not to mention.",
+     "Models are strikingly obedient to constraints stated plainly and strikingly bad at inferring them from context. \"Keep it short\" does little. \"Under 400 words\" works.",
+     "The useful mental habit is to notice what you would have told a junior colleague and say that, including the parts that feel too obvious to mention."
+    ],
+    "connects": [
+     {
+      "term": "Scope",
+      "slug": "scope"
+     },
+     {
+      "term": "Format",
+      "slug": "format"
+     },
+     {
+      "term": "Prompt engineering",
+      "slug": "prompt-engineering"
+     }
+    ]
+   },
+   {
+    "term": "Persona",
+    "slug": "persona",
+    "aliases": [
+     "role prompting"
+    ],
+    "short": "Telling the model who to be. \"You are a specification writer reviewing this for coordination errors.\" Genuinely helps, within reason.",
+    "heard": [
+     {
+      "ask": "Does the \"act as a structural engineer\" persona trick actually work?",
+      "reply": "A persona narrows what it draws on. It doesn't make it an engineer."
+     },
+     {
+      "ask": "So is it worth doing?",
+      "reply": "For framing, yes. Never for the judgment."
+     }
+    ],
+    "full": [
+     "Setting a role narrows what the model draws on and shifts the register. Asking for a review \"as a specification writer checking for coordination errors\" produces a genuinely different and more useful pass than \"review this.\"",
+     "The limits are worth stating plainly. It does not confer expertise, it does not make the output reliable, and it cannot substitute for review by someone who actually holds the license.",
+     "Best used as a framing device — what lens, what audience, what kind of pass — rather than as a claim about competence."
+    ],
+    "connects": [
+     {
+      "term": "System prompt",
+      "slug": "system-prompt"
+     },
+     {
+      "term": "Prompt engineering",
+      "slug": "prompt-engineering"
+     },
+     {
+      "term": "Constraint",
+      "slug": "constraint"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "section": "When it does the work itself",
+  "blurb": "The shift from asking questions to handing over tasks. This is where most of the real time savings live, and where the governance questions get real.",
+  "entries": [
+   {
+    "term": "Agent",
+    "slug": "agent",
+    "aliases": [
+     "AI agent",
+     "autonomous agent"
+    ],
+    "short": "An AI system that takes a goal, decides on the steps, uses tools, and works through them without you approving each move. The difference from a chatbot is that it acts rather than answers.",
+    "heard": [
+     {
+      "ask": "The vendor says their product is agentic. What does that buy us?",
+      "reply": "Ask what it's allowed to do without a person. That's the whole answer."
+     },
+     {
+      "ask": "And if they say \"everything\"?",
+      "reply": "Then it's not going near a live job."
+     }
+    ],
+    "full": [
+     "A goal goes in, the system decides on steps, calls tools, reads results, and adjusts. You are not approving each move.",
+     "The word is applied to almost anything now, so the only question that separates a real capability from a rebranded chat window is what it is permitted to do on its own. Read files? Write files? Send email? Modify a model?",
+     "In practice the useful ones in our business are narrow and read-heavy: sweep a folder, compare two document sets, triage a week of correspondence, draft responses. The output is a draft a person reads. Anything that acts outwardly needs an approval step, every time."
+    ],
+    "connects": [
+     {
+      "term": "Agent mode",
+      "slug": "agent-mode"
+     },
+     {
+      "term": "Tool use",
+      "slug": "tool-use"
+     },
+     {
+      "term": "Permission",
+      "slug": "permission"
+     },
+     {
+      "term": "Workflow",
+      "slug": "workflow"
+     }
+    ]
+   },
+   {
+    "term": "Agent mode",
+    "slug": "agent-mode",
+    "aliases": [
+     "plan mode",
+     "accept-edits",
+     "bypass permissions",
+     "permission mode"
+    ],
+    "short": "A preset bundling a permission setting with behavioral instructions. Flips mid-session as your trust in the task changes.",
+    "heard": [
+     {
+      "ask": "It keeps changing files when I just wanted it to look at them.",
+      "reply": "Put it in a read-only or plan mode. It'll research and propose instead of editing."
+     },
+     {
+      "ask": "And once I've seen the plan?",
+      "reply": "Loosen it for the mechanical parts. Tighten it again before anything goes out."
+     }
+    ],
+    "full": [
+     "Two things bundled: a gate that decides which actions are allowed, and instructions that tell the agent what kind of work it is doing.",
+     "The bundling is what makes it useful. A gate alone produces an agent that wants to edit and cannot — it proposes a change, gets blocked, and tries another way. Adding the instruction removes the want: a planning mode does not merely block edits, it tells the agent it is in a planning phase, so it reads and proposes instead of straining against the gate.",
+     "In practice you change mode as your trust changes over a task. Tight while the approach is still being shaped, looser once it has shown it understands the change, tight again before anything goes out the door. If you find yourself approving every prompt without reading it, the mode is set tighter than your actual trust; if you keep rejecting, it is set looser."
+    ],
+    "connects": [
+     {
+      "term": "Agent",
+      "slug": "agent"
+     },
+     {
+      "term": "Permission",
+      "slug": "permission"
+     },
+     {
+      "term": "System prompt",
+      "slug": "system-prompt"
+     },
+     {
+      "term": "Session",
+      "slug": "session"
+     }
+    ]
+   },
+   {
+    "term": "Agentic",
+    "slug": "agentic",
+    "aliases": [],
+    "short": "The adjective, applied to anything with some of that behavior. Often a stretch.",
+    "heard": [
+     {
+      "ask": "Everything at the conference was \"agentic.\"",
+      "reply": "Most of it was a chat box with a search button."
+     },
+     {
+      "ask": "How do I cut through it?",
+      "reply": "One question. What does it do without a person watching?"
+     }
+    ],
+    "full": [
+     "A marketing word more than a technical one, in 2026. It gets applied to any product with a multi-step flow, including plenty that just call a search API.",
+     "The question that cuts through it is the same one as for \"agent\": what does this do without a person in the loop? If the honest answer is \"nothing,\" it is a chat window with extra steps, which may be perfectly good and is not agentic."
+    ],
+    "connects": [
+     {
+      "term": "Agent",
+      "slug": "agent"
+     },
+     {
+      "term": "Agent mode",
+      "slug": "agent-mode"
+     },
+     {
+      "term": "Tool use",
+      "slug": "tool-use"
+     }
+    ]
+   },
+   {
+    "term": "Tool use",
+    "slug": "tool-use",
+    "aliases": [
+     "function calling"
+    ],
+    "short": "A model calling out to something else to get a job done: running a search, reading a file, doing arithmetic. Important because it covers for the model's weaknesses.",
+    "heard": [
+     {
+      "ask": "I thought these things couldn't do arithmetic.",
+      "reply": "They can't. Tool use covers it — it hands the sum to a calculator instead of guessing."
+     },
+     {
+      "ask": "How do I know it did?",
+      "reply": "The transcript shows the tool calls. Look, if the number matters."
+     }
+    ],
+    "full": [
+     "The model does not do the work; it decides which tool should and reads back the result.",
+     "This is what turned these systems from interesting into useful. Models are poor at arithmetic and good at deciding to use a calculator. Poor at recalling a document and good at deciding to go read it.",
+     "For us it is the difference between an answer produced from a hazy memory of a specification and one produced by actually opening the file. When the tool interface shows which tools ran, that trace is worth reading."
+    ],
+    "connects": [
+     {
+      "term": "Tool call",
+      "slug": "tool-call"
+     },
+     {
+      "term": "Agent",
+      "slug": "agent"
+     },
+     {
+      "term": "MCP",
+      "slug": "mcp"
+     },
+     {
+      "term": "Connector",
+      "slug": "connector"
+     }
+    ]
+   },
+   {
+    "term": "Tool call",
+    "slug": "tool-call",
+    "aliases": [],
+    "short": "One instance of that happening. Visible in most interfaces as a line saying it searched or read something.",
+    "heard": [
+     {
+      "ask": "What are all these grey lines in the transcript?",
+      "reply": "Tool calls. That one read the submittal log, that one searched your mail."
+     },
+     {
+      "ask": "Should I read them?",
+      "reply": "Skim them. They're the receipts."
+     }
+    ],
+    "full": [
+     "A single invocation: search this, read that file, run this calculation. Most interfaces show them as collapsed lines you can expand.",
+     "Worth skimming rather than ignoring. They are the closest thing to an audit trail these tools produce, and they answer the question that matters most — did it actually open the document, or is this an answer from memory dressed up as research.",
+     "An answer with no tool calls behind it, on a question about your own documents, is a guess."
+    ],
+    "connects": [
+     {
+      "term": "Tool use",
+      "slug": "tool-use"
+     },
+     {
+      "term": "Agent",
+      "slug": "agent"
+     },
+     {
+      "term": "Permission",
+      "slug": "permission"
+     },
+     {
+      "term": "Provenance",
+      "slug": "provenance"
+     }
+    ]
+   },
+   {
+    "term": "Connector",
+    "slug": "connector",
+    "aliases": [
+     "integration",
+     "plugin"
+    ],
+    "short": "A live connection between an AI tool and a system where your work lives: email, calendar, a document library. It is the difference between pasting an email in and telling the tool to go read it.",
+    "heard": [
+     {
+      "ask": "Can I connect it to my mailbox?",
+      "reply": "If IT has approved it. That's the moment it starts reading real firm data."
+     },
+     {
+      "ask": "It's just reading.",
+      "reply": "Reading everything you can see. That's exactly why it's an IT decision."
+     }
+    ],
+    "full": [
+     "The point where an AI tool stops being a sandbox and starts touching the firm's actual information.",
+     "The upside is large and immediate: the searching was always the part eating your evening, and a connector removes it. Ask what needs a decision from you this week and get a triaged answer with sources.",
+     "The governance point is equally clear. A connector inherits your permissions, so it sees exactly what you can see and no more — which is a lot. This is a decision for whoever owns information security, not for an individual under deadline. And a connector that can send rather than only read is a different category of risk entirely."
+    ],
+    "connects": [
+     {
+      "term": "Tool use",
+      "slug": "tool-use"
+     },
+     {
+      "term": "MCP",
+      "slug": "mcp"
+     },
+     {
+      "term": "Permission",
+      "slug": "permission"
+     },
+     {
+      "term": "Data residency",
+      "slug": "data-residency"
+     }
+    ]
+   },
+   {
+    "term": "MCP",
+    "slug": "mcp",
+    "aliases": [
+     "Model Context Protocol"
+    ],
+    "short": "An open standard, published by Anthropic in late 2024 and now widely adopted, for connecting AI tools to data sources and applications.",
+    "heard": [
+     {
+      "ask": "The markup tool's release notes say it supports MCP. Meaning?",
+      "reply": "An AI assistant can drive it directly instead of you copying things out."
+     },
+     {
+      "ask": "Is that a big deal?",
+      "reply": "For anything that lives in a specialist tool, yes."
+     }
+    ],
+    "full": [
+     "A common plug shape. Before it, every AI product needed a bespoke integration with every data source. The standard collapses that into one interface both sides can implement.",
+     "It matters for AEC because our work lives in specialist software that general AI tools were never going to integrate with one at a time. A standard makes it plausible that the assistant can drive your markup tool, your model, your document register.",
+     "When a vendor says their product supports MCP, it means an AI assistant can operate it directly. Which is useful, and is also a reason to ask what it is allowed to change."
+    ],
+    "connects": [
+     {
+      "term": "Connector",
+      "slug": "connector"
+     },
+     {
+      "term": "Tool use",
+      "slug": "tool-use"
+     },
+     {
+      "term": "Agent",
+      "slug": "agent"
+     }
+    ]
+   },
+   {
+    "term": "Permission",
+    "slug": "permission",
+    "aliases": [
+     "approval step",
+     "confirmation"
+    ],
+    "short": "The point where an agent stops and asks before doing something consequential. The most important design decision in any AI workflow.",
+    "heard": [
+     {
+      "ask": "It asks me to confirm constantly. Can I turn that off?",
+      "reply": "For reading, sure. Never for sending or overwriting."
+     },
+     {
+      "ask": "It's slowing me down.",
+      "reply": "Then narrow what it's allowed to touch, don't remove the gate."
+     }
+    ],
+    "full": [
+     "Where the whole safety case actually lives. Not in the model's good behavior, which is not guaranteed, but in what it is structurally unable to do without a person.",
+     "A workable division: reading needs few approvals, and burying a person in confirmations for read-only work just trains them to click through. Writing to a working file needs one the first few times. Anything that sends, files, spends, deletes, or touches an issued set needs one every single time, permanently.",
+     "If you catch yourself approving without reading, the setting is wrong. That is a signal to narrow the scope, not to remove the gate."
+    ],
+    "connects": [
+     {
+      "term": "Agent",
+      "slug": "agent"
+     },
+     {
+      "term": "Human in the loop",
+      "slug": "human-in-the-loop"
+     },
+     {
+      "term": "Prompt injection",
+      "slug": "prompt-injection"
+     },
+     {
+      "term": "Agent mode",
+      "slug": "agent-mode"
+     }
+    ]
+   },
+   {
+    "term": "Human in the loop",
+    "slug": "human-in-the-loop",
+    "aliases": [
+     "HITL",
+     "human review"
+    ],
+    "short": "A person reviewing or approving inside the process rather than after it. The phrase your professional liability carrier will want to hear.",
+    "heard": [
+     {
+      "ask": "The insurer asked whether there's a human in the loop.",
+      "reply": "Say where the person sits in the process, not that someone checks at the end."
+     },
+     {
+      "ask": "Is there a difference?",
+      "reply": "A large one. Inside means it can't proceed without them."
+     }
+    ],
+    "full": [
+     "Inside the process, not after it. The distinction is the whole point: a review that happens after the work has already gone out is not a control, it is a post-mortem.",
+     "Two things make it real rather than nominal. The person has to have enough information to actually judge — which is why citations and visible tool calls matter. And they have to be able to stop it, structurally, not just object.",
+     "Expect the phrase in insurance questionnaires and client agreements. Be ready to say where the person sits and what they can see, not merely that someone looks."
+    ],
+    "connects": [
+     {
+      "term": "Permission",
+      "slug": "permission"
+     },
+     {
+      "term": "Responsible charge",
+      "slug": "responsible-charge"
+     },
+     {
+      "term": "Standard of care",
+      "slug": "standard-of-care"
+     },
+     {
+      "term": "Agent",
+      "slug": "agent"
+     }
+    ]
+   },
+   {
+    "term": "Workflow",
+    "slug": "workflow",
+    "aliases": [
+     "chain",
+     "chaining",
+     "multi-step"
+    ],
+    "short": "Breaking a job into a sequence of small steps, each producing something you can look at, instead of one large request.",
+    "heard": [
+     {
+      "ask": "One big prompt got me most of the way, but I can't see what it did.",
+      "reply": "Break it into a workflow. Four steps, each leaving a file you can open."
+     },
+     {
+      "ask": "That's slower.",
+      "reply": "To set up. It's also the only version you can check."
+     }
+    ],
+    "full": [
+     "One big request is quick when it works and impossible to check when it does not, because the mistake is buried inside writing that reads perfectly well.",
+     "A workflow breaks the same job into steps that each start from something you can point to, do one thing, and leave a file behind. Pull the open items out. Narrow to the overdue structural ones. Find the supporting correspondence. Write it up.",
+     "Each arrow between steps is a place to look. Skip the looking and it is just a slower version of one big request. The other benefit is that a workflow written down can be handed to someone else, which is the first step toward it becoming a shared skill."
+    ],
+    "connects": [
+     {
+      "term": "Skill",
+      "slug": "skill"
+     },
+     {
+      "term": "Scheduled task",
+      "slug": "scheduled-task"
+     },
+     {
+      "term": "Chain of thought",
+      "slug": "chain-of-thought"
+     },
+     {
+      "term": "Permission",
+      "slug": "permission"
+     }
+    ]
+   },
+   {
+    "term": "Skill",
+    "slug": "skill",
+    "aliases": [
+     "saved workflow",
+     "packaged prompt"
+    ],
+    "short": "A settled workflow packaged up and named, so it runs the same way every time and anyone can run it. A firm asset rather than one person's clever prompt.",
+    "heard": [
+     {
+      "ask": "Should I write this up as a skill?",
+      "reply": "Have you run it three times the same way? Twice is a coincidence."
+     },
+     {
+      "ask": "Three, roughly.",
+      "reply": "Then yes. And get whoever owns the judgment to check it."
+     }
+    ],
+    "full": [
+     "A prompt is yours: it lives in your chat, your notes, or your head, and when you are out it is out with you. A skill is the same thing packaged with the forms it fills and the standards it cites, named, shared, and versioned.",
+     "Four questions before making one. Have you done it three times? Did it come out the same each time? Could somebody else run it? Does consistency actually matter here? Four yeses and it is worth writing down.",
+     "The part firms skip is the record — what changed, when, who changed it, and what people hit when they ran it. That record is what turns a clever prompt into something the firm owns."
+    ],
+    "connects": [
+     {
+      "term": "Workflow",
+      "slug": "workflow"
+     },
+     {
+      "term": "Scheduled task",
+      "slug": "scheduled-task"
+     },
+     {
+      "term": "Model drift",
+      "slug": "model-drift"
+     },
+     {
+      "term": "Human in the loop",
+      "slug": "human-in-the-loop"
+     }
+    ]
+   },
+   {
+    "term": "Scheduled task",
+    "slug": "scheduled-task",
+    "aliases": [
+     "automation",
+     "recurring job",
+     "cron"
+    ],
+    "short": "A request set to run on its own at a fixed time. Should end in a draft you read, never in something already sent.",
+    "heard": [
+     {
+      "ask": "Can it just run the overdue sweep every Monday?",
+      "reply": "Once you've run it by hand a few times — then make it a scheduled task."
+     },
+     {
+      "ask": "And it emails the team?",
+      "reply": "No. It leaves you a draft. You send it."
+     }
+    ],
+    "full": [
+     "The same request you already run, running whether or not the week got away from you. Nothing new happens; the work just stops depending on your memory.",
+     "Four tests before scheduling one. Does the material arrive on its own? Is it the same question every time? Does it end in a draft rather than an action? Would you notice if it stopped? Any no and it is still a good request, just not a scheduled one.",
+     "Two failure modes to plan for. It can quietly report nothing if a folder is renamed, so read the output rather than trusting the schedule. And a report nobody opens is worse than no report, because it looks like coverage."
+    ],
+    "connects": [
+     {
+      "term": "Workflow",
+      "slug": "workflow"
+     },
+     {
+      "term": "Skill",
+      "slug": "skill"
+     },
+     {
+      "term": "Model drift",
+      "slug": "model-drift"
+     },
+     {
+      "term": "Permission",
+      "slug": "permission"
+     }
+    ]
+   },
+   {
+    "term": "Artifact",
+    "slug": "artifact",
+    "aliases": [
+     "canvas",
+     "side panel"
+    ],
+    "short": "A self-contained output rendered beside the conversation rather than inside it: a document, a table, a small interactive tool, a diagram.",
+    "heard": [
+     {
+      "ask": "It built a little calculator in the side panel.",
+      "reply": "That's an artifact. You can keep editing it in place."
+     },
+     {
+      "ask": "Can I send it to someone?",
+      "reply": "Usually. Check what your plan allows before you share anything with project data in it."
+     }
+    ],
+    "full": [
+     "Output that gets its own panel and stays editable, rather than scrolling away in a conversation.",
+     "It changes what is worth asking for. A comparison matrix you keep refining, a diagram you adjust, a small tool that does one calculation the way your office does it — none of those are worth requesting when the answer is a wall of chat text.",
+     "The sharing question is worth checking before you rely on it, because a shared artifact containing project information is a disclosure like any other."
+    ],
+    "connects": [
+     {
+      "term": "Format",
+      "slug": "format"
+     },
+     {
+      "term": "Vibe coding",
+      "slug": "vibe-coding"
+     },
+     {
+      "term": "Model",
+      "slug": "model"
+     }
+    ]
+   },
+   {
+    "term": "Vibe coding",
+    "slug": "vibe-coding",
+    "aliases": [],
+    "short": "Building working software by describing what you want and letting the AI write it, without reading the code closely. Coined by Andrej Karpathy in early 2025.",
+    "heard": [
+     {
+      "ask": "I vibe coded a little tool that reformats our door schedules.",
+      "reply": "Good use of it. Just don't let it near anything a decision rests on."
+     },
+     {
+      "ask": "How would I know where that line is?",
+      "reply": "Ask whether you'd sign for the output."
+     }
+    ],
+    "full": [
+     "Describe what you want, run what comes back, describe the next change. You never really read the code.",
+     "Genuinely useful for small internal tools nobody's safety depends on: a script that reformats a schedule, a page that visualizes a data set, a one-off converter. Things that used to be impossible for a non-programmer to get built are now an afternoon.",
+     "The line is whether anyone will rely on the output without checking it. Code nobody has read can be subtly wrong in ways that produce plausible numbers, and plausible numbers are how mistakes travel. Prototype freely; verify anything that informs a decision."
+    ],
+    "connects": [
+     {
+      "term": "Artifact",
+      "slug": "artifact"
+     },
+     {
+      "term": "Agent",
+      "slug": "agent"
+     },
+     {
+      "term": "Human in the loop",
+      "slug": "human-in-the-loop"
+     }
+    ]
+   },
+   {
+    "term": "Automated check",
+    "slug": "automated-check",
+    "aliases": [
+     "rule-based checking",
+     "automated code checking"
+    ],
+    "short": "Deterministic verification: a rule runs against a model or document and gives the same answer every time. Not AI, and usually the better tool when the answer must be repeatable.",
+    "heard": [
+     {
+      "ask": "Should the accessibility review be an AI pass or an automated check?",
+      "reply": "Automated check wherever the rule is precise. Same answer every time, and you can point at it."
+     },
+     {
+      "ask": "And where the rule isn't precise?",
+      "reply": "Then it's judgment, and that's a person."
+     }
+    ],
+    "full": [
+     "Rules written by people, evaluated the same way every time. Clash detection, code-checking software, model validation, schedule sanity checks.",
+     "Worth keeping distinct from AI review, because the properties are opposite. An automated check is repeatable, auditable, and limited to what somebody thought to encode. An AI review is flexible, catches things nobody encoded, and gives a slightly different answer each run.",
+     "The pairing that works: rules for anything precisely stated, AI for the messy first pass that surfaces candidates, and a person deciding. Reaching for a model where a rule would do is a common and expensive mistake."
+    ],
+    "connects": [
+     {
+      "term": "Clash detection",
+      "slug": "clash-detection"
+     },
+     {
+      "term": "Non-determinism",
+      "slug": "non-determinism"
+     },
+     {
+      "term": "Human in the loop",
+      "slug": "human-in-the-loop"
+     },
+     {
+      "term": "Workflow",
+      "slug": "workflow"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "section": "Pictures, drawings, and models",
+  "blurb": "The AEC-specific corner, where the vocabulary comes from a different tradition and gets confused with the chat tools constantly.",
+  "entries": [
+   {
+    "term": "Diffusion model",
+    "slug": "diffusion-model",
+    "aliases": [
+     "image model"
+    ],
+    "short": "The technology behind AI image generation. It starts from visual noise and repeatedly refines it toward the description you gave. Completely different machinery from a language model.",
+    "heard": [
+     {
+      "ask": "Why is it brilliant at writing and hopeless at my elevation?",
+      "reply": "Different machinery. Images come out of a diffusion model; text doesn't."
+     },
+     {
+      "ask": "I assumed it was all one thing.",
+      "reply": "Most people do. It explains a lot of the disappointment."
+     }
+    ],
+    "full": [
+     "Start from noise, denoise repeatedly toward the description. Nothing in that process resembles next-token prediction, which is why the same brand can be excellent at text and mediocre at images, or the reverse.",
+     "It also explains the characteristic weaknesses. Diffusion models have no notion of dimension, structure, or repetition count. They produce the appearance of a thing. Mullion spacing will be plausible and wrong, and a column grid will drift.",
+     "Fine for a mood image. Not fine for anything a reader will treat as a description of the building."
+    ],
+    "connects": [
+     {
+      "term": "Text-to-image",
+      "slug": "text-to-image"
+     },
+     {
+      "term": "Image-to-image",
+      "slug": "image-to-image"
+     },
+     {
+      "term": "Generative AI",
+      "slug": "generative-ai"
+     },
+     {
+      "term": "Multimodal",
+      "slug": "multimodal"
+     }
+    ]
+   },
+   {
+    "term": "Text-to-image",
+    "slug": "text-to-image",
+    "aliases": [
+     "txt2img",
+     "prompt to image"
+    ],
+    "short": "Typing a description and getting a picture. Midjourney, DALL·E, Stable Diffusion, Recraft.",
+    "heard": [
+     {
+      "ask": "Can I use text-to-image for the concept boards?",
+      "reply": "For mood, yes. Not for anything the client will read as our building."
+     },
+     {
+      "ask": "They can't tell the difference.",
+      "reply": "That's the problem, not the argument for it."
+     }
+    ],
+    "full": [
+     "The one everybody meets first, and the least useful of the image tools for actual project work, because you have no control over what comes out.",
+     "Genuinely good for atmosphere, palette studies, and reference images early on. Genuinely bad for anything representing a real design, because it invents a building that resembles your words rather than depicting yours.",
+     "The professional risk is straightforward: an image that reads as a proposal but describes nothing that exists. Label it, or do not show it."
+    ],
+    "connects": [
+     {
+      "term": "Diffusion model",
+      "slug": "diffusion-model"
+     },
+     {
+      "term": "Image-to-image",
+      "slug": "image-to-image"
+     },
+     {
+      "term": "Inpainting",
+      "slug": "inpainting"
+     }
+    ]
+   },
+   {
+    "term": "Image-to-image",
+    "slug": "image-to-image",
+    "aliases": [
+     "img2img",
+     "AI rendering"
+    ],
+    "short": "Feeding in an existing image plus a description, and getting a variation. The one that matters in practice for us. A massing model or line drawing goes in, a rendered scene comes out.",
+    "heard": [
+     {
+      "ask": "So it renders straight from my massing model?",
+      "reply": "Image-to-image. Your view goes in, a render comes out, geometry roughly held."
+     },
+     {
+      "ask": "Roughly.",
+      "reply": "Check the openings. That's where it drifts."
+     }
+    ],
+    "full": [
+     "Your image goes in and constrains the output. This is what makes AI rendering usable rather than a toy, and it is the mode behind the AEC-specific tools.",
+     "Reality check on \"it keeps your geometry\": it approximately keeps your geometry. Massing and proportion hold up well. Openings move, mullions multiply, and small elements appear that you never modeled.",
+     "Which is fine for what it is genuinely good at — putting atmosphere and material on a massing study in minutes rather than days, early, when the design is still moving. Check it against the model before it goes in front of anyone."
+    ],
+    "connects": [
+     {
+      "term": "ControlNet",
+      "slug": "controlnet"
+     },
+     {
+      "term": "Diffusion model",
+      "slug": "diffusion-model"
+     },
+     {
+      "term": "Inpainting",
+      "slug": "inpainting"
+     }
+    ]
+   },
+   {
+    "term": "ControlNet",
+    "slug": "controlnet",
+    "aliases": [
+     "structural conditioning"
+    ],
+    "short": "The technique that lets an image model respect an underlying structure: edges, depth, a wireframe. It is why an AI render can follow your massing rather than inventing its own building.",
+    "heard": [
+     {
+      "ask": "The vendor swears it won't change my geometry.",
+      "reply": "That'll be ControlNet or something like it. Approximately true."
+     },
+     {
+      "ask": "Approximately.",
+      "reply": "Compare the output to the model. Every time, until you know the tool."
+     }
+    ],
+    "full": [
+     "A conditioning layer that holds the generated image to a structure you supply — an edge map, a depth pass, a wireframe.",
+     "Worth knowing the name because it is the mechanism behind every AEC rendering tool's promise that your design survives. When a vendor says the output respects your model, this family of methods is how, and its limits are the product's limits.",
+     "Those limits are real. Strong control keeps geometry and constrains the material and lighting the tool can produce; loose control produces a beautiful image of a different building."
+    ],
+    "connects": [
+     {
+      "term": "Image-to-image",
+      "slug": "image-to-image"
+     },
+     {
+      "term": "Diffusion model",
+      "slug": "diffusion-model"
+     }
+    ]
+   },
+   {
+    "term": "Inpainting",
+    "slug": "inpainting",
+    "aliases": [
+     "masked editing",
+     "generative fill"
+    ],
+    "short": "Replacing a selected region of an image while leaving the rest alone. Swapping a facade material in a rendered view without redoing the render.",
+    "heard": [
+     {
+      "ask": "The client wants to see it in a darker brick.",
+      "reply": "Mask the facade and inpaint it. Ten minutes, not a re-render."
+     },
+     {
+      "ask": "Will the rest change?",
+      "reply": "It shouldn't. Check the edges of the mask."
+     }
+    ],
+    "full": [
+     "Mask a region, describe what should be there, leave everything else untouched. The most immediately practical of the image techniques for our work.",
+     "The obvious uses are material studies and small revisions — a different cladding, sky, or ground treatment on an approved view, without going back to the renderer.",
+     "It is also the technique that removes things, which is where the honesty question lives. Removing a parked car is retouching. Removing the neighboring building is a misrepresentation."
+    ],
+    "connects": [
+     {
+      "term": "Image-to-image",
+      "slug": "image-to-image"
+     },
+     {
+      "term": "Diffusion model",
+      "slug": "diffusion-model"
+     },
+     {
+      "term": "Upscaling",
+      "slug": "upscaling"
+     }
+    ]
+   },
+   {
+    "term": "Upscaling",
+    "slug": "upscaling",
+    "aliases": [
+     "super-resolution"
+    ],
+    "short": "Increasing an image's resolution with AI filling in plausible detail. Worth remembering the detail is invented.",
+    "heard": [
+     {
+      "ask": "Can we blow the concept image up for the boards?",
+      "reply": "Upscale it, yes. Just know the extra detail is invented, not recovered."
+     },
+     {
+      "ask": "Does that matter at board size?",
+      "reply": "For a mood image, no. For anything read as documentation, yes."
+     }
+    ],
+    "full": [
+     "Not enlargement — invention. The model generates plausible detail that was never in the original pixels.",
+     "Excellent for a low-resolution concept image that needs to go on a board. Not appropriate for a scanned drawing, a site photograph being used as a record, or anything where the fine detail is the information. Upscaling a photograph of an existing condition produces detail that looks like evidence and is not.",
+     "A simple line: if someone might zoom in to learn something, do not upscale it."
+    ],
+    "connects": [
+     {
+      "term": "Inpainting",
+      "slug": "inpainting"
+     },
+     {
+      "term": "Diffusion model",
+      "slug": "diffusion-model"
+     },
+     {
+      "term": "Provenance",
+      "slug": "provenance"
+     }
+    ]
+   },
+   {
+    "term": "Generative design",
+    "slug": "generative-design",
+    "aliases": [
+     "design optioneering"
+    ],
+    "short": "Software that produces many design options against goals and constraints you set, then scores them. Predates the current AI wave and mostly does not use language models.",
+    "heard": [
+     {
+      "ask": "Is generative design the same kind of AI as the chat tools?",
+      "reply": "No. Different technology, a decade older, same label stuck on it."
+     },
+     {
+      "ask": "Does the distinction matter?",
+      "reply": "It does when an AI policy accidentally bans your massing tool."
+     }
+    ],
+    "full": [
+     "You define goals and constraints, the software generates and scores many options. It has existed in our tools for over a decade and has almost nothing to do with language models.",
+     "It got swept under the AI label because the label became valuable. Autodesk Forma is the mainstream example; the technique long predates the current wave.",
+     "Worth keeping separate for a practical reason. A firm AI policy written loosely can end up covering tools that raise none of the same questions — no third-party data transfer, no fabrication risk, no confidentiality exposure."
+    ],
+    "connects": [
+     {
+      "term": "Parametric design",
+      "slug": "parametric-design"
+     },
+     {
+      "term": "Machine learning",
+      "slug": "machine-learning"
+     },
+     {
+      "term": "AI",
+      "slug": "ai"
+     }
+    ]
+   },
+   {
+    "term": "Parametric design",
+    "slug": "parametric-design",
+    "aliases": [
+     "computational design",
+     "visual scripting"
+    ],
+    "short": "Design driven by rules and relationships, where changing an input updates the model. Grasshopper, Dynamo. Not AI at all, and constantly mislabeled as AI in vendor material.",
+    "heard": [
+     {
+      "ask": "Someone put \"AI-driven\" on a slide about our Grasshopper definition.",
+      "reply": "That's parametric design. You wrote every rule. Nothing learned anything."
+     },
+     {
+      "ask": "Should I say something?",
+      "reply": "Yes, quietly. Overclaiming is how firms lose credibility on this."
+     }
+    ],
+    "full": [
+     "Rules and relationships, authored by you, evaluated by the software. Change an input, the model updates. Entirely deterministic and entirely legible.",
+     "It is not machine learning and it is not AI under any definition that survives scrutiny. Every rule was written by a person, and the software learned nothing.",
+     "Worth defending the distinction, because the two are increasingly used together and the difference matters. A parametric definition can be audited line by line. A model's output cannot."
+    ],
+    "connects": [
+     {
+      "term": "Generative design",
+      "slug": "generative-design"
+     },
+     {
+      "term": "Parameters",
+      "slug": "parameters"
+     },
+     {
+      "term": "AI",
+      "slug": "ai"
+     }
+    ]
+   },
+   {
+    "term": "Computer vision",
+    "slug": "computer-vision",
+    "aliases": [
+     "image recognition"
+    ],
+    "short": "AI that interprets images. In our world: counting fixtures on a drawing, spotting defects in site photography, reading an existing-conditions scan.",
+    "heard": [
+     {
+      "ask": "The site app flags defects from photos now.",
+      "reply": "Computer vision. Good at the obvious ones, and it'll miss the subtle ones."
+     },
+     {
+      "ask": "So it replaces the walk?",
+      "reply": "It sorts the photos. You still walk."
+     }
+    ],
+    "full": [
+     "Classification and detection on images, from the older machine learning tradition. Mature, well understood, and much less prone to invention than generative tools.",
+     "In construction it is the most commercially proven AI in the industry: progress tracking from site photography, safety compliance detection, defect flagging, counting things on drawings.",
+     "Its failure mode is honest — it misses things, and it misclassifies things you can see it misclassified. That is a far easier failure to live with than confident fabrication."
+    ],
+    "connects": [
+     {
+      "term": "Machine learning",
+      "slug": "machine-learning"
+     },
+     {
+      "term": "OCR",
+      "slug": "ocr"
+     },
+     {
+      "term": "Multimodal",
+      "slug": "multimodal"
+     },
+     {
+      "term": "Takeoff",
+      "slug": "takeoff"
+     }
+    ]
+   },
+   {
+    "term": "OCR",
+    "slug": "ocr",
+    "aliases": [
+     "optical character recognition",
+     "text recognition"
+    ],
+    "short": "Turning an image of text into text a computer can search. Old technology, dramatically better since AI models started doing it.",
+    "heard": [
+     {
+      "ask": "The 1970s set is scanned images. Useless for searching.",
+      "reply": "Run it through a current model. OCR on old drawings got a lot better."
+     },
+     {
+      "ask": "Even the handwriting?",
+      "reply": "Often. Check the numbers though."
+     }
+    ],
+    "full": [
+     "Decades old, and transformed in the last few years. Modern multimodal models read scanned documents, annotated drawings, and even handwriting far better than dedicated OCR software did.",
+     "For a firm with an archive this is quietly one of the highest-value uses available. A searchable back catalogue of existing-conditions drawings and old project manuals is worth real money and used to be impossible without retyping.",
+     "Verify numbers. Dimension strings, sheet numbers, and quantities are exactly where a misread is expensive and invisible."
+    ],
+    "connects": [
+     {
+      "term": "Computer vision",
+      "slug": "computer-vision"
+     },
+     {
+      "term": "Multimodal",
+      "slug": "multimodal"
+     },
+     {
+      "term": "RAG",
+      "slug": "rag"
+     }
+    ]
+   },
+   {
+    "term": "Point cloud",
+    "slug": "point-cloud",
+    "aliases": [
+     "laser scan",
+     "reality capture"
+    ],
+    "short": "The millions of measured points a laser scan or photogrammetry survey produces. Not AI itself, but the input to a lot of AI work on existing buildings.",
+    "heard": [
+     {
+      "ask": "We've got the point cloud back. Can it just build the model?",
+      "reply": "It'll find the flat surfaces. Budget real time for the rest."
+     },
+     {
+      "ask": "How much time?",
+      "reply": "Enough that it's an assist, not a shortcut."
+     }
+    ],
+    "full": [
+     "Measured data, not interpreted data. A dense field of points where a surface was detected, with no notion of wall, slab, or duct.",
+     "Turning that into something usable is the interpretation problem, and it is where AI enters. The cloud itself is just measurement, and it is very good measurement.",
+     "Worth knowing because scan data is now routine on renovation work, and the gap between having a scan and having a model is where the budget goes."
+    ],
+    "connects": [
+     {
+      "term": "Scan-to-BIM",
+      "slug": "scan-to-bim"
+     },
+     {
+      "term": "Computer vision",
+      "slug": "computer-vision"
+     },
+     {
+      "term": "Digital twin",
+      "slug": "digital-twin"
+     }
+    ]
+   },
+   {
+    "term": "Scan-to-BIM",
+    "slug": "scan-to-bim",
+    "aliases": [
+     "as-built modeling"
+    ],
+    "short": "Turning a point cloud into a usable model. Increasingly AI-assisted for recognizing walls, floors, and equipment. Still needs heavy human correction.",
+    "heard": [
+     {
+      "ask": "The vendor quoted automatic as-built modeling.",
+      "reply": "Automatic first pass. Ask what percentage typically needs correcting."
+     },
+     {
+      "ask": "What's a realistic number?",
+      "reply": "Enough that you should price the correction, not assume it away."
+     }
+    ],
+    "full": [
+     "Recognition applied to measured points: this plane is a wall, this cylinder is a pipe, this cluster is a light fitting.",
+     "It works well on new, regular, orthogonal construction and less well on exactly what we usually scan — old buildings, out of plumb, with layers of alteration and services running through everything.",
+     "Treat automated output as a first pass that saves modeling time, and price the correction rather than assuming it away. That is still a real saving, just not the one in the sales deck."
+    ],
+    "connects": [
+     {
+      "term": "Point cloud",
+      "slug": "point-cloud"
+     },
+     {
+      "term": "Computer vision",
+      "slug": "computer-vision"
+     },
+     {
+      "term": "Digital twin",
+      "slug": "digital-twin"
+     }
+    ]
+   },
+   {
+    "term": "Clash detection",
+    "slug": "clash-detection",
+    "aliases": [
+     "interference checking"
+    ],
+    "short": "Finding where systems collide in a coordinated model. Rule-based for years; AI is beginning to help with prioritizing which clashes actually matter.",
+    "heard": [
+     {
+      "ask": "Clash detection came back with twelve thousand hits.",
+      "reply": "That's the old problem. The newer tools try to rank which ones a person should actually look at."
+     },
+     {
+      "ask": "Do they get it right?",
+      "reply": "Roughly. Better than reading twelve thousand."
+     }
+    ],
+    "full": [
+     "The detection was never the hard part. Geometric interference is deterministic and software has found it reliably for years.",
+     "The hard part is that a coordination run returns thousands of results, most of them irrelevant — duplicates, tolerances, things that resolve themselves in the field. Sorting the real ones is judgment work, done by an experienced engineer, and it is slow.",
+     "That triage is where the current tools are aimed, and it is a sensible target: a bounded task with a checkable answer, where the fallback is the review you were doing anyway."
+    ],
+    "connects": [
+     {
+      "term": "Computer vision",
+      "slug": "computer-vision"
+     },
+     {
+      "term": "Machine learning",
+      "slug": "machine-learning"
+     },
+     {
+      "term": "Workflow",
+      "slug": "workflow"
+     }
+    ]
+   },
+   {
+    "term": "Digital twin",
+    "slug": "digital-twin",
+    "aliases": [
+     "building twin"
+    ],
+    "short": "A live model of a real building, fed by sensors, used to run and maintain it. A genuinely useful idea buried under a decade of marketing.",
+    "heard": [
+     {
+      "ask": "The client wants a digital twin in the brief.",
+      "reply": "Ask what data actually flows into it and who reads the output."
+     },
+     {
+      "ask": "And if they can't say?",
+      "reply": "Then it's a model with a better name, and you should price it as one."
+     }
+    ],
+    "full": [
+     "A model connected to the live building by a data feed, kept current, used to operate it. The idea is sound and the term has been applied to almost anything, including a static model handed over at completion.",
+     "The test is the feed and the reader. What data actually arrives, how often, and who acts on the output? A twin nobody reads is a model with a maintenance cost.",
+     "Where the feed is real, AI has an obvious role: spotting anomalies in operating data, predicting equipment failure, tuning systems. Where there is no feed, none of that is possible regardless of what the brief calls it."
+    ],
+    "connects": [
+     {
+      "term": "Point cloud",
+      "slug": "point-cloud"
+     },
+     {
+      "term": "Machine learning",
+      "slug": "machine-learning"
+     },
+     {
+      "term": "Scan-to-BIM",
+      "slug": "scan-to-bim"
+     }
+    ]
+   },
+   {
+    "term": "Takeoff",
+    "slug": "takeoff",
+    "aliases": [
+     "quantity takeoff",
+     "quantification"
+    ],
+    "short": "Extracting quantities from drawings. AI-assisted takeoff is one of the most commercially mature uses in construction.",
+    "heard": [
+     {
+      "ask": "Can we trust the automated takeoff?",
+      "reply": "Trust it to be fast and complete. Spot-check the counts before anyone prices from it."
+     },
+     {
+      "ask": "Why does it work so well?",
+      "reply": "Bounded task, checkable answer. That's the pattern."
+     }
+    ],
+    "full": [
+     "Count the fixtures, measure the areas, total the linear runs. Tedious, high-volume, and exactly the shape of work these tools handle well.",
+     "It works because the task is bounded and the answer is checkable. You can verify a count against a sheet in minutes, so the human review is cheap relative to the saving.",
+     "Worth holding up as the model for what else to automate. Bounded, repetitive, and verifiable in less time than doing it by hand. Anything with those three properties is a good candidate; anything without them is not."
+    ],
+    "connects": [
+     {
+      "term": "Computer vision",
+      "slug": "computer-vision"
+     },
+     {
+      "term": "Automated check",
+      "slug": "automated-check"
+     },
+     {
+      "term": "Human in the loop",
+      "slug": "human-in-the-loop"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "section": "Your firm's data, and the rules around it",
+  "blurb": "The part that decides whether any of this is allowed, and the part most people skip.",
+  "entries": [
+   {
+    "term": "Training data",
+    "slug": "training-data",
+    "aliases": [
+     "what it was trained on"
+    ],
+    "short": "The material a model was built from. The live question for a firm is the reverse: whether what you type becomes training data for the next model.",
+    "heard": [
+     {
+      "ask": "If I paste the draft agreement in, does it become training data?",
+      "reply": "On a personal account, possibly. On our business plan, no."
+     },
+     {
+      "ask": "How do I tell which one I'm in?",
+      "reply": "Look at the account badge. That's the whole difference."
+     }
+    ],
+    "full": [
+     "Two separate questions get muddled under one phrase. What was the model trained on, which is a copyright and bias question. And does my input become training data, which is the one that decides whether you may paste a client document in.",
+     "The second has a clear answer that depends entirely on your plan. Business and enterprise tiers from the major providers commit to not training on your inputs. Consumer tiers frequently do train on them by default.",
+     "Which means the same interface, the same model, and the same prompt can be either fine or a disclosure, depending on which account is signed in. That is worth saying out loud to everyone in the office."
+    ],
+    "connects": [
+     {
+      "term": "Training",
+      "slug": "training"
+     },
+     {
+      "term": "Zero data retention",
+      "slug": "zero-data-retention"
+     },
+     {
+      "term": "Bias",
+      "slug": "bias"
+     },
+     {
+      "term": "Enterprise plan",
+      "slug": "enterprise-plan"
+     }
+    ]
+   },
+   {
+    "term": "Zero data retention",
+    "slug": "zero-data-retention",
+    "aliases": [
+     "ZDR",
+     "no retention"
+    ],
+    "short": "A contractual commitment that your inputs are not stored after the request completes. Available on business and enterprise tiers. Consumer tiers generally do not offer it.",
+    "heard": [
+     {
+      "ask": "Can I put the client's operational data through this?",
+      "reply": "Only under zero retention, and only if the client's agreement allows it. Check both."
+     },
+     {
+      "ask": "Where do I check?",
+      "reply": "Our plan terms, and the confidentiality clause in the owner agreement."
+     }
+    ],
+    "full": [
+     "A contractual promise about storage: the request is processed and nothing persists afterwards.",
+     "It is the strongest commercially available answer to the question a client will eventually ask, which is where their information went. It is also the thing most often assumed rather than checked.",
+     "Two cautions. Zero retention is generally an option to be enabled or negotiated, not a default even on paid plans. And it covers the provider's storage, not your own — a transcript pasted into a project folder is retained by you, whatever the provider promised."
+    ],
+    "connects": [
+     {
+      "term": "Training data",
+      "slug": "training-data"
+     },
+     {
+      "term": "Enterprise plan",
+      "slug": "enterprise-plan"
+     },
+     {
+      "term": "Data residency",
+      "slug": "data-residency"
+     },
+     {
+      "term": "Confidential information",
+      "slug": "confidential-information"
+     }
+    ]
+   },
+   {
+    "term": "Enterprise plan",
+    "slug": "enterprise-plan",
+    "aliases": [
+     "business tier",
+     "team plan"
+    ],
+    "short": "The same model, different legal terms. Enterprise plans typically add no-training commitments, administrative controls, audit logs, and data residency options.",
+    "heard": [
+     {
+      "ask": "Why pay for the enterprise plan when the free one gives the same answers?",
+      "reply": "You're not buying answers. You're buying the terms."
+     },
+     {
+      "ask": "That's a hard sell upstairs.",
+      "reply": "Frame it as the cheapest indemnity we'll buy this year."
+     }
+    ],
+    "full": [
+     "The model is identical. What you are buying is the contract: no training on your inputs, retention controls, admin visibility, audit logs, and often a choice of processing region.",
+     "The value is hard to demonstrate because it is entirely about what does not happen. There is no feature to show anyone, which is why the business case gets pushed back and staff end up on personal accounts.",
+     "Frame it as risk pricing rather than software. A per-seat cost is trivially small against one confidentiality incident on a client project."
+    ],
+    "connects": [
+     {
+      "term": "Zero data retention",
+      "slug": "zero-data-retention"
+     },
+     {
+      "term": "Data residency",
+      "slug": "data-residency"
+     },
+     {
+      "term": "Shadow AI",
+      "slug": "shadow-ai"
+     },
+     {
+      "term": "AI policy",
+      "slug": "ai-policy"
+     }
+    ]
+   },
+   {
+    "term": "Shadow AI",
+    "slug": "shadow-ai",
+    "aliases": [
+     "unsanctioned use",
+     "BYOAI"
+    ],
+    "short": "Staff using AI tools the firm has not approved, usually on personal accounts, usually because the approved path is slow or does not exist. The most common real AI risk in a professional practice.",
+    "heard": [
+     {
+      "ask": "Do people here use their own accounts for work?",
+      "reply": "Some do. Shadow AI is the normal state everywhere until you give them a sanctioned option."
+     },
+     {
+      "ask": "Should we ban it?",
+      "reply": "Bans move it out of sight. Give them something that works."
+     }
+    ],
+    "full": [
+     "Not a hypothetical. Survey after survey finds a large fraction of professional staff using AI tools their employer has not approved, on personal accounts, on real work.",
+     "The mechanism is always the same and is not malice. Someone is under deadline, the tool would obviously help, there is no approved path or the approved path takes a week, and a personal account is thirty seconds away.",
+     "Prohibition reliably fails, because it changes nothing about the incentive and removes your visibility. The only approach that works is making the sanctioned route faster than the unsanctioned one, then saying clearly what may and may not go into it."
+    ],
+    "connects": [
+     {
+      "term": "Enterprise plan",
+      "slug": "enterprise-plan"
+     },
+     {
+      "term": "AI policy",
+      "slug": "ai-policy"
+     },
+     {
+      "term": "Confidential information",
+      "slug": "confidential-information"
+     },
+     {
+      "term": "Zero data retention",
+      "slug": "zero-data-retention"
+     }
+    ]
+   },
+   {
+    "term": "Data residency",
+    "slug": "data-residency",
+    "aliases": [
+     "data location",
+     "processing region"
+    ],
+    "short": "Which country your data is processed and stored in. Matters for some public clients and most international ones.",
+    "heard": [
+     {
+      "ask": "The agency is asking about data residency.",
+      "reply": "Get the processing region from the plan terms, in writing. Don't answer from memory."
+     },
+     {
+      "ask": "Is it usually a problem?",
+      "reply": "Only when you guess wrong in a submission."
+     }
+    ],
+    "full": [
+     "Where the processing physically happens. Public sector clients, defense-adjacent work, and most international engagements have views on this, sometimes contractual ones.",
+     "Enterprise agreements frequently offer a choice of region. Consumer accounts offer none, and you generally cannot find out.",
+     "The failure mode is answering the question from memory in a submission. Get it from the plan terms in writing before you certify anything."
+    ],
+    "connects": [
+     {
+      "term": "Enterprise plan",
+      "slug": "enterprise-plan"
+     },
+     {
+      "term": "Zero data retention",
+      "slug": "zero-data-retention"
+     },
+     {
+      "term": "AI policy",
+      "slug": "ai-policy"
+     }
+    ]
+   },
+   {
+    "term": "PII",
+    "slug": "pii",
+    "aliases": [
+     "personally identifiable information",
+     "personal data"
+    ],
+    "short": "Names, addresses, anything identifying a person. Gets into AEC work through occupant surveys, tenant lists, and community engagement more often than people expect.",
+    "heard": [
+     {
+      "ask": "It's just the engagement feedback, no client data.",
+      "reply": "It's full of names and addresses. That's personal data with rules attached."
+     },
+     {
+      "ask": "I hadn't thought of it that way.",
+      "reply": "Most people don't. It's the quiet one."
+     }
+    ],
+    "full": [
+     "Easy to overlook in our work because we think of our sensitive material as client and project information.",
+     "It arrives anyway: occupant and staff surveys, tenant schedules, community engagement responses, stakeholder interview notes, accessibility consultation records. All of it personal data, much of it under regimes with real penalties.",
+     "The cheap habit is stripping identifiers before anything goes into a tool. You almost never need the names to get the analysis."
+    ],
+    "connects": [
+     {
+      "term": "Confidential information",
+      "slug": "confidential-information"
+     },
+     {
+      "term": "AI policy",
+      "slug": "ai-policy"
+     },
+     {
+      "term": "Bias",
+      "slug": "bias"
+     }
+    ]
+   },
+   {
+    "term": "Confidential information",
+    "slug": "confidential-information",
+    "aliases": [
+     "NDA material",
+     "client confidential"
+    ],
+    "short": "Usually anything under an NDA, anything about an unannounced project, and anything about a client's operations. Assume a project is confidential until somebody with authority says otherwise.",
+    "heard": [
+     {
+      "ask": "The project's been in the press. Is it still confidential information?",
+      "reply": "Press coverage isn't authorization. Ask whoever's running the job."
+     },
+     {
+      "ask": "Seems cautious.",
+      "reply": "It's the cheap side of the mistake."
+     }
+    ],
+    "full": [
+     "The default in professional practice is more restrictive than most people assume, and public knowledge is not the test.",
+     "A project can be in the press while its programme, budget, tenant mix, and security arrangements remain confidential. Client operational detail is nearly always confidential regardless of what has been announced.",
+     "The workable rule: confidential until someone with authority says otherwise, and the fact that anonymizing feels sufficient does not make firm work product publishable."
+    ],
+    "connects": [
+     {
+      "term": "PII",
+      "slug": "pii"
+     },
+     {
+      "term": "AI policy",
+      "slug": "ai-policy"
+     },
+     {
+      "term": "Shadow AI",
+      "slug": "shadow-ai"
+     },
+     {
+      "term": "Zero data retention",
+      "slug": "zero-data-retention"
+     }
+    ]
+   },
+   {
+    "term": "AI policy",
+    "slug": "ai-policy",
+    "aliases": [
+     "acceptable use policy"
+    ],
+    "short": "The firm's written rules on what tools are approved, what data may go into them, and what must be reviewed. If yours does not exist, the answer to \"can I paste this in\" is being decided by whoever is under deadline pressure.",
+    "heard": [
+     {
+      "ask": "Do we have an AI policy?",
+      "reply": "If nobody can name where it lives, we don't."
+     },
+     {
+      "ask": "What's the minimum useful version?",
+      "reply": "One page. Approved tools, what data goes in, what gets reviewed."
+     }
+    ],
+    "full": [
+     "The document that turns individual judgment into a firm position. Without one, every person is making the call alone, under deadline, with incomplete information.",
+     "A useful one is short and answers three questions: which tools are approved and on which accounts, what categories of information may go into them, and what has to be reviewed before it leaves the office. One page.",
+     "A long policy nobody reads is worse than a short one everybody does, and a policy that only prohibits guarantees shadow use. Say what people may do, not only what they may not."
+    ],
+    "connects": [
+     {
+      "term": "Shadow AI",
+      "slug": "shadow-ai"
+     },
+     {
+      "term": "Enterprise plan",
+      "slug": "enterprise-plan"
+     },
+     {
+      "term": "Human in the loop",
+      "slug": "human-in-the-loop"
+     },
+     {
+      "term": "AI disclosure clause",
+      "slug": "ai-disclosure-clause"
+     }
+    ]
+   },
+   {
+    "term": "AI disclosure clause",
+    "slug": "ai-disclosure-clause",
+    "aliases": [
+     "AI contract clause"
+    ],
+    "short": "Contract language on whether and how AI may be used on a project. Appearing in owner agreements and consultant agreements now.",
+    "heard": [
+     {
+      "ask": "There's an AI clause in the owner agreement.",
+      "reply": "Read it before we start. Some of them ban it outright, some just want disclosure."
+     },
+     {
+      "ask": "What if we've already been using it?",
+      "reply": "Then we need that conversation now, not at handover."
+     }
+    ],
+    "full": [
+     "New and spreading fast, and the drafting is all over the place. Some clauses prohibit AI use entirely, some require disclosure, some require consent for particular uses, and some are broad enough to cover spell-check if read literally.",
+     "Read it before the job starts, and flag it to whoever needs to know. A prohibition discovered at handover is a problem with no good answers.",
+     "Expect these to standardize over the next few years. Until then, treat each one as bespoke."
+    ],
+    "connects": [
+     {
+      "term": "AI policy",
+      "slug": "ai-policy"
+     },
+     {
+      "term": "Standard of care",
+      "slug": "standard-of-care"
+     },
+     {
+      "term": "Provenance",
+      "slug": "provenance"
+     },
+     {
+      "term": "Human in the loop",
+      "slug": "human-in-the-loop"
+     }
+    ]
+   },
+   {
+    "term": "Standard of care",
+    "slug": "standard-of-care",
+    "aliases": [],
+    "short": "The existing legal standard: what a reasonably prudent professional would do in the same circumstances. AI does not change it. It changes what \"reasonably prudent\" looks like in practice.",
+    "heard": [
+     {
+      "ask": "Does using this raise our exposure?",
+      "reply": "The standard of care hasn't changed. What counts as prudent is what's moving."
+     },
+     {
+      "ask": "Moving which way?",
+      "reply": "Both. Unreviewed output today; skipping an available check, eventually."
+     }
+    ],
+    "full": [
+     "The standard itself is unchanged and there is no separate AI standard of care. What is moving is the content of \"reasonably prudent.\"",
+     "It moves in both directions, which is the part people miss. Today the obvious exposure is relying on unreviewed output. Over time, as tools become routine, failing to run an available check may itself become hard to defend — the way not running a clash detection would be now.",
+     "Neither direction is settled. What is safe in both is a documented process: what the tool did, what a person reviewed, and who decided."
+    ],
+    "connects": [
+     {
+      "term": "Responsible charge",
+      "slug": "responsible-charge"
+     },
+     {
+      "term": "Human in the loop",
+      "slug": "human-in-the-loop"
+     },
+     {
+      "term": "AI disclosure clause",
+      "slug": "ai-disclosure-clause"
+     },
+     {
+      "term": "Provenance",
+      "slug": "provenance"
+     }
+    ]
+   },
+   {
+    "term": "Responsible charge",
+    "slug": "responsible-charge",
+    "aliases": [
+     "professional responsibility",
+     "the licensed reviewer"
+    ],
+    "short": "The licensed professional who owns the work. No AI output changes who is responsible, and no tool can be in responsible charge.",
+    "heard": [
+     {
+      "ask": "If the tool got the calculation wrong, whose problem is it?",
+      "reply": "Whoever's in responsible charge. That never moved and it isn't going to."
+     },
+     {
+      "ask": "Blunt.",
+      "reply": "It's the one line in all of this that's actually settled."
+     }
+    ],
+    "full": [
+     "The one entry here that is genuinely settled. Responsibility sits with the licensed professional, and no arrangement of software moves it.",
+     "Every guardrail in this dictionary is downstream of that. Review, permissions, citations, and audit trails exist so the person in responsible charge can actually discharge it — so they have enough visibility to judge, rather than signing for work they cannot see.",
+     "A tool that cannot show its sources is not just lower quality. It makes responsible charge harder to exercise, which is a professional problem rather than a technical one."
+    ],
+    "connects": [
+     {
+      "term": "Standard of care",
+      "slug": "standard-of-care"
+     },
+     {
+      "term": "Human in the loop",
+      "slug": "human-in-the-loop"
+     }
+    ]
+   },
+   {
+    "term": "Provenance",
+    "slug": "provenance",
+    "aliases": [
+     "traceability",
+     "audit trail"
+    ],
+    "short": "Being able to say where a piece of work came from and how it was produced. Getting harder and mattering more.",
+    "heard": [
+     {
+      "ask": "Can we show how this response matrix was produced?",
+      "reply": "If we kept the sources and the steps, yes. That's provenance, and it's why we work in steps."
+     },
+     {
+      "ask": "And if it was one long chat?",
+      "reply": "Then we have a transcript and a lot of explaining."
+     }
+    ],
+    "full": [
+     "Being able to reconstruct how something was produced: what source material, what process, what review, by whom.",
+     "It is the practical reason to prefer workflows that leave files behind over one long conversation. A folder with the inputs, the intermediate outputs, and the final document is a record. A chat transcript is not, and it disappears when the session does.",
+     "Worth building the habit before anyone asks for it, because the moment someone asks is a bad time to discover the record does not exist."
+    ],
+    "connects": [
+     {
+      "term": "Citation",
+      "slug": "citation"
+     },
+     {
+      "term": "Tool call",
+      "slug": "tool-call"
+     },
+     {
+      "term": "Responsible charge",
+      "slug": "responsible-charge"
+     },
+     {
+      "term": "Standard of care",
+      "slug": "standard-of-care"
+     }
+    ]
+   },
+   {
+    "term": "Indemnification for AI output",
+    "slug": "indemnification-for-ai-output",
+    "aliases": [
+     "copyright indemnity",
+     "output indemnity"
+    ],
+    "short": "Some vendors now contractually cover copyright claims arising from their tool's output. Worth checking what your firm's tools actually offer.",
+    "heard": [
+     {
+      "ask": "The vendor says output is indemnified.",
+      "reply": "Read the exclusions. That's where the substance is."
+     },
+     {
+      "ask": "What usually voids it?",
+      "reply": "Turning off their filters, or feeding in material you didn't have rights to."
+     }
+    ],
+    "full": [
+     "Several major providers now offer to defend customers against copyright claims arising from model output, on business tiers.",
+     "Real, and narrower than it sounds. The coverage typically applies only on paid tiers, only with the provider's safety features enabled, and only where you have not supplied infringing material yourself.",
+     "Most relevant to image generation, where the copyright questions are liveliest. Worth knowing what your firm actually has before assuming coverage in a client conversation."
+    ],
+    "connects": [
+     {
+      "term": "Enterprise plan",
+      "slug": "enterprise-plan"
+     },
+     {
+      "term": "AI policy",
+      "slug": "ai-policy"
+     },
+     {
+      "term": "Provenance",
+      "slug": "provenance"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "section": "The words you will see in the news",
+  "blurb": "Not needed for daily work. Needed to read an article without bouncing off it.",
+  "entries": [
+   {
+    "term": "API",
+    "slug": "api",
+    "aliases": [
+     "application programming interface"
+    ],
+    "short": "The way one piece of software talks to another. When a vendor says they built on the Claude API, it means their product sends requests to Anthropic's model.",
+    "heard": [
+     {
+      "ask": "Our takeoff tool \"uses the OpenAI API.\" Should I care?",
+      "reply": "Yes. It tells you whose servers your drawings reach and whose terms apply."
+     },
+     {
+      "ask": "I assumed it stayed with the vendor.",
+      "reply": "Almost never does."
+     }
+    ],
+    "full": [
+     "A door between programs. In this context it is how a software vendor uses somebody else's model inside their own product.",
+     "The useful consequence for a buyer is that it tells you the supply chain. A product built on an API sends your data to that provider, under whatever terms the vendor negotiated, which may be better or worse than what you would get directly.",
+     "It is a fair procurement question, and any vendor should be able to answer it in one sentence."
+    ],
+    "connects": [
+     {
+      "term": "Model provider",
+      "slug": "model-provider"
+     },
+     {
+      "term": "Foundation model",
+      "slug": "foundation-model"
+     },
+     {
+      "term": "Connector",
+      "slug": "connector"
+     },
+     {
+      "term": "Inference cost",
+      "slug": "inference-cost"
+     }
+    ]
+   },
+   {
+    "term": "Open weights",
+    "slug": "open-weights",
+    "aliases": [
+     "open model",
+     "downloadable model"
+    ],
+    "short": "A model whose trained parameters are published, so anyone can download and run it. Meta's Llama, DeepSeek, Mistral, Qwen.",
+    "heard": [
+     {
+      "ask": "Could we run an open weights model in-house so nothing leaves the building?",
+      "reply": "Technically yes. Budget for hardware and somebody to keep it running."
+     },
+     {
+      "ask": "Worth it?",
+      "reply": "For most firms, no. For one with hard data rules, maybe."
+     }
+    ],
+    "full": [
+     "The parameters are published, so the model can be downloaded and run on hardware you control.",
+     "For a firm with strict data rules this is the strongest possible answer to the confidentiality question, because nothing leaves your network. It is also a real infrastructure commitment: hardware, maintenance, and someone whose job it is.",
+     "The capability gap behind frontier models has narrowed considerably. Most firms will still be better served by an enterprise agreement, but the option is genuinely there now in a way it was not two years ago."
+    ],
+    "connects": [
+     {
+      "term": "Open source",
+      "slug": "open-source"
+     },
+     {
+      "term": "Parameters",
+      "slug": "parameters"
+     },
+     {
+      "term": "Model provider",
+      "slug": "model-provider"
+     },
+     {
+      "term": "Data residency",
+      "slug": "data-residency"
+     }
+    ]
+   },
+   {
+    "term": "Open source",
+    "slug": "open-source",
+    "aliases": [],
+    "short": "Frequently misused for open weights. Properly it means the training code and data are published too, which almost no major model does.",
+    "heard": [
+     {
+      "ask": "They're calling it open source.",
+      "reply": "It's open weights. You can run it; you can't see what it was trained on."
+     },
+     {
+      "ask": "Does the difference matter to us?",
+      "reply": "Only if you need to know what went in. Sometimes you do."
+     }
+    ],
+    "full": [
+     "A contested word. In software it traditionally means the source is available and modifiable. Applied to models, most releases publish only the trained parameters, not the training code or data.",
+     "The distinction matters where provenance matters. You cannot audit what a model was trained on, or reproduce it, if the data is not published — and a licence can restrict use in ways \"open\" implies it would not.",
+     "Read the actual licence before building anything on the assumption of freedom."
+    ],
+    "connects": [
+     {
+      "term": "Open weights",
+      "slug": "open-weights"
+     },
+     {
+      "term": "Training data",
+      "slug": "training-data"
+     },
+     {
+      "term": "Model provider",
+      "slug": "model-provider"
+     }
+    ]
+   },
+   {
+    "term": "Compute",
+    "slug": "compute",
+    "aliases": [
+     "computing capacity"
+    ],
+    "short": "Raw processing capacity, and the currency the whole industry runs on. When you read that a lab is compute-constrained, it means it cannot get enough chips or enough power.",
+    "heard": [
+     {
+      "ask": "Why is every AI story about power stations now?",
+      "reply": "Because compute needs electricity and the grid can't connect it fast enough."
+     },
+     {
+      "ask": "Is that our problem?",
+      "reply": "It is if you're doing data centre work. Otherwise it's just context."
+     }
+    ],
+    "full": [
+     "The limiting resource. Training and running these models takes enormous amounts of processing, and processing takes electricity and cooling.",
+     "This is where the AI story intersects our industry directly, and it is worth understanding for that reason alone. Data centre demand is reshaping grid planning, land use, and water policy in a lot of markets, and interconnection queues are now measured in years.",
+     "For a firm doing that work, the vocabulary is worth having. For everyone else it explains why the business pages have become power infrastructure pages."
+    ],
+    "connects": [
+     {
+      "term": "GPU",
+      "slug": "gpu"
+     },
+     {
+      "term": "Training",
+      "slug": "training"
+     },
+     {
+      "term": "Inference cost",
+      "slug": "inference-cost"
+     },
+     {
+      "term": "Scaling laws",
+      "slug": "scaling-laws"
+     }
+    ]
+   },
+   {
+    "term": "GPU",
+    "slug": "gpu",
+    "aliases": [
+     "accelerator",
+     "chip"
+    ],
+    "short": "The processor type these models run on. Nvidia's near-monopoly on them is most of why AI is a geopolitical story.",
+    "heard": [
+     {
+      "ask": "Why does everyone talk about one chip company?",
+      "reply": "Because almost all training runs on their hardware and nobody has caught up."
+     },
+     {
+      "ask": "Is that changing?",
+      "reply": "Slowly. Everyone is trying."
+     }
+    ],
+    "full": [
+     "Originally built for graphics, and it turned out the same maths suits neural networks. Thousands of calculations in parallel.",
+     "The concentration is the story. One company supplies the overwhelming majority of the hardware these models are trained on, which makes chip supply a matter of national policy and export control.",
+     "You do not need this to use the tools. You need it to follow why AI keeps appearing in trade policy coverage."
+    ],
+    "connects": [
+     {
+      "term": "Compute",
+      "slug": "compute"
+     },
+     {
+      "term": "Inference",
+      "slug": "inference"
+     },
+     {
+      "term": "Training",
+      "slug": "training"
+     }
+    ]
+   },
+   {
+    "term": "Scaling laws",
+    "slug": "scaling-laws",
+    "aliases": [
+     "scaling hypothesis"
+    ],
+    "short": "The observed relationship between more data, more compute, and better models. The bet the whole industry was built on. Whether it still holds is the live argument.",
+    "heard": [
+     {
+      "ask": "Is progress slowing down? I've read both takes this week.",
+      "reply": "Depends whose scaling laws you believe. Pre-training gains slowed; reasoning gains didn't."
+     },
+     {
+      "ask": "So who's right?",
+      "reply": "Genuinely unresolved. Be suspicious of anyone certain either way."
+     }
+    ],
+    "full": [
+     "The empirical finding that model performance improved predictably with more data, more parameters, and more compute. It justified the enormous investment of the last few years.",
+     "The argument now is whether it continues. Returns from simply making pre-training bigger appear to have slowed, while gains from reasoning at inference time have not.",
+     "Worth knowing because it sits underneath every confident forecast you will read. Anyone claiming certainty about the next five years is taking a position on an unresolved empirical question."
+    ],
+    "connects": [
+     {
+      "term": "Compute",
+      "slug": "compute"
+     },
+     {
+      "term": "Training",
+      "slug": "training"
+     },
+     {
+      "term": "Frontier model",
+      "slug": "frontier-model"
+     },
+     {
+      "term": "AGI",
+      "slug": "agi"
+     }
+    ]
+   },
+   {
+    "term": "Benchmark",
+    "slug": "benchmark",
+    "aliases": [
+     "eval",
+     "leaderboard"
+    ],
+    "short": "A standard test used to compare models. Useful directionally, gamed constantly, and rarely predictive of whether a model is good at your actual job.",
+    "heard": [
+     {
+      "ask": "This one tops the leaderboard. Should we switch?",
+      "reply": "Try it on ten of our own documents first. That's the only benchmark that matters here."
+     },
+     {
+      "ask": "Fair.",
+      "reply": "It also takes an afternoon, which is less than the switch would cost."
+     }
+    ],
+    "full": [
+     "Standardized tests for comparing models: exam questions, coding problems, reasoning puzzles.",
+     "Two structural problems. They leak into training data, so a model may have effectively seen the test. And they measure things that correlate loosely with reading a project manual accurately.",
+     "Build your own instead. Ten representative documents from your own work with known correct answers is more informative than any public leaderboard, and it stays valid when the leaderboard moves."
+    ],
+    "connects": [
+     {
+      "term": "Model",
+      "slug": "model"
+     },
+     {
+      "term": "Frontier model",
+      "slug": "frontier-model"
+     },
+     {
+      "term": "Scaling laws",
+      "slug": "scaling-laws"
+     }
+    ]
+   },
+   {
+    "term": "AGI",
+    "slug": "agi",
+    "aliases": [
+     "artificial general intelligence"
+    ],
+    "short": "AI matching human capability across the board. No agreed definition, which is exactly why the term generates so much noise.",
+    "heard": [
+     {
+      "ask": "Someone at the conference said AGI by 2030.",
+      "reply": "Ask them to define it first. Usually the definition is doing all the work."
+     },
+     {
+      "ask": "And if they can't?",
+      "reply": "Then it's a position, not a forecast."
+     }
+    ],
+    "full": [
+     "The stated goal of several major labs and one of the least precise terms in the field. There is no agreed definition, no agreed test, and no agreement on whether current approaches lead there.",
+     "Because the definition is unfixed, timeline claims are unfalsifiable and largely rhetorical. Some of the people making them have raised money on them.",
+     "Nothing about your work changes based on where you land on it. Treat confident timelines in either direction as positions rather than findings."
+    ],
+    "connects": [
+     {
+      "term": "Scaling laws",
+      "slug": "scaling-laws"
+     },
+     {
+      "term": "Frontier model",
+      "slug": "frontier-model"
+     },
+     {
+      "term": "AI",
+      "slug": "ai"
+     }
+    ]
+   },
+   {
+    "term": "Distillation",
+    "slug": "distillation",
+    "aliases": [
+     "model compression"
+    ],
+    "short": "Training a smaller, cheaper model to imitate a larger one. Why capable small models keep appearing, and why the cost of a given capability keeps falling.",
+    "heard": [
+     {
+      "ask": "How is the cheap model nearly as good as the expensive one?",
+      "reply": "Distillation. They train a small one to imitate the big one."
+     },
+     {
+      "ask": "Then why ever pay for the big one?",
+      "reply": "The last few percent, on work where the last few percent matter."
+     }
+    ],
+    "full": [
+     "A large model's outputs are used to train a smaller one, which ends up performing close to the original on many tasks at a fraction of the cost and latency.",
+     "This is the main reason a capable model can now run on a laptop, and the main reason prices keep falling for a given level of capability.",
+     "The practical consequence for a firm is that you rarely need the largest model for routine work. Save it for the tasks where the residual gap actually costs you something."
+    ],
+    "connects": [
+     {
+      "term": "Fine-tuning",
+      "slug": "fine-tuning"
+     },
+     {
+      "term": "Model",
+      "slug": "model"
+     },
+     {
+      "term": "Inference cost",
+      "slug": "inference-cost"
+     },
+     {
+      "term": "Parameters",
+      "slug": "parameters"
+     }
+    ]
+   },
+   {
+    "term": "Inference cost",
+    "slug": "inference-cost",
+    "aliases": [
+     "cost per token",
+     "running cost"
+    ],
+    "short": "What it costs to run a model once. Has fallen by orders of magnitude for a given capability level.",
+    "heard": [
+     {
+      "ask": "Is running this across every project going to be expensive?",
+      "reply": "Less than you think, and cheaper next year. Price the review time instead."
+     },
+     {
+      "ask": "The review time is the cost?",
+      "reply": "It nearly always is."
+     }
+    ],
+    "full": [
+     "The recurring number, and the one that determines whether a use case is viable at firm scale.",
+     "It has collapsed. Capability that was prohibitively expensive to run across every project two years ago is now a rounding error, and the trend has been consistent.",
+     "Which relocates the real cost. For most firm workflows the model is cheap and the human review is expensive, so the question is not what the tool costs to run but how long it takes a qualified person to check the output."
+    ],
+    "connects": [
+     {
+      "term": "Inference",
+      "slug": "inference"
+     },
+     {
+      "term": "Token",
+      "slug": "token"
+     },
+     {
+      "term": "Distillation",
+      "slug": "distillation"
+     },
+     {
+      "term": "Compute",
+      "slug": "compute"
+     }
+    ]
+   },
+   {
+    "term": "Model provider",
+    "slug": "model-provider",
+    "aliases": [
+     "AI lab",
+     "vendor"
+    ],
+    "short": "The company that makes and hosts the model. Anthropic, OpenAI, Google, Meta, Mistral. Worth knowing which one sits behind any tool your firm adopts.",
+    "heard": [
+     {
+      "ask": "Does it matter which model provider is behind our spec tool?",
+      "reply": "Their terms become our terms. So yes."
+     },
+     {
+      "ask": "Nobody asked that in the demo.",
+      "reply": "Ask it before the contract."
+     }
+    ],
+    "full": [
+     "A short list of companies, and their terms propagate down the whole chain to you.",
+     "When your specification tool, your markup tool, and your project platform all add AI features, you may have three different providers processing firm data under three different agreements, none of which anyone in the office has read.",
+     "Worth maintaining a simple list: which tools, which provider behind each, which plan tier, and whether training on inputs is excluded. It is a short document and it answers most of the questions a client will eventually ask."
+    ],
+    "connects": [
+     {
+      "term": "Foundation model",
+      "slug": "foundation-model"
+     },
+     {
+      "term": "API",
+      "slug": "api"
+     },
+     {
+      "term": "Enterprise plan",
+      "slug": "enterprise-plan"
+     },
+     {
+      "term": "Zero data retention",
+      "slug": "zero-data-retention"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "section": "Three habits worth more than the vocabulary",
+  "blurb": "If you remember nothing else from this page, remember these.",
+  "entries": [
+   {
+    "term": "Ask for the source, every time",
+    "slug": "ask-for-the-source-every-time",
+    "aliases": [
+     "cite it"
+    ],
+    "short": "Page, section, or file. An answer you cannot check is an answer you cannot use.",
+    "heard": [
+     {
+      "ask": "Do I really need to ask for a citation on every single thing?",
+      "reply": "Put it in your custom instructions once and you never ask again."
+     },
+     {
+      "ask": "And it just does it?",
+      "reply": "Every conversation, forever. Best ten seconds you'll spend."
+     }
+    ],
+    "full": [
+     "The cheapest quality control available, and the one that makes everything else in this dictionary workable.",
+     "It works twice over. It makes checking fast enough that you actually do it, and it constrains the model, because a specific verifiable reference is harder to fabricate than a plausible sentence.",
+     "Write it into your custom instructions and stop thinking about it."
+    ],
+    "connects": [
+     {
+      "term": "Citation",
+      "slug": "citation"
+     },
+     {
+      "term": "Grounding",
+      "slug": "grounding"
+     },
+     {
+      "term": "Provenance",
+      "slug": "provenance"
+     }
+    ]
+   },
+   {
+    "term": "Give it the material",
+    "slug": "give-it-the-material",
+    "aliases": [
+     "attach the source"
+    ],
+    "short": "Almost every complaint about accuracy is really a complaint about a question asked with nothing attached.",
+    "heard": [
+     {
+      "ask": "It gets code questions wrong constantly.",
+      "reply": "Are you attaching the code, or asking from memory?"
+     },
+     {
+      "ask": "Asking from memory.",
+      "reply": "There it is."
+     }
+    ],
+    "full": [
+     "The difference between an answer you can check and an undated recollection delivered in the same confident voice.",
+     "Do not ask what the specification requires. Attach the specification and ask what this section requires. Do not ask what changed between issues. Attach both issues.",
+     "It takes twenty seconds longer and it moves the answer from the uncheckable side of this dictionary to the checkable one."
+    ],
+    "connects": [
+     {
+      "term": "Context",
+      "slug": "context"
+     },
+     {
+      "term": "Contextual knowledge",
+      "slug": "contextual-knowledge"
+     },
+     {
+      "term": "RAG",
+      "slug": "rag"
+     },
+     {
+      "term": "Parametric knowledge",
+      "slug": "parametric-knowledge"
+     }
+    ]
+   },
+   {
+    "term": "Keep the reviewer",
+    "slug": "keep-the-reviewer",
+    "aliases": [
+     "a person still signs"
+    ],
+    "short": "The tool drafts, a qualified person decides. That has not changed and is not close to changing.",
+    "heard": [
+     {
+      "ask": "At what point do we stop checking everything?",
+      "reply": "For anything that goes out the door, we don't."
+     },
+     {
+      "ask": "Ever?",
+      "reply": "Not on current technology, and not on the next version either."
+     }
+    ],
+    "full": [
+     "Every other entry here is in service of this one. Citations, permissions, working in steps, audit trails — all of it exists so a qualified person can actually judge the output rather than rubber stamp it.",
+     "The failure to avoid is nominal review: someone approving work they cannot see well enough to assess. That is worse than no review, because it produces a record suggesting a check happened.",
+     "Give the reviewer enough to judge with, and enough time to use it."
+    ],
+    "connects": [
+     {
+      "term": "Human in the loop",
+      "slug": "human-in-the-loop"
+     },
+     {
+      "term": "Responsible charge",
+      "slug": "responsible-charge"
+     },
+     {
+      "term": "Standard of care",
+      "slug": "standard-of-care"
+     }
+    ]
+   }
+  ]
+ }
+]
