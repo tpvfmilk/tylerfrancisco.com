@@ -129,12 +129,16 @@ export interface NavSeries {
   items: NavItem[];
 }
 
-export interface NavTopic {
+export interface Topic {
   label: string;
+  slug: string;
   href: string;
-  /** Posts on that topic's page — cross-listed, so it matches what you land on. */
+  /** Posts carrying this topic — cross-listed, matching the topic page. */
   count: number;
+  postIds: string[];
 }
+
+export const TOPICS_HREF = '/topics/';
 
 export interface LibraryNavModel {
   series: NavSeries[];
@@ -142,7 +146,6 @@ export interface LibraryNavModel {
   /** Most recent musings, capped — the rail is navigation, not an archive. */
   musings: NavItem[];
   musingsTruncated: boolean;
-  topics: NavTopic[];
   hasGuides: boolean;
   isEmpty: boolean;
 }
@@ -181,32 +184,34 @@ export async function getLibraryNav(): Promise<LibraryNavModel> {
     .sort((a, b) => a.data.title.localeCompare(b.data.title))
     .map((p) => toNavItem(p));
 
-  // Topics are doorways, not a second copy of the library. Listing each post
-  // under every topic it carried meant the same title appeared three or four
-  // times in one rail; nesting it under just one topic still double-listed it
-  // against Guides/Musings above. So the rail links to the topic *page* and
-  // stops there — every post appears exactly once in the rail, under Guides or
-  // Musings. Counts are cross-listed, matching the page you land on.
-  const byTopic = new Map<string, { label: string; count: number }>();
-  for (const p of posts) {
-    for (const t of p.data.topics) {
-      const slug = slugifyTopic(t);
-      const seen = byTopic.get(slug);
-      if (seen) seen.count += 1;
-      else byTopic.set(slug, { label: t, count: 1 });
-    }
-  }
-  const topics: NavTopic[] = [...byTopic.entries()]
-    .sort((a, b) => b[1].count - a[1].count || a[1].label.localeCompare(b[1].label))
-    .map(([slug, { label, count }]) => ({ label, href: `/topics/${slug}/`, count }));
-
+  // Topics are not in the rail at all any more — they live on the /topics/ map,
+  // reached from Explore. Listing them here meant every post appeared twice in
+  // one column, which read as clutter rather than as navigation.
   return {
     series: navSeries,
     standalone,
     musings: musings.slice(0, RAIL_MUSING_LIMIT).map((p) => toNavItem(p)),
     musingsTruncated: musings.length > RAIL_MUSING_LIMIT,
-    topics,
     hasGuides: navSeries.length > 0 || standalone.length > 0,
     isEmpty: posts.length === 0,
   };
+}
+
+/** Every published topic, with the posts carrying it. Feeds the /topics/ map. */
+export async function getTopics(): Promise<Topic[]> {
+  const posts = await getListedPosts();
+  const byTopic = new Map<string, Topic>();
+  for (const p of posts) {
+    for (const t of p.data.topics) {
+      const slug = slugifyTopic(t);
+      const seen = byTopic.get(slug);
+      if (seen) {
+        seen.count += 1;
+        seen.postIds.push(p.id);
+      } else {
+        byTopic.set(slug, { label: t, slug, href: `/topics/${slug}/`, count: 1, postIds: [p.id] });
+      }
+    }
+  }
+  return [...byTopic.values()].sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
 }

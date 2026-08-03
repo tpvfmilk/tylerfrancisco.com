@@ -1,5 +1,5 @@
 ---
-import { MUSINGS_HREF, type LibraryNavModel } from '../lib/library';
+import { MUSINGS_HREF, TOPICS_HREF, type LibraryNavModel } from '../lib/library';
 
 interface Props {
   nav: LibraryNavModel;
@@ -18,7 +18,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
 const seriesOpen = nav.series.map(
   (s) => isHere(s.href) || s.items.some((i) => isHere(i.href)),
 );
-const inLibraryHome = isHere('/library/');
 ---
 
 <details class="lib-nav" id="libNav" open>
@@ -27,13 +26,18 @@ const inLibraryHome = isHere('/library/');
   </summary>
 
   <nav class="lib-nav-body" aria-label="Library">
+    {/* Deliberately excludes anything the header already carries (Home, About,
+        Library, Contact). These are the views into the writing that the header
+        has no room for. */}
     <p class="sec">Explore</p>
     <ul class="flat">
       <li>
-        <a href="/library/" aria-current={inLibraryHome ? 'page' : undefined}>Everything</a>
+        <a href={TOPICS_HREF} aria-current={isHere(TOPICS_HREF) ? 'page' : undefined}>Topics</a>
       </li>
-      <li><a href="/about/">About</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li>
+        <a href={MUSINGS_HREF} aria-current={isHere(MUSINGS_HREF) ? 'page' : undefined}>Archive</a>
+      </li>
+      <li><a href="/rss.xml">Feed</a></li>
     </ul>
 
     <p class="sec">Guides</p>
@@ -83,29 +87,16 @@ const inLibraryHome = isHere('/library/');
             <a href={i.href} aria-current={isHere(i.href) ? 'page' : undefined}>{i.label}</a>
           </li>
         ))}
-        <li>
-          <a class="more" href={MUSINGS_HREF} aria-current={isHere(MUSINGS_HREF) ? 'page' : undefined}>
-            {nav.musingsTruncated ? 'All musings ›' : 'The whole stream ›'}
-          </a>
-        </li>
+        {/* only when the list is actually cut short — otherwise Explore › Archive
+            already leads there and this would be a second door to one room */}
+        {nav.musingsTruncated && (
+          <li>
+            <a class="more" href={MUSINGS_HREF}>All musings ›</a>
+          </li>
+        )}
       </ul>
     )}
 
-    {nav.topics.length > 0 && (
-      <>
-        <p class="sec">Topics</p>
-        <ul class="flat">
-          {nav.topics.map((t) => (
-            <li>
-              <a href={t.href} aria-current={isHere(t.href) ? 'page' : undefined}>
-                <span class="lbl">{t.label}</span>
-                <span class="count">{t.count}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </>
-    )}
   </nav>
 </details>
 
