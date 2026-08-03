@@ -1,8 +1,10 @@
 import rss from '@astrojs/rss';
-import { SITE, getPublishedWriting } from '../lib/site';
+import { SITE, postHref } from '../lib/site';
+import { getListedPosts } from '../lib/library';
 
 export async function GET(context) {
-  const posts = await getPublishedWriting();
+  // The feed spans the whole Library — guides and musings alike, published only.
+  const posts = await getListedPosts();
   return rss({
     title: `${SITE.title} — writing`,
     description: SITE.description,
@@ -11,7 +13,7 @@ export async function GET(context) {
       title: post.data.title,
       description: post.data.description,
       pubDate: post.data.date,
-      link: `/writing/${post.id}/`,
+      link: postHref(post),
       categories: [post.data.type, ...post.data.topics],
     })),
     customData: '<language>en-us</language>',

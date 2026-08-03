@@ -1,6 +1,6 @@
 ---
 import Thumb from './Thumb.astro';
-import { formatDate, type Post } from '../lib/site';
+import { formatDate, postHref, type Post } from '../lib/site';
 
 interface Props {
   post: Post;
@@ -11,7 +11,7 @@ const { title, description, type, date, thumbColor, thumbPattern, heroImage, dra
 ---
 
 <article class="card" data-type={type}>
-  <a class="cardlink" href={`/writing/${post.id}/`}>
+  <a class="cardlink" href={postHref(post)}>
     <span class="thumb">
       <Thumb seed={post.id} color={thumbColor} pattern={thumbPattern} image={heroImage} />
     </span>

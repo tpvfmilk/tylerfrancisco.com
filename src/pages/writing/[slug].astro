@@ -1,19 +1,30 @@
 ---
-import { render } from 'astro:content';
-import PostLayout from '../../layouts/PostLayout.astro';
-import Dictionary from '../../components/Dictionary.astro';
-import { getPublishedWriting } from '../../lib/site';
+// Legacy post URLs. Writing and the Library merged on 2026-07-31 and everything
+// moved to /library/<slug>/. These stubs keep every link that was ever shared
+// working. GitHub Pages can't issue a real 301, so this is a meta refresh plus
+// a canonical tag — which is what Astro's own `redirects` option emits too.
+import { getRoutablePosts, } from '../../lib/library';
+import { SITE, postHref } from '../../lib/site';
 
 export async function getStaticPaths() {
-  const posts = await getPublishedWriting();
-  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+  const posts = await getRoutablePosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { to: postHref(post) } }));
 }
 
-const { post } = Astro.props;
-const { Content, headings } = await render(post);
+const { to } = Astro.props;
+const target = new URL(to, SITE.url).href;
 ---
 
-<PostLayout post={post} headings={headings}>
-  <Content />
-  {post.data.component === 'dictionary' && <Dictionary />}
-</PostLayout>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Moved — {SITE.title}</title>
+    <link rel="canonical" href={target} />
+    <meta http-equiv="refresh" content={`0;url=${to}`} />
+    <meta name="robots" content="noindex, follow" />
+  </head>
+  <body>
+    <p>This post moved to <a href={to}>{target}</a>.</p>
+  </body>
+</html>

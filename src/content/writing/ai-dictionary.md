@@ -2,6 +2,7 @@
 title: "The AI dictionary for architects"
 description: "Plain-English definitions for the AI words you keep hearing at work, written for people who design buildings rather than software. 108 terms, each with an example of how it comes up."
 type: guide
+kind: reference
 date: 2026-08-01
 updated: 2026-08-01
 topics: ["AI in AEC", "Tooling"]

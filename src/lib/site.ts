@@ -1,4 +1,4 @@
-import { getCollection, type CollectionEntry } from 'astro:content';
+import { type CollectionEntry } from 'astro:content';
 
 export const SITE = {
   title: 'tyler francisco',
@@ -10,10 +10,19 @@ export const SITE = {
 
 export type Post = CollectionEntry<'writing'>;
 
-/** Published posts, newest first. Drafts stay visible in `astro dev`, never in builds. */
-export async function getPublishedWriting(): Promise<Post[]> {
-  const posts = await getCollection('writing', ({ data }) => import.meta.env.DEV || !data.draft);
-  return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+/**
+ * Canonical URL for a post. Guides and musings share one flat URL space under
+ * /library/ so the whole of the writing is one section. Flat on purpose: moving
+ * a guide between series, or reclassifying a musing as a guide, must never
+ * break its link.
+ */
+export function postHref(post: Post): string {
+  return `/library/${post.id}/`;
+}
+
+/** Where a post used to live, before the 2026-07-31 merge. Redirected, not served. */
+export function legacyHref(post: Post): string {
+  return `/writing/${post.id}/`;
 }
 
 export function slugifyTopic(topic: string): string {

@@ -2,10 +2,10 @@
 title: "Running an AI practice inside an architecture firm — a year of what actually stuck"
 description: "The workflows that survived contact with real projects, the ones that didn't, and why \"boring is beautiful\" beat every clever agent I tried."
 type: guide
+kind: explainer
 date: 2026-07-02
 topics: ["AI in AEC", "Workflows"]
 draft: true
-featured: true
 thumbColor: cyan
 thumbPattern: nodes
 ---

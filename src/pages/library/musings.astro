@@ -1,0 +1,104 @@
+---
+import LibraryLayout from '../../layouts/LibraryLayout.astro';
+import Thumb from '../../components/Thumb.astro';
+import { getListedMusings } from '../../lib/library';
+import { SITE, formatDate, postHref } from '../../lib/site';
+
+const musings = await getListedMusings();
+// `featured` pins the lead slot; otherwise the newest takes it. This is the only
+// consumer of the field — it inherited the job from the old /writing/ hero.
+const latest = musings.find((m) => m.data.featured) ?? musings[0];
+const rest = musings.filter((m) => m !== latest);
+
+const description = 'Short, dated pieces on AI, architecture, and the systems around them — what I think right now, with the date attached.';
+---
+
+<LibraryLayout title={`Musings — ${SITE.title}`} description={description}>
+  <div class="stream">
+    <p class="eyebrow">Musings</p>
+    <h1>What I think right now, with the date attached.</h1>
+    <p class="dek">
+      These go stale on purpose. When my mind changes I write a new one rather than
+      quietly editing the old. The evergreen work — the pieces I keep revising — sits in
+      <a href="/library/">the Library proper</a>.
+    </p>
+
+    {musings.length === 0 && <p class="empty">Nothing published yet.</p>}
+
+    {latest && (
+      <article class="lead">
+        <a class="art" href={postHref(latest)} tabindex="-1" aria-hidden="true">
+          <span class="thumb">
+            <Thumb seed={latest.id} color={latest.data.thumbColor}
+              pattern={latest.data.thumbPattern} image={latest.data.heroImage} />
+          </span>
+        </a>
+        <div>
+          <p class="when">
+            <time datetime={latest.data.date.toISOString().slice(0, 10)}>{formatDate(latest.data.date)}</time>
+            {latest.data.featured ? ' · Featured' : ' · Latest'}
+          </p>
+          <h2><a href={postHref(latest)}>{latest.data.title}</a></h2>
+          <p class="d">{latest.data.description}</p>
+        </div>
+      </article>
+    )}
+
+    {rest.length > 0 && (
+      <ol class="rows">
+        {rest.map((p) => (
+          <li>
+            <a href={postHref(p)}>
+              <span class="when">
+                <time datetime={p.data.date.toISOString().slice(0, 10)}>{formatDate(p.data.date)}</time>
+              </span>
+              <span class="body">
+                <span class="t">{p.data.title}</span>
+                <span class="d">{p.data.description}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    )}
+  </div>
+</LibraryLayout>
+
+<style>
+  .stream { max-width: 800px; padding-bottom: 20px; }
+  h1 { font-size: clamp(28px, 4vw, 42px); font-weight: 750; letter-spacing: -0.028em;
+    line-height: 1.1; margin: 0 0 18px; max-width: 20ch; text-wrap: balance; }
+  .dek { font-size: 17.5px; line-height: 1.6; color: var(--muted); margin: 0 0 44px; max-width: 62ch; }
+  .dek a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-soft); }
+  .empty { color: var(--muted); }
+
+  .lead { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 26px; align-items: center;
+    padding-bottom: 34px; margin-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .lead .thumb { aspect-ratio: 16 / 10; transition: transform .18s ease; }
+  .lead:hover .thumb { transform: translateY(-3px); }
+  .lead h2 { font-size: clamp(22px, 2.6vw, 28px); font-weight: 700; letter-spacing: -0.025em;
+    line-height: 1.15; margin: 8px 0 10px; text-wrap: balance; }
+  .lead h2 a { color: inherit; text-decoration: none; transition: color .15s ease; }
+  .lead h2 a:hover { color: var(--accent); }
+  .lead .d { font-size: 16px; color: var(--muted); line-height: 1.55; margin: 0; }
+
+  .when { font-size: 12.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--muted); font-variant-numeric: tabular-nums; margin: 0; }
+
+  ol.rows { list-style: none; margin: 0; padding: 0; }
+  ol.rows a { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 20px; align-items: baseline;
+    text-decoration: none; padding: 20px 14px 20px 6px; border-bottom: 1px solid var(--border);
+    border-radius: 8px; transition: background-color .15s ease; }
+  ol.rows a:hover { background: var(--surface); }
+  ol.rows .body { display: block; min-width: 0; }
+  ol.rows .t { display: block; font-size: 17.5px; font-weight: 650; letter-spacing: -0.015em;
+    color: var(--text); margin-bottom: 5px; text-wrap: balance; }
+  ol.rows a:hover .t { color: var(--accent); }
+  ol.rows .d { display: block; font-size: 15px; color: var(--muted); line-height: 1.55; }
+
+  @media (max-width: 700px) {
+    .lead { grid-template-columns: minmax(0, 1fr); }
+    ol.rows a { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .lead:hover .thumb { transform: none; } }
+</style>

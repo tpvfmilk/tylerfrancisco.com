@@ -1,0 +1,211 @@
+---
+import { MUSINGS_HREF, type LibraryNavModel } from '../lib/library';
+
+interface Props {
+  nav: LibraryNavModel;
+  /** Current pathname, e.g. "/library/four-level-ai-data-policy/". */
+  current: string;
+}
+const { nav, current } = Astro.props;
+
+const norm = (p: string) => (p.endsWith('/') ? p : `${p}/`);
+const here = norm(current);
+const isHere = (href: string) => norm(href) === here;
+
+const pad = (n: number) => String(n).padStart(2, '0');
+
+// A series sits open when you're reading anything inside it — including its overview.
+const seriesOpen = nav.series.map(
+  (s) => isHere(s.href) || s.items.some((i) => isHere(i.href)),
+);
+const inLibraryHome = isHere('/library/');
+---
+
+<details class="lib-nav" id="libNav" open>
+  <summary class="lib-nav-toggle">
+    <span>Browse the library</span>
+  </summary>
+
+  <nav class="lib-nav-body" aria-label="Library">
+    <p class="sec">Explore</p>
+    <ul class="flat">
+      <li>
+        <a href="/library/" aria-current={inLibraryHome ? 'page' : undefined}>Everything</a>
+      </li>
+      <li><a href="/about/">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <p class="sec">Guides</p>
+    {!nav.hasGuides && <p class="none">Nothing published yet.</p>}
+
+    {nav.series.map((s, si) => (
+      <details class="grp" open={seriesOpen[si]}>
+        <summary>
+          <span class="grp-label">{s.label}</span>
+          <span class="chev" aria-hidden="true"></span>
+        </summary>
+        <ul class="nested">
+          <li>
+            <a class="ov" href={s.href} aria-current={isHere(s.href) ? 'page' : undefined}>
+              Overview
+            </a>
+          </li>
+          {s.items.map((i) => (
+            <li>
+              <a href={i.href} aria-current={isHere(i.href) ? 'page' : undefined}>
+                <span class="n">{pad(i.n ?? 0)}</span>
+                <span class="lbl">{i.label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
+    ))}
+
+    {nav.standalone.length > 0 && (
+      <ul class="flat">
+        {nav.standalone.map((i) => (
+          <li>
+            <a href={i.href} aria-current={isHere(i.href) ? 'page' : undefined}>{i.label}</a>
+          </li>
+        ))}
+      </ul>
+    )}
+
+    <p class="sec">Musings</p>
+    {nav.musings.length === 0 ? (
+      <p class="none">Nothing published yet.</p>
+    ) : (
+      <ul class="flat">
+        {nav.musings.map((i) => (
+          <li>
+            <a href={i.href} aria-current={isHere(i.href) ? 'page' : undefined}>{i.label}</a>
+          </li>
+        ))}
+        <li>
+          <a class="more" href={MUSINGS_HREF} aria-current={isHere(MUSINGS_HREF) ? 'page' : undefined}>
+            {nav.musingsTruncated ? 'All musings ›' : 'The whole stream ›'}
+          </a>
+        </li>
+      </ul>
+    )}
+
+    {nav.topics.length > 0 && (
+      <>
+        <p class="sec">Topics</p>
+        <ul class="flat">
+          {nav.topics.map((t) => (
+            <li>
+              <a href={t.href} aria-current={isHere(t.href) ? 'page' : undefined}>
+                <span class="lbl">{t.label}</span>
+                <span class="count">{t.count}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+  </nav>
+</details>
+
+<style>
+  .lib-nav { font-size: 14px; }
+
+  /* the mobile disclosure header — hidden on desktop, where the rail is always open */
+  .lib-nav-toggle {
+    display: none;
+    align-items: center; justify-content: space-between; gap: 10px;
+    padding: 12px 16px; cursor: pointer; font-size: 14px; font-weight: 600;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    list-style: none;
+  }
+  .lib-nav-toggle::-webkit-details-marker { display: none; }
+  .lib-nav-toggle::after { content: "▾"; color: var(--muted); transition: transform .15s ease; }
+  .lib-nav[open] > .lib-nav-toggle::after { transform: rotate(180deg); }
+
+  .sec {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted); margin: 26px 0 8px; padding-left: 12px;
+  }
+  .sec:first-child { margin-top: 0; }
+
+  ul.flat, ul.nested { list-style: none; margin: 0; padding: 0; }
+  .none { color: var(--muted); font-size: 13.5px; margin: 0; padding: 2px 10px 2px 12px; }
+  .lib-nav-body a.more { color: var(--accent); font-weight: 600; font-size: 13px; }
+
+  /* every leaf link shares one hit-target shape */
+  .lib-nav-body a {
+    display: flex; align-items: baseline; gap: 9px;
+    padding: 6px 10px 6px 12px; border-radius: 7px;
+    color: var(--muted); text-decoration: none; line-height: 1.4;
+    transition: color .15s ease, background-color .15s ease;
+  }
+  .lib-nav-body a:hover { color: var(--text); background: var(--surface); }
+  /* "you are here" — the accent carries the signal as a marker, not as the text
+     colour, so the label keeps full contrast against the tinted background */
+  .lib-nav-body a[aria-current="page"] {
+    color: var(--text); background: var(--accent-soft); font-weight: 600;
+    box-shadow: inset 2px 0 0 var(--accent);
+  }
+
+  /* expandable group (a series, or a topic) */
+  .grp > summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 6px 10px 6px 12px; border-radius: 7px; cursor: pointer;
+    color: var(--text); font-weight: 600; list-style: none;
+    transition: background-color .15s ease;
+  }
+  .grp > summary::-webkit-details-marker { display: none; }
+  .grp > summary:hover { background: var(--surface); }
+  .grp-label { min-width: 0; }
+  .chev {
+    flex: none; width: 0; height: 0; margin-right: 2px;
+    border-left: 4.5px solid currentColor;
+    border-top: 3.5px solid transparent; border-bottom: 3.5px solid transparent;
+    color: var(--muted); transition: transform .15s ease;
+  }
+  .grp[open] > summary .chev { transform: rotate(90deg); }
+
+  /* the run of lessons hangs off a hairline, like the "on this page" rail */
+  ul.nested {
+    margin: 2px 0 10px; padding-left: 12px;
+    border-left: 1px solid var(--border); margin-left: 18px;
+  }
+  ul.nested a { font-size: 13.5px; padding-left: 10px; }
+  ul.nested a.ov { color: var(--muted); font-style: normal; }
+
+  .n {
+    flex: none; font-variant-numeric: tabular-nums; font-size: 11.5px; font-weight: 600;
+    letter-spacing: 0.04em; color: var(--muted); padding-top: 1px;
+  }
+  .lib-nav-body a[aria-current="page"] .n { color: var(--accent); }
+  .lbl { min-width: 0; }
+  /* how many posts sit on that topic's page — pushed to the rail's right edge */
+  .count {
+    margin-left: auto; flex: none; font-size: 11.5px; font-weight: 600;
+    font-variant-numeric: tabular-nums; color: var(--muted);
+  }
+  .lib-nav-body a[aria-current="page"] .count { color: var(--accent); }
+
+  @media (max-width: 1020px) {
+    .lib-nav-toggle { display: flex; }
+    .lib-nav-body { padding: 14px 4px 4px; }
+    .sec:first-child { margin-top: 4px; }
+  }
+</style>
+
+<script>
+  // Desktop: the rail is a static list (the <details> stays open, summary is hidden).
+  // Narrow: it collapses to a disclosure. Collapse on load, and after any jump.
+  const nav = document.getElementById('libNav') as HTMLDetailsElement | null;
+  if (nav) {
+    const mq = window.matchMedia('(max-width: 1020px)');
+    const sync = () => { nav.open = !mq.matches; };
+    sync();
+    mq.addEventListener('change', sync);
+    nav.addEventListener('click', (e) => {
+      if (mq.matches && (e.target as HTMLElement).closest('.lib-nav-body a')) nav.open = false;
+    });
+  }
+</script>

@@ -1,24 +1,63 @@
 ---
 interface Props {
-  /** The big lowercase word in the footer, e.g. "writing" or "tyler francisco". */
+  /** The big lowercase word in the footer, e.g. "library" or "tyler francisco". */
   word?: string;
+  /** Library pages supply their own wider `.wrap.wide` container — skip the inner one. */
+  bare?: boolean;
 }
-const { word = 'tyler francisco' } = Astro.props;
+const { word = 'tyler francisco', bare = false } = Astro.props;
 ---
 
-<div class="wrap">
+<div class:list={[!bare && 'wrap']}>
+  <!-- The primary nav's "Contact" is an in-page anchor, so this section has to
+       exist on every page that renders this footer. -->
+  <section class="contact" id="contact">
+    <p class="eyebrow">Contact</p>
+    <p class="line">Working on something where any of this is useful? Say hello.</p>
+    <div class="socials">
+      <a href="https://www.instagram.com/t_francisco" aria-label="Instagram" title="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+          <circle cx="12" cy="12" r="4.4" />
+          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    </div>
+  </section>
+
   <footer class="site">
     <p class="big">{word}<span class="dot">.</span></p>
     <div class="cols">
       <div>
-        <a href="/writing/">All posts</a>
-        <a href="/writing/guides/">Guides</a>
-        <a href="/writing/?filter=musing">Musings</a>
+        <a href="/library/">Library</a>
+        <a href="/library/musings/">Musings</a>
+        <a href="/rss.xml">RSS</a>
       </div>
       <div>
-        <a href="/rss.xml">RSS</a>
+        <a href="/">Home</a>
         <a href="/about/">About</a>
       </div>
     </div>
   </footer>
 </div>
+
+<style>
+  .contact {
+    margin-top: 84px; padding-top: 34px; border-top: 1px solid var(--border);
+    /* the anchor jump must not tuck the heading against the viewport edge */
+    scroll-margin-top: 24px;
+  }
+  .contact .line { font-size: 17px; color: var(--muted); margin: 0 0 18px;
+    max-width: 60ch; text-wrap: pretty; }
+  .socials { display: flex; gap: 12px; }
+  .socials a {
+    display: grid; place-items: center; width: 42px; height: 42px;
+    border: 1px solid var(--border); border-radius: 10px; color: var(--muted);
+    transition: color .15s ease, border-color .15s ease, background-color .15s ease;
+  }
+  .socials a:hover { color: var(--accent); border-color: var(--accent); background: var(--surface); }
+  .socials svg { width: 20px; height: 20px; }
+
+  /* the big wordmark footer already owns its top rule — drop the doubled line */
+  .contact + :global(footer.site) { margin-top: 44px; border-top: none; }
+</style>
