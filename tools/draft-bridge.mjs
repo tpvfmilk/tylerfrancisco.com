@@ -21,9 +21,14 @@ import path from 'node:path';
 const PORT = 4400;
 const ORIGIN = 'http://localhost:4399';
 
-const VAULT_DRAFTS = path.resolve(
-  'C:/Users/tyler/Documents/Claude/Second Brain Project/01 Projects/Website Redo/Writing/Drafts'
-);
+// A post keeps moving through the pipeline while it is still being edited, so
+// look in every pre-publish stage. Drafts/ first, then Ready to Publish/ —
+// PROMOTE moves the file and would otherwise silently break the editor for the
+// one post most likely to still need a fix.
+const VAULT_STAGES = [
+  'C:/Users/tyler/Documents/Claude/Second Brain Project/01 Projects/Website Redo/Writing/Drafts',
+  'C:/Users/tyler/Documents/Claude/Second Brain Project/01 Projects/Website Redo/Writing/Ready to Publish',
+].map((p) => path.resolve(p));
 const REPO_CONTENT = path.resolve(
   'C:/Users/tyler/Documents/tylerfrancisco.com/src/content/writing'
 );
@@ -33,12 +38,19 @@ const MARKER = 'previewOf: vault-draft';
 
 const SLUG_RE = /^[a-z0-9][a-z0-9-]*$/;
 
-/** Resolve a slug to its vault path, refusing anything that escapes the Drafts dir. */
+/** Resolve a slug to its vault path, refusing anything that escapes a stage dir. */
 function vaultPathFor(slug) {
   if (!SLUG_RE.test(slug)) throw new Error(`bad slug: ${slug}`);
-  const p = path.join(VAULT_DRAFTS, `${slug}.md`);
-  if (path.dirname(path.resolve(p)) !== VAULT_DRAFTS) throw new Error('path escape');
-  return p;
+  let firstCandidate = null;
+  for (const dir of VAULT_STAGES) {
+    const p = path.resolve(path.join(dir, `${slug}.md`));
+    if (path.dirname(p) !== dir) throw new Error('path escape');
+    if (firstCandidate === null) firstCandidate = p;
+    if (existsSync(p)) return p;
+  }
+  // Nothing on disk yet: report against the first stage so the error names a
+  // real path rather than the last one tried.
+  return firstCandidate;
 }
 
 function splitFrontmatter(raw) {
@@ -118,8 +130,14 @@ const server = createServer(async (req, res) => {
     const url = new URL(req.url, `http://localhost:${PORT}`);
 
     if (req.method === 'GET' && url.pathname === '/drafts') {
-      const files = (await readdir(VAULT_DRAFTS)).filter((f) => f.endsWith('.md'));
-      return send(res, 200, { drafts: files.map((f) => f.replace(/\.md$/, '')) });
+      const seen = new Set();
+      for (const dir of VAULT_STAGES) {
+        if (!existsSync(dir)) continue;
+        for (const f of await readdir(dir)) {
+          if (f.endsWith('.md')) seen.add(f.replace(/\.md$/, ''));
+        }
+      }
+      return send(res, 200, { drafts: [...seen].sort() });
     }
 
     if (req.method === 'GET' && url.pathname === '/draft') {
@@ -156,5 +174,5 @@ const server = createServer(async (req, res) => {
 
 server.listen(PORT, () => {
   console.log(`[draft-bridge] listening on http://localhost:${PORT}`);
-  console.log(`[draft-bridge] vault drafts: ${VAULT_DRAFTS}`);
+  for (const dir of VAULT_STAGES) console.log(`[draft-bridge] stage: ${dir}`);
 });
