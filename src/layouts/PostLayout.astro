@@ -2,6 +2,7 @@
 import type { MarkdownHeading } from 'astro';
 import LibraryLayout from './LibraryLayout.astro';
 import Thumb from '../components/Thumb.astro';
+import DraftEditor from '../components/DraftEditor.astro';
 import { SITE, formatDate, readMinutes, slugifyTopic, postHref, type Post } from '../lib/site';
 import { KIND_LABEL, MUSINGS_HREF, seriesHref, type Series } from '../lib/library';
 import dictionaryData from '../data/ai-dictionary.json';
@@ -122,6 +123,7 @@ const jsonLd = JSON.stringify({
       </details>
     )}
 
+    {draft && <DraftEditor slug={post.id} />}
     <div class="prose" id="post">
       <slot />
     </div>
