@@ -1,0 +1,104 @@
+---
+import Base from '../layouts/Base.astro';
+import BackBar from '../components/BackBar.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { getPosts, postHref, curly } from '../lib/site';
+import { RESOURCES, SETUPS, LINK_TEXT } from '../data/resources';
+
+const posts = await getPosts();
+const items = RESOURCES.map((r) => {
+  const used = posts.find((p) => r.posts.includes(p.id));
+  return { ...r, used };
+});
+const setups = ['All', ...SETUPS].filter((s) => s === 'All' || items.some((i) => i.setup === s));
+const count = (s: string) => (s === 'All' ? items.length : items.filter((i) => i.setup === s).length);
+const rel = (k: string) => (k === 'site' ? 'nofollow' : 'sponsored nofollow');
+---
+<Base title="Resources" description="The gear, books and software from my posts, grouped by where they live." path="/resources/">
+  <BackBar back="/" trail={[{ label: 'Resources' }]} width={1120} />
+  <main class="res" id="main" tabindex="-1">
+    <aside>
+      <h1>Resources</h1>
+      <p class="lede">The gear, books and software from my posts, grouped by where they live.{items.some((i) => i.used) && ' Each one says which post it was for.'}</p>
+      <p class="disclose">Some links are Amazon affiliate links, and some are referral links for subscriptions. As an Amazon Associate I earn from qualifying purchases. A referral may give me a credit or a cut, and each one says what you get. Neither costs you more, and I only list things I’ve used myself.</p>
+    </aside>
+
+    <section aria-label="Resource list" class="shelf">
+      <div class="tabs" hidden={setups.length < 3} role="group" aria-label="Filter by setup">
+        {setups.map((s, i) => (
+          <button type="button" class="pill" data-setup={s.toLowerCase()} aria-pressed={i === 0 ? 'true' : 'false'}>{s} <span class="n">{count(s)}</span></button>
+        ))}
+      </div>
+
+      {items.length === 0 && <p class="empty">Nothing on the shelf yet.</p>}
+      <div class="grid">
+        {items.map((it) => (
+          <div class="item" id={it.id} data-item={it.setup.toLowerCase()}>
+            {it.photo && <img class="photo" src={it.photo.src} alt={it.photo.alt} loading="lazy" decoding="async" />}
+            <p class="setup">{it.setup}</p>
+            <h2>{it.name}</h2>
+            <p class="why">{it.why}</p>
+            {it.perk && <p class="perk">{it.perk}</p>}
+            {it.used && <p class="usedin">Used in <a href={postHref(it.used)}>{it.used.label} · {curly(it.used.data.title)}</a></p>}
+            <a class="go" href={it.link.href} rel={rel(it.link.kind)}>{LINK_TEXT[it.link.kind]}</a>
+          </div>
+        ))}
+      </div>
+    </section>
+  </main>
+  <SiteFooter width={1120} />
+</Base>
+
+<script>
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-setup]'));
+  const items = Array.from(document.querySelectorAll<HTMLElement>('[data-item]'));
+  // The setup is in the address (/resources/?setup=rack), so Home's shelf and Back both land right.
+  function show(s: string) {
+    if (!tabs.some((b) => b.dataset.setup === s)) s = 'all';
+    tabs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setup === s)));
+    items.forEach((i) => (i.hidden = s !== 'all' && i.dataset.item !== s));
+    return s;
+  }
+  show(new URLSearchParams(location.search).get('setup') ?? 'all');
+  tabs.forEach((t) =>
+    t.addEventListener('click', () => {
+      const s = show(t.dataset.setup!);
+      history.replaceState(history.state, '', s === 'all' ? location.pathname : `?setup=${s}`);
+    }),
+  );
+</script>
+
+<style>
+  .res { max-width: 1120px; margin: 64px auto 0; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start; }
+  aside { flex: 1 1 240px; max-width: 300px; }
+  h1 { margin: 0; font-size: 28px; font-weight: 600; }
+  .lede { margin: 10px 0 0; font-size: 16px; line-height: 1.6; color: var(--soft); }
+  .disclose { margin: 16px 0 0; font-size: 15px; line-height: 1.6; color: var(--body); }
+  @media (min-width: 904px) and (min-height: 640px) { aside { position: sticky; top: 32px; } }
+  .shelf { flex: 999 1 560px; min-width: 0; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+  @media (max-width: 903px) { .tabs { margin-left: -14px; } }
+  .tabs .pill { font-size: 15px; display: inline-flex; align-items: center; gap: 8px; }
+  @media (max-width: 903px) { .res { margin-top: 40px; gap: 32px; } aside { max-width: 620px; flex-basis: 100%; } }
+  .n { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .grid { margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 28px 20px; }
+  .item { display: flex; flex-direction: column; scroll-margin-top: 24px; }
+  .photo { aspect-ratio: 1 / 1; background: var(--card); border: 1px solid var(--card-line); border-radius: var(--r-card); object-fit: cover; width: 100%; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .setup { margin: 12px 0 0; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  h2 { margin: 4px 0 0; font-size: 16px; line-height: 1.35; font-weight: 600; }
+  .why { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--soft); }
+  .perk { margin: 8px 0 0; padding: 6px 10px; background: var(--card); border-radius: var(--r-control); font-size: 13px; line-height: 1.45; color: var(--body); }
+  .usedin { margin: 10px 0 0; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .usedin a { color: var(--accent); text-underline-offset: 3px; }
+  .go { align-self: flex-start; margin-top: 4px; padding: 5px 0; font-family: var(--mono); font-size: 12px; color: var(--ink); text-underline-offset: 3px; }
+  @media (hover: hover) { .go:hover, .usedin a:hover { text-decoration-thickness: 2px; text-decoration-color: var(--accent); } }
+  /* On a phone each thing is a row: small photo, then the words. */
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .item { padding: 16px 0; border-top: 1px solid var(--line); }
+    .item:has(.photo) { position: relative; min-height: 120px; padding-left: 104px; }
+    .photo { position: absolute; left: 0; top: 18px; width: 88px; border-radius: var(--r-media); }
+    .setup { margin-top: 0; }
+  }
+  .empty { margin-top: 28px; color: var(--muted); }
+</style>

@@ -1,0 +1,24 @@
+---
+interface Props {
+  back: string;
+  /** Breadcrumb after "Tyler Francisco": [label, href?] pairs; the last one is the current page. */
+  trail: Array<{ label: string; href?: string }>;
+  width?: number;
+}
+const { back, trail, width = 880 } = Astro.props;
+---
+<header class="backbar" style={`max-width: ${width}px`}>
+  <a class="back" href={back}>
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M10 3 L5 8 L10 13" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg>
+    Back
+  </a>
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="/">Tyler Francisco</a>
+    {trail.map((t) => (
+      <>
+        <span aria-hidden="true">/</span>
+        {t.href ? <a href={t.href}>{t.label}</a> : <span class="here" aria-current="page">{t.label}</span>}
+      </>
+    ))}
+  </nav>
+</header>

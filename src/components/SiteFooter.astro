@@ -1,0 +1,17 @@
+---
+import { SITE } from '../lib/site';
+interface Props {
+  width?: number;
+  /** Off on About, which carries the longer version just above. */
+  disclaimer?: boolean;
+}
+const { width = 880, disclaimer = true } = Astro.props;
+---
+<footer class="site-footer" style={`max-width: ${width}px`}>
+  {disclaimer && <p class="fine">Views here are my own, not my employer’s.</p>}
+  <nav aria-label="Follow along">
+    <a href="/#subscribe">Subscribe by email</a>
+    <a href="/rss.xml">RSS</a>
+    <a href={SITE.instagram}>Instagram</a>
+  </nav>
+</footer>

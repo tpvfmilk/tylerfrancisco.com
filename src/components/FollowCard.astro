@@ -1,0 +1,47 @@
+---
+import { SITE } from '../lib/site';
+interface Props { doneText: string; showDisclaimer?: boolean; /** No posts yet, so there's no count to show. */ empty?: boolean }
+const { doneText, showDisclaimer = true, empty = false } = Astro.props;
+---
+<footer class="follow full" id="subscribe" aria-label="Follow along" data-follow>
+  <div class="follow-status" hidden={empty}>
+    <span role="status" data-status></span>
+    <button type="button" class="more" data-more hidden>Load older posts</button>
+    <span data-done hidden set:html={doneText} />
+  </div>
+  <div class="subscribe" data-subscribe>
+    <a class="more" href={`${SITE.newsletter}/subscribe`} data-src={`${SITE.newsletter}/embed`} data-subscribe-open>Subscribe by email</a>
+    <p class="sub-note">The signup form comes from Substack, which sends the emails.</p>
+  </div>
+  <div class="follow-links">
+    <nav aria-label="Follow along">
+      <a href="/rss.xml">RSS</a>
+      <a href={SITE.instagram}>Instagram</a>
+    </nav>
+    {showDisclaimer && <p class="fine">Views here are my own, not my employer’s.</p>}
+  </div>
+</footer>
+
+<style>
+  .subscribe { display: flex; gap: 8px 14px; flex-wrap: wrap; align-items: center; }
+  .subscribe a.more { text-decoration: none; }
+  .sub-note { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+  .subscribe :global(iframe) { display: block; width: 100%; max-width: 480px; height: 320px; border: 1px solid var(--card-line); border-radius: var(--r-media); background: #fff; }
+</style>
+
+<script>
+  // Substack's form brings its own cookies and trackers, so it loads only when someone asks for it.
+  // Without JavaScript the link opens Substack's signup page instead.
+  for (const box of document.querySelectorAll<HTMLElement>('[data-subscribe]')) {
+    const open = box.querySelector<HTMLAnchorElement>('[data-subscribe-open]');
+    open?.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      const frame = document.createElement('iframe');
+      frame.src = open.dataset.src!;
+      frame.title = 'Subscribe by email';
+      open.replaceWith(frame);
+      frame.focus();
+    });
+  }
+</script>

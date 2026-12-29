@@ -1,39 +1,86 @@
 ---
-import { SITE } from '../lib/site';
+import '@fontsource/instrument-sans/400.css';
+import '@fontsource/instrument-sans/500.css';
+import '@fontsource/instrument-sans/600.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
 import '../styles/global.css';
+import sans400 from '@fontsource/instrument-sans/files/instrument-sans-latin-400-normal.woff2?url';
+import sans600 from '@fontsource/instrument-sans/files/instrument-sans-latin-600-normal.woff2?url';
+import { SITE } from '../lib/site';
 
 interface Props {
-  title: string;
+  title?: string;
   description?: string;
-  /** og:type — 'article' on post pages */
-  ogType?: 'website' | 'article';
+  /** Path of this page's canonical address, e.g. "/entries/". */
+  path?: string;
+  type?: 'website' | 'article';
+  /** Structured data for search engines. */
+  jsonLd?: Record<string, unknown>;
+  noindex?: boolean;
 }
-const { title, description = SITE.description, ogType = 'website' } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const { title, description = SITE.description, path = Astro.url.pathname, type = 'website', jsonLd, noindex = false } = Astro.props;
+const fullTitle = title ? `${title} · ${SITE.title}` : SITE.title;
+const canonical = new URL(path, SITE.url).href;
+const ogImage = new URL('/og.png', SITE.url).href;
 ---
-
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#14100C" />
-    <title>{title}</title>
+    <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="alternate" type="application/rss+xml" title={`${SITE.title} — writing`} href="/rss.xml" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="generator" content={Astro.generator} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content={ogType} />
-    <meta property="og:url" content={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="preload" href={sans400} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sans600} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
     <meta property="og:site_name" content={SITE.title} />
-    <meta name="twitter:card" content="summary" />
-    <slot name="head" />
+    <meta property="og:title" content={title ?? SITE.title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content={type} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Tyler Francisco. Notes from a technical designer in Honolulu." />
+    <meta name="twitter:card" content="summary_large_image" />
+    {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
+    <style is:inline>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+    <script is:inline>
+      // Opening a post grows its card into the page, and Back shrinks it again. Browsers
+      // without cross-page view transitions, and readers who prefer less motion, get a plain load.
+      (function () {
+        function name(url, vt) {
+          if (!vt) return;
+          // A skipped transition is just a plain load, not an error.
+          [vt.ready, vt.updateCallbackDone, vt.finished].forEach(function (p) { p.catch(function () {}); });
+          if (!url) return;
+          var path = new URL(url, location.href).pathname;
+          var link = Array.from(document.querySelectorAll('.post-card .cover')).find(function (a) { return a.getAttribute('href') === path; });
+          var card = link && link.closest('.card');
+          if (!card || card.hidden) return;
+          var r = card.getBoundingClientRect();
+          if (r.bottom < 0 || r.top > innerHeight) return;
+          card.style.viewTransitionName = 'post';
+          var clear = function () { card.style.viewTransitionName = ''; };
+          vt.finished.then(clear, clear);
+        }
+        addEventListener('pageswap', function (e) { name(e.activation && e.activation.entry && e.activation.entry.url, e.viewTransition); });
+        addEventListener('pagereveal', function (e) {
+          var from = window.navigation && navigation.activation && navigation.activation.from;
+          name(from && from.url, e.viewTransition);
+        });
+      })();
+    </script>
   </head>
   <body>
-    <slot />
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="page">
+      <slot />
+    </div>
   </body>
 </html>

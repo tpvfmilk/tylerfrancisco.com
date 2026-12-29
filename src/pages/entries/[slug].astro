@@ -1,0 +1,240 @@
+---
+import Base from '../../layouts/Base.astro';
+import BackBar from '../../components/BackBar.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import { getPosts, postHref, isoDate, longDate, chipFor, curly, SITE, type NumberedPost } from '../../lib/site';
+import { resourceById, LINK_TEXT } from '../../data/resources';
+import { render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    // "Next" is the next one back in time; the oldest post points at the newest.
+    props: { post, next: posts[i + 1] ?? posts[0] },
+  }));
+}
+
+interface Props { post: NumberedPost; next: NumberedPost }
+const { post, next } = Astro.props;
+const { Content } = await render(post);
+const isNote = post.data.kind === 'note';
+const chip = chipFor(post);
+const photos = post.data.photos;
+const title = curly(post.data.title);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description: curly(post.data.description),
+  datePublished: isoDate(post.data.date),
+  url: `${SITE.url}${postHref(post)}`,
+  image: photos[0]?.src ? `${SITE.url}${photos[0].src}` : undefined,
+  author: { '@type': 'Person', name: SITE.author, url: SITE.url },
+};
+const used = post.data.what_i_used.map((u) => ({ ...u, res: resourceById(u.resource) }));
+---
+<Base title={title} description={curly(post.data.description)} path={postHref(post)} type="article" jsonLd={jsonLd}>
+  <BackBar back="/entries/" trail={[{ label: 'Entries', href: '/entries/' }, { label: post.label }]} />
+
+  <main class="post-wrap" id="main" tabindex="-1">
+    <article class="sheet">
+      <div class="sheet-top">
+        <span class="date">{isNote ? 'Note · ' : ''}{isoDate(post.data.date)}{chip && <span class="chip">{chip}</span>}</span>
+        <span class="no">{post.label}</span>
+      </div>
+
+      {photos.length > 0 && (
+        <section class="gallery" aria-label="Photos" data-gallery>
+          <figure>
+            <div class="stage">
+              {photos.map((p, i) => (
+                p.src
+                  ? <img src={p.src} alt={p.alt} data-slide={i} hidden={i !== 0} />
+                  : <div class="ph" data-slide={i} hidden={i !== 0}>[Photo: {p.alt}]</div>
+              ))}
+            </div>
+            <figcaption><span data-caption>{photos[0].caption}</span><span data-counter>1 / {photos.length}</span></figcaption>
+          </figure>
+          <div class="thumbs" role="group" aria-label="Choose a photo">
+            {photos.map((p, i) => (
+              <button type="button" data-thumb={i} data-caption-text={p.caption} aria-label={`Show photo ${i + 1}: ${p.caption}`} aria-pressed={i === 0 ? 'true' : 'false'}>
+                {p.src ? <img src={p.src} alt="" /> : <span>{i + 1}</span>}
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <div class:list={['body-col', { note: isNote }]}>
+        <h1>{title}</h1>
+        <div class="dash"></div>
+        <div class="prose"><Content /></div>
+
+        {used.length > 0 && (
+          <div class="used">
+            <p class="used-label">What I used</p>
+            <ul>
+              {used.map((u) => (
+                <li>
+                  <span>{u.name}</span>
+                  {u.res && (u.res.link.kind === 'site'
+                    ? <a href={u.res.link.href} rel="nofollow">{LINK_TEXT.site}</a>
+                    : <a href={`/resources/#${u.res.id}`}>On Resources<span class="arrow">→</span></a>)}
+                </li>
+              ))}
+            </ul>
+            <p class="used-note">Gear links go to my <a href="/resources/">Resources</a> page.</p>
+          </div>
+        )}
+      </div>
+
+      <div class="sheet-foot">
+        <span>Written {longDate(post.data.date)}</span>
+        {next && next.id !== post.id && <a href={postHref(next)}>Next: {curly(next.data.title)}<span class="arrow">→</span></a>}
+      </div>
+    </article>
+
+    <section class="reply" aria-labelledby="reply-h">
+      <h2 id="reply-h">Reply to Tyler</h2>
+      <p class="reply-lede">Only I see replies.{!isNote && ' Have you tried something like this, or done it differently?'}</p>
+      <form data-reply method="post" action={SITE.replyForm || undefined}>
+        <input type="hidden" name="post" value={title} />
+        <input type="hidden" name="_subject" value={`Reply to: ${title}`} />
+        <div class="trap" aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></div>
+        <label for="reply">Your reply</label>
+        <textarea id="reply" name="reply" rows="5" maxlength="5000" required></textarea>
+        <label for="email">Email, if you’d like an answer <span class="opt">(optional)</span></label>
+        <input id="email" name="email" type="email" autocomplete="email" />
+        <label class="check"><input type="checkbox" name="ok_to_show" value="yes" /> OK to show this under the {isNote ? 'note' : 'entry'}, without my name.</label>
+        <button type="submit">Send privately</button>
+        <p class="reply-note" role="status" data-reply-note></p>
+      </form>
+    </section>
+
+    <SiteFooter />
+  </main>
+</Base>
+
+<script>
+  // Gallery: thumbnails switch the large photo.
+  for (const g of document.querySelectorAll<HTMLElement>('[data-gallery]')) {
+    const slides = Array.from(g.querySelectorAll<HTMLElement>('[data-slide]'));
+    const thumbs = Array.from(g.querySelectorAll<HTMLButtonElement>('[data-thumb]'));
+    const caption = g.querySelector('[data-caption]')!;
+    const counter = g.querySelector('[data-counter]')!;
+    // Clearly tall pictures (drawings, exploded views) are shown whole, not cropped.
+    for (const img of g.querySelectorAll<HTMLImageElement>('.stage img')) {
+      const fit = () => img.classList.toggle('tall', img.naturalHeight > img.naturalWidth * 1.25);
+      if (img.complete) fit();
+      else img.addEventListener('load', fit, { once: true });
+    }
+    thumbs.forEach((t, i) =>
+      t.addEventListener('click', () => {
+        slides.forEach((s, j) => (s.hidden = j !== i));
+        thumbs.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+        caption.textContent = t.dataset.captionText || '';
+        counter.textContent = `${i + 1} / ${thumbs.length}`;
+      }),
+    );
+  }
+  // Reply box: sent from the page, so the reader stays on it. Without JavaScript the form posts normally.
+  for (const form of document.querySelectorAll<HTMLFormElement>('[data-reply]')) {
+    const note = form.querySelector<HTMLElement>('[data-reply-note]')!;
+    const button = form.querySelector<HTMLButtonElement>('button')!;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const to = form.getAttribute('action');
+      if (!to) { note.textContent = 'Replies aren’t switched on yet. Soon.'; return; }
+      if (button.disabled) return;
+      button.disabled = true;
+      const data = new FormData(form);
+      if (!data.get('email')) data.delete('email'); // an empty address would fail the service's email check
+      note.textContent = 'Sending…';
+      try {
+        const res = await fetch(to, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        if (res.ok) {
+          form.reset();
+          note.textContent = 'Sent. Thanks for writing.';
+        } else {
+          note.textContent = res.status === 429
+            ? 'Too many replies are coming in right now. Your text is still here, so please try again in a few minutes.'
+            : 'That didn’t send. Your text is still here, so please check it and try again.';
+        }
+      } catch {
+        note.textContent = 'That didn’t send. Your text is still here, so please check your connection and try again.';
+      }
+      button.disabled = false;
+    });
+  }
+</script>
+
+<style>
+  .post-wrap { max-width: 880px; margin: 0 auto; padding-top: 40px; }
+  .sheet { border: 1px solid var(--line); border-radius: var(--r-card); background: var(--paper); view-transition-name: post; }
+  .sheet-top { display: flex; justify-content: space-between; align-items: center; padding: 22px 28px 0; font-family: var(--mono); font-size: 13px; }
+  .sheet-top .date { display: inline-flex; align-items: center; gap: 12px; color: var(--muted); }
+  .sheet-top .date { flex-wrap: wrap; row-gap: 4px; }
+  .sheet-top time, .sheet-top .no { white-space: nowrap; }
+  .sheet-top .chip { background: var(--pill); padding: 3px 10px; font-size: 12px; }
+  .sheet-top .no { color: var(--accent); font-weight: 500; }
+  .gallery { padding: 28px 28px 0; }
+  .gallery figure { margin: 0; }
+  .stage { aspect-ratio: 16 / 10; background: #efefeb; border-radius: var(--r-media); overflow: hidden; }
+  .stage img { width: 100%; height: 100%; object-fit: cover; }
+  .stage img.tall { object-fit: contain; background: #fff; }
+  .stage .ph { height: 100%; display: flex; align-items: center; justify-content: center; padding: 24px; font-family: var(--mono); font-size: 13px; color: var(--muted); text-align: center; }
+  .gallery figcaption { margin-top: 10px; display: flex; justify-content: space-between; gap: 16px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .gallery [data-counter] { flex: none; white-space: nowrap; }
+  .thumbs { margin-top: 14px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+  .thumbs button { aspect-ratio: 4 / 3; padding: 0; background: #efefeb; border: 2px solid var(--line); border-radius: var(--r-media); cursor: pointer; overflow: hidden; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .thumbs button { transition: border-color .2s; }
+  @media (hover: hover) { .thumbs button:hover { border-color: var(--edge); } }
+  .thumbs button[aria-pressed='true'] { border-color: var(--ink); }
+  .thumbs img { width: 100%; height: 100%; object-fit: cover; }
+  .body-col { padding: 48px 28px 56px; max-width: 640px; margin: 0 auto; }
+  .gallery + .body-col { padding-top: 40px; }
+  h1 { margin: 0; font-size: 40px; line-height: 1.15; font-weight: 600; }
+  .body-col.note h1 { font-size: 30px; line-height: 1.2; }
+  .dash { margin: 28px 0 32px; border-top: 1px dashed var(--dash); }
+  .prose { font-size: 18px; line-height: 1.7; color: var(--body); text-wrap: pretty; }
+  .prose :global(p) { margin: 0 0 20px; }
+  .prose :global(p:last-child) { margin-bottom: 0; }
+  .prose :global(h2) { margin: 40px 0 12px; font-size: 22px; line-height: 1.3; font-weight: 600; color: var(--ink); }
+  .prose :global(img) { border-radius: var(--r-media); margin: 8px 0; }
+  /* A [photo N] line in the desk body (tools/desk-sync): the photo in the text. */
+  .prose :global(figure.inline-photo) { margin: 32px 0; }
+  .prose :global(figure.inline-photo img) { display: block; width: 100%; height: auto; margin: 0; }
+  .prose :global(figure.inline-photo figcaption) { margin-top: 10px; font-family: var(--mono); font-size: 12px; line-height: 1.5; color: var(--muted); }
+  .prose :global(a) { color: var(--ink); text-underline-offset: 3px; }
+  .used { margin-top: 32px; }
+  .used-label { margin: 0 0 4px; font-family: var(--mono); font-size: 13px; color: var(--soft); }
+  .used ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .used li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
+  .used li a { font-family: var(--mono); font-size: 12px; white-space: nowrap; padding: 5px 0; text-underline-offset: 3px; }
+  .used-note { margin: 10px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+  .used-note a { display: inline-block; padding: 4px 0; color: var(--body); }
+  .sheet-foot a { padding: 4px 0; text-underline-offset: 3px; }
+  @media (hover: hover) { .used li a:hover, .sheet-foot a:hover { text-decoration-thickness: 2px; text-decoration-color: var(--accent); } }
+  .sheet-foot { border-top: 1px solid var(--line); padding: 14px 28px; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+  .reply { max-width: 640px; margin: 64px auto 0; }
+  .reply h2 { margin: 0; font-size: 22px; font-weight: 600; }
+  .reply-lede { margin: 6px 0 20px; font-size: 15px; line-height: 1.55; color: var(--muted); }
+  .reply form { display: flex; flex-direction: column; gap: 14px; }
+  .reply label { font-size: 14px; font-weight: 500; }
+  .reply .opt { font-weight: 400; color: var(--muted); }
+  .reply textarea, .reply input[type='email'] { margin-top: -8px; padding: 12px; border: 1px solid #bdbdb7; border-radius: var(--r-media); font: inherit; font-size: 16px; }
+  .reply textarea { resize: vertical; }
+  .reply .check { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; font-weight: 400; line-height: 1.5; }
+  .reply .check input { margin-top: 2px; width: 18px; height: 18px; accent-color: var(--ink); }
+  .reply button { align-self: flex-start; min-height: 44px; padding: 0 22px; background: var(--ink); color: #fff; border: none; border-radius: var(--r-control); font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; transition: background-color .2s, color .2s, box-shadow .2s; }
+  @media (hover: hover) { .reply button:hover { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); } }
+  .reply button:active { scale: .98; }
+  .reply .trap { display: none; }
+  .reply button:disabled { opacity: .6; cursor: default; }
+  .reply-note { margin: 0; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  @media (max-width: 600px) {
+    .sheet-top, .gallery, .body-col, .sheet-foot { padding-left: 18px; padding-right: 18px; }
+    h1 { font-size: 30px; }
+  }
+</style>

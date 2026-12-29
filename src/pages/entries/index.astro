@@ -1,0 +1,239 @@
+---
+import Base from '../../layouts/Base.astro';
+import BackBar from '../../components/BackBar.astro';
+import PostCard from '../../components/PostCard.astro';
+import FollowCard from '../../components/FollowCard.astro';
+import { getPosts, postHref, isoDate, curly, topicSlug } from '../../lib/site';
+import { TOPICS } from '../../content.config';
+import { PHOTOS } from '../../data/photos';
+
+const posts = await getPosts();
+// Until the first post there's nothing to filter or switch, so those controls stay hidden.
+const empty = posts.length === 0;
+const kinds = ['All', 'Entries', 'Notes'];
+---
+<Base title="Entries" description="Every entry and note, newest first: AI at work, scripts, 3D prints, builds, and the odd thought about work, life and Soondae." path="/entries/">
+  <BackBar back="/" trail={[{ label: 'Entries' }]} width={1120} />
+
+  <main class="entries" id="main" tabindex="-1">
+    <aside>
+      <h1>Entries</h1>
+      <p class="lede">Everything, newest first.{!empty && <span class="sizes"> Full entries take the wide cards; shorter notes take the small ones.</span>}</p>
+      <div hidden={empty}>
+        <p class="group-label" id="show-label">Show</p>
+        <div class="pills row" role="group" aria-labelledby="show-label">
+          {kinds.map((k, i) => <button type="button" class="pill" data-kind-filter={k.toLowerCase()} aria-pressed={i === 0 ? 'true' : 'false'}>{k}</button>)}
+        </div>
+
+        <p class="group-label" id="topic-label">Topics</p>
+        <div class="pills col" role="group" aria-labelledby="topic-label">
+          {['All', ...TOPICS].map((t, i) => <button type="button" class="pill" data-topic-filter={t === 'All' ? 'all' : topicSlug(t)} aria-pressed={i === 0 ? 'true' : 'false'}>{t}</button>)}
+        </div>
+      </div>
+    </aside>
+
+    <section aria-label="Entries" class="list-area">
+      <div class="toolbar" hidden={empty}>
+        <p class="count" data-count>{posts.length} items</p>
+        <div class="view" role="group" aria-label="View">
+          <button type="button" data-view="cards" aria-pressed="true">Cards</button>
+          <button type="button" data-view="list" aria-pressed="false">List</button>
+        </div>
+      </div>
+
+      {empty && <p class="none">The first post is on its way.</p>}
+      <div class="feed" data-feed>
+        {posts.map((p) => <PostCard post={p} meta="entries" />)}
+        <FollowCard doneText="That’s everything." showDisclaimer={false} empty={empty} />
+      </div>
+
+      <div class="listview" data-list hidden>
+        <table>
+          <thead>
+            <tr><th scope="col" class="c-no">No.</th><th scope="col" class="c-date">Date</th><th scope="col" class="c-kind">Kind</th><th scope="col">Title</th></tr>
+          </thead>
+          <tbody>
+            {posts.map((p) => (
+              <tr data-row data-kind={p.data.kind} data-topics={p.data.topics.join('|')}>
+                <td class="no">{p.label}</td>
+                <td class="date">{isoDate(p.data.date)}</td>
+                <td class="kindcell">{p.data.kind === 'entry' ? 'Entry' : 'Note'}</td>
+                <td><a href={postHref(p)}>{curly(p.data.title)}</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <div class="list-foot">
+          <span role="status" data-list-status></span>
+          <button type="button" class="more" data-list-more hidden>Load older posts</button>
+        </div>
+      </div>
+      <div data-sentinel style="height: 1px"></div>
+    </section>
+  </main>
+</Base>
+
+<script is:inline define:vars={{ photos: PHOTOS }}>
+  window.__PHOTOS__ = photos;
+</script>
+<script>
+  import { createFeed, onNearEnd } from '../../scripts/grid';
+  import { TOPIC_SLUGS } from '../../data/topics';
+  const PAGE = 12;
+  const grid = document.querySelector<HTMLElement>('[data-feed]')!;
+  const list = document.querySelector<HTMLElement>('[data-list]')!;
+  const status = grid.querySelector('[data-status]')!;
+  const moreBtn = grid.querySelector<HTMLButtonElement>('[data-more]')!;
+  const done = grid.querySelector<HTMLElement>('[data-done]')!;
+  const count = document.querySelector('[data-count]')!;
+  const rows = Array.from(list.querySelectorAll<HTMLElement>('[data-row]'));
+  const listStatus = list.querySelector('[data-list-status]')!;
+  const listMore = list.querySelector<HTMLButtonElement>('[data-list-more]')!;
+
+  // The filters live in the address (/entries/?show=notes&topic=ai&view=list), so Back keeps them.
+  const params = new URLSearchParams(location.search);
+  const allowed = (group: string, value: string | null, fallback: string) =>
+    value && document.querySelector(`[${group}="${CSS.escape(value)}"]`) ? value : fallback;
+  let kind = allowed('data-kind-filter', params.get('show'), 'all');
+  let topic = allowed('data-topic-filter', params.get('topic'), 'all');
+  let view = rows.length ? allowed('data-view', params.get('view'), 'cards') : 'cards';
+  let listBatches = 1;
+
+  const passes = (el: HTMLElement) => {
+    const want = kind === 'entries' ? 'entry' : kind === 'notes' ? 'note' : null;
+    const topics = (el.dataset.topics || '').split('|').map((t) => TOPIC_SLUGS[t] ?? t.toLowerCase());
+    return (!want || el.dataset.kind === want) && (topic === 'all' || topics.includes(topic));
+  };
+
+  function saveAddress() {
+    const q = new URLSearchParams();
+    if (kind !== 'all') q.set('show', kind);
+    if (topic !== 'all') q.set('topic', topic);
+    if (view !== 'cards') q.set('view', view);
+    history.replaceState(history.state, '', q.size ? `?${q}` : location.pathname);
+  }
+
+  const feed = createFeed({
+    grid,
+    photos: (window as any).__PHOTOS__,
+    batch: PAGE,
+    filter: passes,
+    onLayout(shown, total) {
+      count.textContent = total === 1 ? '1 item' : `${total} items`;
+      status.textContent = total ? `Showing ${shown} of ${total}` : '';
+      moreBtn.hidden = shown >= total;
+      done.hidden = shown < total;
+      done.textContent = total === 0 ? 'Nothing here yet.' : kind === 'all' && topic === 'all' ? 'That’s everything. No. 1 was the first.' : 'That’s everything in this filter.';
+    },
+  });
+
+  function layoutList() {
+    const matching = rows.filter(passes);
+    const shown = Math.min(matching.length, listBatches * PAGE);
+    const vis = new Set(matching.slice(0, shown));
+    rows.forEach((r) => (r.hidden = !vis.has(r)));
+    listStatus.textContent = matching.length ? `Showing ${shown} of ${matching.length}` : 'Nothing here yet.';
+    listMore.hidden = shown >= matching.length;
+    return shown < matching.length;
+  }
+
+  function refresh() {
+    listBatches = 1;
+    feed.reset();
+    layoutList();
+  }
+
+  function press(group: string, value: string) {
+    document.querySelectorAll<HTMLButtonElement>(`[${group}]`).forEach((b) =>
+      b.setAttribute('aria-pressed', String(b.getAttribute(group) === value)),
+    );
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('[data-kind-filter]').forEach((b) =>
+    b.addEventListener('click', () => { kind = b.dataset.kindFilter!; press('data-kind-filter', kind); saveAddress(); refresh(); }),
+  );
+  document.querySelectorAll<HTMLButtonElement>('[data-topic-filter]').forEach((b) =>
+    b.addEventListener('click', () => { topic = b.dataset.topicFilter!; press('data-topic-filter', topic); saveAddress(); refresh(); }),
+  );
+  function showView() {
+    press('data-view', view);
+    grid.hidden = view !== 'cards';
+    list.hidden = view !== 'list';
+    if (view === 'cards') feed.layout(); else layoutList();
+  }
+  document.querySelectorAll<HTMLButtonElement>('[data-view]').forEach((b) =>
+    b.addEventListener('click', () => { view = b.dataset.view!; saveAddress(); showView(); }),
+  );
+  moreBtn.addEventListener('click', () => feed.more());
+  listMore.addEventListener('click', () => { listBatches++; layoutList(); });
+
+  press('data-kind-filter', kind);
+  press('data-topic-filter', topic);
+  layoutList();
+  showView();
+  onNearEnd(document.querySelector('[data-sentinel]')!, () => {
+    if (view === 'list') { listBatches++; return layoutList(); }
+    const r = feed.more();
+    return r.shown < r.total;
+  });
+</script>
+
+<style>
+  .entries { max-width: 1120px; margin: 64px auto 0; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start; }
+  aside { flex: 1 1 240px; max-width: 300px; }
+  @media (min-width: 904px) and (min-height: 640px) { aside { position: sticky; top: 32px; } }
+  h1 { margin: 0; font-size: 28px; font-weight: 600; }
+  /* One column has no wide or small cards, so the line about them goes. */
+  @media (max-width: 460px) { .sizes { display: none; } }
+  .lede { margin: 10px 0 28px; font-size: 16px; line-height: 1.6; color: var(--soft); }
+  .group-label { margin: 0 0 10px; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+  .pills { display: flex; gap: 4px; font-size: 15px; }
+  .pills.row { flex-wrap: wrap; margin-bottom: 24px; }
+  .pills.col { flex-direction: column; align-items: flex-start; }
+  .list-area { flex: 999 1 560px; min-width: 0; }
+  .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 0 0 16px; }
+  .none { margin: 6px 0 20px; font-size: 17px; color: var(--body); }
+  .count { margin: 0; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+  .view { display: inline-flex; padding: 3px; background: #f2f2ef; border-radius: var(--r-control); }
+  .view button { min-height: 34px; padding: 0 14px; border: none; border-radius: 6px; background: transparent; font: inherit; font-size: 14px; color: var(--ink); cursor: pointer; }
+  .view button { transition: background-color .2s; }
+  @media (hover: hover) { .view button[aria-pressed='false']:hover { background: var(--pill); } }
+  .view button[aria-pressed='true'] { background: #fff; box-shadow: rgba(0, 0, 0, 0.08) 0 1px 2px; }
+  .feed :global(.card) { --pad-y: 16px; --pad-x: 18px; }
+  @media (min-width: 904px) and (max-width: 1040px) { .entries .feed { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 460px) { .entries .feed { grid-template-columns: minmax(0, 1fr); } }
+  /* When the filters sit above the posts they become two sideways rows, so the first post
+     is still on the first screen. */
+  @media (max-width: 903px) {
+    .entries { margin-top: 40px; gap: 28px; }
+    aside { max-width: none; flex-basis: 100%; min-width: 0; }
+    .lede { margin-bottom: 20px; }
+    .pills.row { margin-bottom: 16px; }
+    .pills.col {
+      flex-direction: row; overflow-x: auto; margin: 0 -24px; padding: 2px 24px; scroll-padding: 24px;
+      scrollbar-width: none; mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent);
+    }
+    .pills.col .pill { flex-shrink: 0; white-space: nowrap; }
+    .pills.row, .pills.col { margin-left: -14px; }
+    .pills.col { margin-left: -24px; padding-left: 10px; }
+  }
+  /* A tablet has room to show every topic, so there they wrap instead of scrolling. */
+  @media (min-width: 561px) and (max-width: 903px) {
+    .pills.col { flex-wrap: wrap; overflow: visible; margin: 0 0 0 -14px; padding: 0; mask-image: none; }
+  }
+  .listview { overflow-x: auto; }
+  @media (max-width: 560px) { .c-kind, td.kindcell { display: none; } }
+  table { width: 100%; border-collapse: collapse; font-size: 16px; }
+  th { padding: 10px 12px; font-family: var(--mono); font-size: 12px; font-weight: 400; color: var(--muted); text-align: left; border-bottom: 1px solid var(--dash); }
+  th:first-child { padding-left: 0; }
+  td { padding: 14px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td:first-child { padding-left: 0; }
+  .c-no { width: 70px; } .c-date { width: 110px; } .c-kind { width: 56px; }
+  td.no { font-family: var(--mono); font-size: 13px; color: var(--accent); white-space: nowrap; }
+  td.date { font-family: var(--mono); font-size: 13px; color: var(--muted); white-space: nowrap; }
+  td.kindcell { font-family: var(--mono); font-size: 12px; color: var(--soft); }
+  td a { color: var(--ink); text-decoration: none; font-weight: 500; line-height: 1.4; }
+  td a:hover { text-decoration: underline; }
+  tr:hover td { background: #f7f7f4; }
+  .list-foot { margin-top: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+</style>

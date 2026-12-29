@@ -1,21 +1,18 @@
 import rss from '@astrojs/rss';
-import { SITE, postHref } from '../lib/site';
-import { getListedPosts } from '../lib/library';
+import { getPosts, postHref, SITE } from '../lib/site';
 
 export async function GET(context) {
-  // The feed spans the whole Library — guides and musings alike, published only.
-  const posts = await getListedPosts();
+  const posts = await getPosts();
   return rss({
-    title: `${SITE.title} — writing`,
+    title: SITE.title,
     description: SITE.description,
     site: context.site,
-    items: posts.map((post) => ({
-      title: post.data.title,
-      description: post.data.description,
-      pubDate: post.data.date,
-      link: postHref(post),
-      categories: [post.data.type, ...post.data.topics],
+    items: posts.map((p) => ({
+      title: p.data.title,
+      description: p.data.description,
+      pubDate: p.data.date,
+      link: postHref(p),
+      categories: [p.data.kind === 'entry' ? 'Entry' : 'Note', ...p.data.topics],
     })),
-    customData: '<language>en-us</language>',
   });
 }
