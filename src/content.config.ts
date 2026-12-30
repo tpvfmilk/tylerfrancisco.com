@@ -19,6 +19,8 @@ const posts = defineCollection({
     title: z.string(),
     description: z.string(),
     date: z.coerce.date(),
+    // The moment it was published. Orders posts that share a date; never shown.
+    published_at: z.coerce.date().optional(),
     topics: z.array(z.enum(TOPICS)).max(3).default([]),
     // Gear, books and software named in the post. `resource` is an id in
     // src/data/resources.ts; the post links there, never straight to a shop.

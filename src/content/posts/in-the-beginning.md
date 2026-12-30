@@ -3,6 +3,7 @@ kind: "entry"
 title: "In the beginning..."
 description: "Where I started with AI in late 2024, how much the tools have changed since, and what I'll be writing about here."
 date: 2026-12-29
+published_at: "2026-12-29T18:46:13.900Z"
 topics: ["AI", "Work and life"]
 build: "In progress"
 what_i_used: []

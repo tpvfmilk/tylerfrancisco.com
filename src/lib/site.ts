@@ -2,6 +2,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import fs from 'node:fs';
 import path from 'node:path';
 import { TOPIC_SHORT, TOPIC_SLUGS } from '../data/topics';
+import { oldestFirst } from './order.js';
 
 export const SITE = {
   title: 'Tyler Francisco',
@@ -27,11 +28,11 @@ export interface NumberedPost extends Post {
   label: string; // "No. 48"
 }
 
-/** Every published post, newest first, numbered by date order (the oldest is No. 1). */
+/** Every published post, newest first, numbered in publishing order (the oldest is No. 1). */
 export async function getPosts(): Promise<NumberedPost[]> {
   const all = await getCollection('posts', ({ data }) => !data.draft);
-  const oldestFirst = all.sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf());
-  return oldestFirst
+  return all
+    .sort(oldestFirst)
     .map((p, i) => Object.assign(p, { no: i + 1, label: `No. ${i + 1}` }))
     .reverse();
 }

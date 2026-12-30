@@ -3,6 +3,7 @@ kind: "entry"
 title: "Home sweet home(lab)"
 description: "A 12U server rack in 2020 T-slot, built around parts I already had. Modeled in Rhino by Claude."
 date: 2026-12-29
+published_at: "2026-12-30T03:28:40.537Z"
 topics: ["3D, printing and builds"]
 build: "In progress"
 what_i_used:

@@ -17,6 +17,7 @@ import { z } from 'astro/zod';
 
 import { toSiteMarkdown, planSync, checkPost, photoSrc, publishedView, markerNumbers } from './to-site.mjs';
 import { run, readResources, defaultExec } from './run.mjs';
+import { oldestFirst } from '../../src/lib/order.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = join(HERE, '..', '..');
@@ -36,6 +37,7 @@ const schema = z.object({
   title: z.string(),
   description: z.string(),
   date: z.coerce.date(),
+  published_at: z.coerce.date().optional(),
   topics: z.array(z.enum(TOPICS)).max(3).default([]),
   what_i_used: z.array(z.object({ name: z.string(), resource: z.string().optional() })).default([]),
   build: z.enum(['In progress', 'Done', 'Shelved']).optional(),
@@ -115,6 +117,29 @@ test('frontmatter matches schema', () => {
   assert.deepEqual(parsed.what_i_used, [{ name: 'Rhino', resource: 'rhino' }, { name: 'A pencil' }]);
   assert.equal(parsed.date.toISOString().slice(0, 10), '2026-12-21');
   assert.ok(!('sample' in fm) && !('draft' in fm), 'no sample or draft keys');
+});
+
+test('the publish time goes to the site, and stays out when there is none', () => {
+  const at = '2026-12-29T18:46:13.900Z';
+  const sent = post({ substack: { id: 1, url: null, error: null, sendAttemptedAt: at } });
+  assert.equal(schema.parse(frontmatter(toSiteMarkdown(publishedView(sent)))).published_at.toISOString(), at);
+  for (const bad of [undefined, null, '', 'soon']) {
+    const p = post({ substack: { id: 1, sendAttemptedAt: bad } });
+    assert.ok(!('published_at' in frontmatter(toSiteMarkdown(p))), String(bad));
+  }
+});
+
+test('posts from the same day are numbered in the order they were published', () => {
+  const at = (id, date, published_at) => ({ id, data: { date: new Date(date), ...(published_at && { published_at: new Date(published_at) }) } });
+  const posts = [
+    at('home-sweet-home-lab', '2026-12-29', '2026-12-30T03:28:40.537Z'),
+    at('in-the-beginning', '2026-12-29', '2026-12-29T18:46:13.900Z'),
+    // An earlier date still comes first, whenever it was published.
+    at('zz-backdated', '2026-12-28', '2026-12-31T00:00:00.000Z'),
+  ];
+  const want = ['zz-backdated', 'in-the-beginning', 'home-sweet-home-lab'];
+  assert.deepEqual([...posts].sort(oldestFirst).map((p) => p.id), want);
+  assert.deepEqual([...posts].reverse().sort(oldestFirst).map((p) => p.id), want);
 });
 
 test('frontmatter omits build when null and keeps the body verbatim', () => {

@@ -163,6 +163,9 @@ export function toSiteMarkdown(post, photoSrcs = []) {
   lines.push(`title: ${q(post.title)}`);
   lines.push(`description: ${q(post.description)}`);
   lines.push(`date: ${post.date}`);
+  // Set once, when Publish sends it (Update never changes it). Orders same-day posts.
+  const sentAt = post.substack?.sendAttemptedAt;
+  if (typeof sentAt === 'string' && !Number.isNaN(Date.parse(sentAt))) lines.push(`published_at: ${q(sentAt)}`);
   lines.push(`topics: [${(post.topics ?? []).map(q).join(', ')}]`);
   if (post.build != null) lines.push(`build: ${q(post.build)}`);
 
